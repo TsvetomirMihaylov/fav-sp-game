@@ -1,0 +1,20 @@
+# Original archives and generated extraction material
+*.w3x
+*.w3m
+/extracted/
+/analysis/generated/
+
+# Local dependencies and generated output
+/.tools/
+/.venv/
+__pycache__/
+*.pyc
+node_modules/
+.godot/
+/build/
+/dist/
+
+# Local credentials and environment
+.env
+.env.*
+!.env.example

@@ -1,0 +1,65 @@
+# Mechanical specification — unpopulated
+
+This specification defines the evidence needed for reconstruction. It contains no recovered gameplay constants yet.
+
+## Evidence vocabulary
+
+- **Verified source:** supported by an identified record or a complete script path in the fingerprinted target map. Note unresolved engine dependencies separately.
+- **Verified runtime:** measured in the original game with recorded game build, map hash, setup, inputs, and results.
+- **Inferred:** a hypothesis with supporting evidence and a concrete experiment to confirm or falsify it.
+- **Unknown:** no sufficient evidence. Never substitute a generic RPG or Warcraft formula.
+- **Adaptation:** a deliberate deviation for solo play, companion AI, controls, or standalone runtime. Link to the original mechanic and rationale.
+
+A source-verified expression does not automatically verify its runtime inputs or its interaction with engine damage processing.
+
+## Evidence record
+
+Each recovered mechanic needs:
+
+| Field | Required content |
+| --- | --- |
+| Identity | Stable mechanic ID; human-readable name; category |
+| Status | One of the evidence states above |
+| Provenance | Map SHA-256; archive path; line range or rawcode/field/level; extraction tool version |
+| Definition | Formula/table/state transitions; units; valid ranges; defaults; evaluation order |
+| Context | Class, skill rank, equipment, buffs, target, game difficulty, player/party count |
+| Semantics | Rounding, numeric precision, clamping, stacking, snapshots, timing, RNG calls |
+| Dependencies | Other mechanics, native calls, inherited base data, runtime build assumptions |
+| Verification | Concrete inputs and expected outputs with source or original-game trace |
+| Gaps | Unsupported branches, unresolved symbols, contradictory evidence, confidence limits |
+| Adaptations | Separate mode rule IDs; reason, feasibility constraints, and balance results |
+
+## Required system coverage
+
+Every row is **unknown** until a source record or observation is added.
+
+| System | Required recovered details |
+| --- | --- |
+| Damage | Attack/spell classification; damage types; mitigation order; armor/resistance; crits; scaling; rounding; caps |
+| Timing | Attack speed, windup/recovery, cooldown start, cast interruption, travel times, timer cadence |
+| Status | Buff/debuff duration, stacking, refresh, dispels, immunity, crowd-control interaction |
+| Targeting | Range, collision, movement speed, line of sight if used, aggro generation/decay, taunts, leashes |
+| Classes | Rawcodes, attributes and growth, resources, abilities by rank, talent dependencies, build constraints |
+| Progression | XP awards and curve, party sharing, penalties, level caps, unlocks, equipment requirements |
+| Equipment | Slots, stats, requirements, rarity, sets, unique effects, stacking and equip/unequip behavior |
+| Loot | Tables, conditional weights, independent versus exclusive rolls, quantities, ownership, rerolls |
+| Enemies | Base stats, difficulty scaling, AI states, rotations, targeting and reset rules |
+| Encounters | Entry/reset triggers, phases, thresholds, timers, spatial mechanics, adds, failure conditions |
+| Endgame | Repeatability, reset rules, rare rewards, actual farming loops and long-term progression |
+| Optional systems | Crafting/upgrades only if established in this map |
+
+## Encounter record
+
+For each recovered boss, capture initial conditions, participating roles, state/phase transitions, action timelines, target selection, telegraphs, counterplay, damage/status effects, arena geometry, victory/wipe/reset rules, loot, and scaling inputs. Record whether a mechanic requires simultaneous actors, assigned roles, or actions unavailable to some classes.
+
+Keep three linked definitions:
+
+1. Original encounter behavior and evidence.
+2. Party-mode behavior, with every deviation listed explicitly.
+3. Solo adaptation, including proof that the required actions are achievable by the selected class/build and still impose meaningful execution demands.
+
+Do not silently remove mechanics or treat reduced HP/damage as sufficient evidence of solo feasibility.
+
+## Completion gate before combat implementation
+
+For the first slice: resolve its damage pipeline, resource costs, timing, one class/build, item interactions, progression step, enemy behavior, and full boss state machine. Unresolved dependencies need explicit test plans and must not be presented as fidelity-complete. Exact numerical tests must derive from source or original-runtime evidence, not from the port's own output.
