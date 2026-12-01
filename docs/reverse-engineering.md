@@ -48,4 +48,7 @@ Solo encounter changes and companion decision logic are intentional adaptations 
 ## Current blockers
 
 - Source map bytes are missing. Place the map in `maps/` or the project root to begin actual extraction.
-- GitHub account lookup succeeded, but repository creation returned `403: Resource not accessible by personal access token`. The repository has not been created or pushed. An empty private repository or an updated local credential is required.
+
+## Repository destination
+
+Initial automatic repository creation returned `403: Resource not accessible by personal access token`. The user subsequently supplied [TsvetomirMihaylov/fav-sp-game](https://github.com/TsvetomirMihaylov/fav-sp-game); authenticated inspection found no existing refs. This is the destination for the local project, so repository creation is no longer needed.
