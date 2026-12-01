@@ -4,7 +4,7 @@
 
 Target: TKoK 3.5.15 English Version 8e. Inspection date: 2026-12-01.
 
-**No map archive is present. No script, object data, trigger, or gameplay observation has been analyzed.** This is a preliminary intake report and procedure, not a completed reconstruction.
+**The target 8e archive is not present.** A later download of the official site's older release 8 was opened with StormLib to identify its embedded version. Its JASS script was recovered but has not been analyzed for gameplay. See [source acquisition](source-acquisition.md). No gameplay mechanics have been established for the target; this remains a preliminary intake report, not a completed reconstruction.
 
 | Observation | Evidence | What it establishes |
 | --- | --- | --- |
@@ -13,14 +13,14 @@ Target: TKoK 3.5.15 English Version 8e. Inspection date: 2026-12-01.
 | Listed description requests classic graphics | Same listing | A requirement stated by the listing, not a tested compatibility result |
 | Download requests returned HTTP 403 | Local HTTP requests to listing download endpoint and storage URL | No map bytes were obtained |
 | Python 3 and a C compiler are available | Local executable lookup | Basic intake and native-tool preparation are possible |
-| StormLib, Godot, and .NET were not detected | Local executable/library checks | Additional tooling may be required; no engine is selected yet |
+| Godot and .NET were not detected; StormLib was initially absent | Local executable/library checks | No engine is selected yet; StormLib was subsequently unpacked locally and used to read the reference archive |
 
 The date in a listing, its filename, and its displayed Warcraft version are not sufficient to establish runtime compatibility or authenticity. Fingerprint the actual file and compare embedded title/version text before accepting it as the target.
 
 ## Tool choices
 
 1. **Python 3:** immutable-source fingerprinting, inventory manifests, evidence indexing, and later analysis/simulation scripts. The included intake tool uses only the standard library.
-2. **StormLib:** preferred MPQ reader/extractor, opened read-only. Its [upstream repository](https://github.com/ladislav-zezula/StormLib) documents MPQ support and installation. The local Ubuntu package index offers `libstorm9` and `libstorm-dev` version `9.22-1build1`; neither is installed. Pin and record the version actually used. Do not equate opening an archive with complete extraction.
+2. **StormLib:** preferred MPQ reader/extractor, opened read-only. Its [upstream repository](https://github.com/ladislav-zezula/StormLib) documents MPQ support and installation. Ubuntu packages `libstorm9` and `libstorm-dev` version `9.22-1build1`, plus dependencies, were unpacked under `.tools/stormlib/` without a system installation. This library successfully opened the older release 8 reference. Do not equate opening an archive with complete extraction.
 3. **WC3MapTranslator:** candidate decoder for supported object, placement, region, string, and map-info files after extraction. [Upstream documentation](https://github.com/ChiefOfGxBxL/WC3MapTranslator) lists supported formats and currently requires Node 24 or newer. It is not a JASS/Lua decompiler, trigger interpreter, or MPQ extractor. Choose and lock a tested release after inspecting the map formats; report unsupported files explicitly.
 4. **Script analysis:** preserve original JASS/Lua bytes and line numbers. Start with searches and manual call tracing; build parsers only if script structure warrants them. Text matches identify candidates, not verified semantics.
 5. **Original game runtime:** use a compatible Warcraft III installation for engine-dependent measurements, encounter recordings, and comparison fixtures. No compatible installation or gameplay recordings have been provided.
@@ -47,7 +47,7 @@ Solo encounter changes and companion decision logic are intentional adaptations 
 
 ## Current blockers
 
-- Source map bytes are missing. Place the map in `maps/` or the project root to begin actual extraction.
+- Target 8e map bytes are missing. The older release 8 reference must not be used to claim 8e fidelity. Exact-version acquisition is still required.
 
 ## Repository destination
 
