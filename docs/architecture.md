@@ -1,5 +1,13 @@
 # Provisional architecture and representative slice
 
+## Required Windows deliverable
+
+The user clarified on 2026-12-03 that the game must install on another Windows computer. Default target: Windows 10/11 x64. The final deliverable is a downloadable/copyable Windows installer containing the executable and all necessary game data/runtime components, with a shortcut and uninstaller. No editor, development environment, source checkout, Python/Node tooling, or source Warcraft map should be needed to install and launch it.
+
+Store player saves separately from installed binaries so ordinary updates and reinstalls can preserve progress. The two game modes remain modes of the same installed game. The core single-player campaign should launch offline; any source dependence on platform/server APIs needs an explicit offline replacement or a documented unresolved requirement.
+
+Once the combat prototype exists, establish repeatable Windows export and packaging alongside it. Validate the package on a clean Windows machine or VM: install, launch, play, save/load, update, and uninstall. A Linux-only run or successful export alone does not satisfy this release gate. Signing, installer tooling, engine version, and native-runtime dependencies will be selected and documented when the engine/export pipeline is established; none is configured yet.
+
 ## Technology recommendation
 
 Start with **Godot 4 and GDScript**, provisionally, for a desktop 2D top-down game with placeholder visuals. This is a project design proposal, not a source-derived conclusion. Finalize the language and pin an engine release after examining script size, numeric requirements, and simulation throughput. Consider C# if the recovered systems make typed tooling or simulation performance materially valuable; do not adopt both languages preemptively.

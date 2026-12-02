@@ -7,6 +7,7 @@ python3 tools/map_intake.py maps/TKoK_Eastern-3515-8e.w3x
 python3 tools/extract_map.py maps/TKoK_Eastern-3515-8e.w3x
 tkok_extract=extracted/0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a
 python3 tools/analyze_map.py "$tkok_extract"
+python3 tools/index_damage_hooks.py "$tkok_extract"
 python3 -m unittest discover -s tests -v
 
 # Optional independent legacy decoder and integrity comparison:
@@ -35,3 +36,9 @@ The SLK reader targets this map's UTF-8 exports with K last; it is not a general
 **Use the Python output as the primary evidence.** The comparison normalizes the Node decoder's UTF-8 strings and NUL-ID substitution in memory, and allows an absolute float difference of at most 0.000500001. It never rewrites primary evidence. This verifies record layout and values within the secondary decoder's limits; it is not bit-exact float corroboration.
 
 On 2026-12-02: 15,488 ability modifications and 3,388 buff modifications matched under those rules; 115 strings required encoding normalization, 470 ability floats differed due to rounding, and one ability field contained a NUL. All 1,610 extracted hashes matched. Nine regression tests passed, including coordinate carry, source errors, binary truncation, string/comment call filtering, and extraction path safety. No original-game runtime tests have been performed.
+
+## Callback and arithmetic analysis added 2026-12-03
+
+`index_damage_hooks.py` writes `analysis/damage-hooks.json`: 43 IU, 236 LU, and 41 OU lexical registration sites, with action/condition locations. All sites have actions and no unresolved attachments for this map. The binding model is textual within each function; it is not control-flow or reachability analysis. See [inventory limits](damage-hooks-v8e.md).
+
+`reference_math.py` contains source-arithmetic studies only. The test suite checks 35 manually calculated cases from `tests/fixtures/source_math_v8e.json` plus parser, trigger-binding, and recalculation regressions. These use Python binary64 and do not replace original-runtime or JASS-precision tests. Run them with the same unittest command above. These tools are not part of the future Windows installation requirements.

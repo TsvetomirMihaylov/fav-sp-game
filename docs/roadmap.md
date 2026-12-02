@@ -2,15 +2,15 @@
 
 ## Phase 1 — Reverse engineering
 
-Current phase. Target acquisition, extraction, table decoding, and script indexing are complete. Initial damage/scaling/Shield Slam/Broodmother findings are documented. Next resolve Warrior stats and talents, damage callback order, encounter helper behavior, progression conflicts, and one reward path. Exit with a complete slice specification and comparison fixtures. Unknown systems remain explicitly unknown.
+Current phase. Target acquisition, extraction, table decoding, and script indexing are complete. Initial damage/scaling/Shield Slam/Broodmother findings are documented. Warrior talent gates, AP contribution paths, block/stance arithmetic, and default buff scheduling are traced; 320 callback registration sites are indexed and 35 arithmetic examples have executable checks. Next close native armor/event behavior, the remaining stat/load/buff paths, encounter helpers, progression conflicts, and one reward path. Exit with a complete slice specification and comparison fixtures. Unknown systems remain explicitly unknown.
 
 ## Phase 2 — Combat prototype
 
-Implement movement, targeting, source-derived stats/damage, attacks, selected abilities, resources, timing, and initial enemy behavior. Exit with a runnable placeholder prototype and passing numerical comparisons. This phase starts after source inspection.
+Implement movement, targeting, source-derived stats/damage, attacks, selected abilities, resources, timing, and initial enemy behavior. Establish repeatable Windows x64 export. Exit with a runnable placeholder Windows prototype and passing numerical comparisons. This phase starts after the slice specification gate.
 
 ## Phase 3 — Playable vertical slice
 
-Add the chosen source area, class/build, enemies, boss, equipment/loot, XP, and progression. Compare encounter behavior and gameplay feel with the original. Maintain a runnable build and document incomplete fidelity rather than filling gaps with invented systems.
+Add the chosen source area, class/build, enemies, boss, equipment/loot, XP, and progression. Compare encounter behavior and gameplay feel with the original. Package a Windows installer and validate it on a separate clean Windows machine/VM without development tools. Maintain a runnable build and document incomplete fidelity rather than filling gaps with invented systems.
 
 ## Phase 4 — Two game modes
 

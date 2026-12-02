@@ -2,6 +2,8 @@
 
 Status: **partial source specification**, 2026-12-02. All JASS locations refer to `war3map.j` in map SHA-256 `0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a`. Line numbers are one-based. These records establish local expressions/control flow; they do not imply that every caller, native dependency, or game mode has been resolved. No runtime measurements have been made.
 
+Follow-up analysis (2026-12-03): [Warrior dependency records](warrior-v8e.md) resolve talent names/gates, AP contributions, class dispatch, Broodmother's FGN branch, default buff scheduling, and block diminishing returns. The [damage callback inventory](damage-hooks-v8e.md) covers registration sites and ordering constraints. These follow-up records supersede the corresponding open questions below without implying full runtime fidelity.
+
 ## DMG-01 — difficulty and party scaling
 
 **Verified source:** `BMN`, lines 42398–42436. Input `d` is an ability-supplied damage value; this helper does not scale every damage event automatically. `BVD` selects difficulty, `bChampionMode` overrides its non-Normal multiplier, and `BTD`/`BSD` supply separate party-state inputs.

@@ -2,6 +2,8 @@
 
 Reconstruct **TKoK — Eastern Kingdom 3.5.15, English Version 8e** as a standalone single-player RPG. Mechanical fidelity, difficulty, and build depth take priority over graphics.
 
+**Delivery target:** an installable desktop game for another Windows computer. Default target is Windows 10/11 x64. Release the game as a Windows installer with the executable and all required runtime/data files included; players must not need Godot, Python, Node, or this repository. Development tools and the raw map are not installation prerequisites.
+
 One shared engine is intended to support:
 
 - **Pure solo:** one hero; explicit encounter adaptations preserve positioning, timing, cooldown decisions, and class differences.
@@ -12,6 +14,8 @@ One shared engine is intended to support:
 Phase 1 source analysis. The user supplied the target map, and its embedded metadata confirms **English Version 8e — 2026/09/01**. All 1,610 enumerated archive entries were extracted and their hashes rechecked. The analysis pipeline now decodes legacy objects and SLK/text tables and indexes the 191,441-line JASS script.
 
 The [first mechanical findings](docs/mechanics-v8e.md) cover difficulty scaling, damage processing, Shield Slam, progression discrepancies, and Broodmother's phase schedule. These are source findings, not original-runtime validation. The first proposed slice is Warrior plus Broodmother; its remaining dependencies are explicit. There is no playable build yet.
+
+The next analysis pass resolves [Warrior talents, attack power, block, and buff scheduling](docs/warrior-v8e.md), inventories [320 damage callback registration sites](docs/damage-hooks-v8e.md), and adds 35 source-calculated arithmetic fixtures. The numerical studies are development tools, not the Windows game.
 
 See the [acquisition record](docs/source-acquisition.md) for the target fingerprint. The older release 8 remains in `maps/reference/` and is excluded from automatic intake discovery.
 
