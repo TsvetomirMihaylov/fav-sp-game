@@ -1,6 +1,6 @@
-# Mechanical specification — unpopulated
+# Mechanical specification — partial source reconstruction
 
-This specification defines the evidence needed for reconstruction. It contains no recovered gameplay constants yet.
+The first populated records are in [8e mechanical findings](mechanics-v8e.md), with source locations, formulas, conditional behavior, arithmetic examples, and unresolved dependencies. The inventory and catalog are in the [reverse-engineering report](reverse-engineering.md). This document retains the evidence schema and completion gates; Phase 1 is not complete.
 
 ## Evidence vocabulary
 
@@ -31,7 +31,7 @@ Each recovered mechanic needs:
 
 ## Required system coverage
 
-Every row is **unknown** until a source record or observation is added.
+Every row requires a complete source record or observation before implementation is considered faithful. Initial coverage: damage core, scaling, one ability, and one encounter are **partial**; class/object names are cataloged; progression has a documented conflict; complete loot, aggro, item effects, and endgame behavior remain unresolved.
 
 | System | Required recovered details |
 | --- | --- |

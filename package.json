@@ -1,0 +1,12 @@
+{
+  "name": "tkok-source-analysis",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pinned Warcraft III object-data decoding tools; not a game runtime",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "wc3maptranslator": "4.0.4"
+  }
+}

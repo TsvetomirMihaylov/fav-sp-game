@@ -4,7 +4,7 @@
 
 Start with **Godot 4 and GDScript**, provisionally, for a desktop 2D top-down game with placeholder visuals. This is a project design proposal, not a source-derived conclusion. Finalize the language and pin an engine release after examining script size, numeric requirements, and simulation throughput. Consider C# if the recovered systems make typed tooling or simulation performance materially valuable; do not adopt both languages preemptively.
 
-There is no engine project yet. Full implementation is deferred until the map is inspected. Once a prototype exists, keep a runnable build at every milestone.
+There is no engine project yet. The initial source inspection is complete; combat implementation remains gated on a resolved slice specification and comparison fixtures. Once a prototype exists, keep a runnable build at every milestone.
 
 ## Small shared engine
 
@@ -20,7 +20,9 @@ Do not create a large ECS, custom editor, generalized behavior framework, or ela
 
 ## Representative vertical slice
 
-**Specific class, area, enemies, boss, and item names are intentionally unresolved until extraction.** Select the earliest compact source-backed segment that contains:
+**Candidate after extraction: Warrior (`H003`) with Shield Slam (`A01M`), a short route into Broodmother's arena, then Broodmother (boss ID 0).** This is a proposed slice, not yet implementation-ready. The source provides attack-power scaling, a melee ability, and a timed multi-phase encounter with eggs/adds and spatial hazards. Exact route enemies and the reward item must still be selected from resolved spawn/loot records. See [mechanical findings](mechanics-v8e.md) for evidence and blockers.
+
+The selected slice must contain:
 
 1. One class with a basic attack and a small set of verified abilities exercising resource cost, cooldown, mitigation, and at least one meaningful build choice.
 2. One bounded area with a short repeatable combat route and several enemy behaviors.

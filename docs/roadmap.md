@@ -2,7 +2,7 @@
 
 ## Phase 1 — Reverse engineering
 
-Current phase. Obtain and fingerprint the target map; extract accessible content; resolve data and scripts; catalog dependencies; complete the mechanical specification. Exit with a source-backed vertical-slice selection and comparison fixtures. Unknown systems remain explicitly unknown.
+Current phase. Target acquisition, extraction, table decoding, and script indexing are complete. Initial damage/scaling/Shield Slam/Broodmother findings are documented. Next resolve Warrior stats and talents, damage callback order, encounter helper behavior, progression conflicts, and one reward path. Exit with a complete slice specification and comparison fixtures. Unknown systems remain explicitly unknown.
 
 ## Phase 2 — Combat prototype
 

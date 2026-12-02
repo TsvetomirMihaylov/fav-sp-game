@@ -1,0 +1,37 @@
+# Reproducing the 8e source analysis
+
+Run from the repository root. Raw maps, extracted assets, dependencies, and generated JSON remain ignored by Git. Never execute the recovered JASS as host code.
+
+```sh
+python3 tools/map_intake.py maps/TKoK_Eastern-3515-8e.w3x
+python3 tools/extract_map.py maps/TKoK_Eastern-3515-8e.w3x
+tkok_extract=extracted/0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a
+python3 tools/analyze_map.py "$tkok_extract"
+python3 -m unittest discover -s tests -v
+
+# Optional independent legacy decoder and integrity comparison:
+npm ci --ignore-scripts --no-audit --no-fund
+node tools/decode_objects.cjs "$tkok_extract"
+python3 tools/verify_analysis.py "$tkok_extract" maps/TKoK_Eastern-3515-8e.w3x
+```
+
+Python 3.11+ is needed for `hashlib.file_digest`. Node 24+ is declared in package.json. The Python analyzer has no third-party dependencies. Extraction needs a compatible StormLib Linux ABI; the existing installation is `.tools/stormlib/root/usr/lib/libstorm.so.9.22.0`, with libtommath/libtomcrypt unpacked beside it. On a new machine install a compatible system StormLib or pass `--library /path/to/libstorm.so`. The extractor locates the existing local installation first, then a system library. No game engine is required for analysis.
+
+## Outputs and limits
+
+- `manifest.json`: enumerated members, extra standard probes, sizes, hashes, extraction outcomes, and source-unchanged check. Complete enumeration means all entries returned by this reader were handled, not proof that no protected or unnamed content exists.
+- `analysis/abilities.json`, `buffs.json`: strict version-2 object decoding with byte offsets, original/custom IDs, field IDs, levels/columns, and exact float32 bytes. Truncation, invalid terminators, and trailing bytes are rejected. Inherited engine data is not filled in.
+- `analysis/Unit*.json`, `ItemData.json`, and other table JSON: source fields and line locations. These are raw definitions, not final script-modified combat values.
+- `analysis/info-header.json`: first 289 bytes of the map-info structure only.
+- `analysis/jass-index.json`: lexical function/call/callback and string-assignment index. It does not resolve trigger dispatch or interpret JASS.
+- `analysis/summary.json`: counts, identity, and source errors. `analysis/verification.json`: optional independent comparison results.
+
+The SLK reader targets this map's UTF-8 exports with K last; it is not a general spreadsheet reader. Some source labels use unescaped interior quotes. F formatting records change the current cell coordinates, which must be carried into subsequent C value records. This is documented in [SheetJS's SYLK format notes](https://oss.sheetjs.com/notes/sylk/#global-state). Actual duplicate coordinates still fail. Two `#VALUE!` stockRegen cells remain tagged errors rather than becoming numeric stats.
+
+## Independent decoder limitations
+
+`wc3maptranslator` is pinned to 4.0.4 for legacy object support. Inspection of its installed `dist/W3Buffer.js` confirms that it rounds floats to three decimals, reads string bytes as Latin-1, and replaces NUL characters in field IDs with ASCII zero. Its map-info reader fails on this file, so the wrapper decodes only abilities and buffs.
+
+**Use the Python output as the primary evidence.** The comparison normalizes the Node decoder's UTF-8 strings and NUL-ID substitution in memory, and allows an absolute float difference of at most 0.000500001. It never rewrites primary evidence. This verifies record layout and values within the secondary decoder's limits; it is not bit-exact float corroboration.
+
+On 2026-12-02: 15,488 ability modifications and 3,388 buff modifications matched under those rules; 115 strings required encoding normalization, 470 ability floats differed due to rounding, and one ability field contained a NUL. All 1,610 extracted hashes matched. Nine regression tests passed, including coordinate carry, source errors, binary truncation, string/comment call filtering, and extraction path safety. No original-game runtime tests have been performed.

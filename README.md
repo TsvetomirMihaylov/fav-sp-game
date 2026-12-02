@@ -9,13 +9,15 @@ One shared engine is intended to support:
 
 ## Current state
 
-Phase 1 intake. The target **8e** map is still unavailable. An older official-site download is available locally at `maps/reference/TKoK_Eastern-3515-8.w3x`; its embedded metadata confirms **English Version 8 — 2023/07/14**, so it is not the target. No combat formulas, classes, items, or encounters have been verified, and there is no playable build yet. Full game implementation must wait for target-source inspection and a mechanical specification.
+Phase 1 source analysis. The user supplied the target map, and its embedded metadata confirms **English Version 8e — 2026/09/01**. All 1,610 enumerated archive entries were extracted and their hashes rechecked. The analysis pipeline now decodes legacy objects and SLK/text tables and indexes the 191,441-line JASS script.
 
-The matching [map listing](https://wc3maps.com/map/453370) identifies English Version 8e. Attempts to download it returned HTTP 403; a listing is not proof of the contents of a local map.
+The [first mechanical findings](docs/mechanics-v8e.md) cover difficulty scaling, damage processing, Shield Slam, progression discrepancies, and Broodmother's phase schedule. These are source findings, not original-runtime validation. The first proposed slice is Warrior plus Broodmother; its remaining dependencies are explicit. There is no playable build yet.
 
-See the [download and version verification record](docs/source-acquisition.md) for the reference file's provenance and fingerprint. Reference maps are excluded from automatic intake discovery to avoid selecting the wrong version.
+See the [acquisition record](docs/source-acquisition.md) for the target fingerprint. The older release 8 remains in `maps/reference/` and is excluded from automatic intake discovery.
 
 ## Start the analysis
+
+See [tooling and reproduction commands](docs/tooling.md) for extraction, decoding, independent comparison, and tests. The main Python analyzer uses only the standard library; extraction uses the local StormLib installation.
 
 Place the `.w3x` or `.w3m` file in `maps/` (or the project root), then run:
 
