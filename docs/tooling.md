@@ -49,3 +49,13 @@ On 2026-12-02: 15,488 ability modifications and 3,388 buff modifications matched
 `recover_broodmother_rewards.py` is a narrow reader for the initial VIM Broodmother epic pool. It preserves UTF-8 names, source stat IDs, rawcodes, and line references; rejects unknown expressions in the parsed prefix; and verifies the target map/script fingerprint. It is not a general JASS evaluator. See [reward conditions and unresolved ordinary drops](rewards-v8e.md). The 23-test suite passes, including 73 arithmetic cases, 16 saved-level boundaries, table-reader rejection tests, and an independently reviewed Mandible template check. Generated reward data was also reproduced from the extracted source. No original-runtime or Windows execution checks were performed.
 
 `data/source/v8e/progression.json` preserves the 81 literal EMA assignments at war3map.j:87215–87295 and the script hash. All entries were compared to the source literals; the four item rawcodes were cross-checked against the primary ItemData decode. EMA is a save-data lookup, while native C9D is populated at runtime; see [progression findings](progression-v8e.md). The Python `saved_level_lookup` study follows EJP/GZP and does not implement native leveling.
+
+## Slice unit recovery added 2026-12-04
+
+`recover_slice_units.py` verifies the target map manifest and reviewed script hash, checks each selected SLK against its manifest hash, then preserves H003/n00C rows and literal CWL/rectangle assignments. Missing cells remain absent. It does not evaluate arbitrary JASS or compute final units. Reproduce the checked-in artifact with:
+
+```sh
+python3 tools/recover_slice_units.py extracted/0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a data/source/v8e/slice_units.json
+```
+
+The 30-test suite includes seven new tests for literal-reader rejection, absent/conflicting source fields, growth boundaries, signed attribute conversion, the initial substat sequence, and Normal Spider scaling. Existing 73 arithmetic fixtures and 16 saved-level boundaries still pass. See [source findings and limits](slice-units-v8e.md). No original-runtime or Windows execution checks were performed.

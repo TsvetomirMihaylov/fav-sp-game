@@ -1,6 +1,6 @@
 # TKoK continuation — Phase 1 active
 
-Updated 2026-12-04. The reward, buff-lifecycle and progression-source milestone is complete. The larger game and Phase 1 are NOT complete; no playable executable or Windows installer exists. Read this file before resuming; reconcile it with git status/log.
+Updated 2026-12-04. The Warrior growth and approach-enemy source milestone is complete. The larger game and Phase 1 are NOT complete; no playable executable or Windows installer exists. Read this file before resuming; reconcile it with git status/log.
 
 ## Objective and constraints
 
@@ -10,7 +10,7 @@ User clarified: deliver an **installable Windows desktop game for another comput
 
 ## Repository and evidence
 
-- Root `/home/vibehacker/My_stuff/vibe_coding/tkok`; branch `main`; remote `https://github.com/TsvetomirMihaylov/fav-sp-game.git`. User previously authorized pushing. Use the `github-local-auth` skill/helper; never print credentials. This continuation started clean at pushed commit `c2d802c`. Check current git log/status for its final publication state.
+- Root `/home/vibehacker/My_stuff/vibe_coding/tkok`; branch `main`; remote `https://github.com/TsvetomirMihaylov/fav-sp-game.git`. User previously authorized pushing. Use the `github-local-auth` skill/helper; never print credentials. This continuation started clean at pushed commit `4bfe1da`. Check current git log/status for its final publication state.
 - Target `maps/TKoK_Eastern-3515-8e.w3x`, 22,429,766 bytes, SHA-256 `0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a`.
 - Raw source: `extracted/<hash>/raw/war3map.j`; 191,441 lines / 9,183 functions. Script SHA-256 `3f379c87d5964dc204349f4ca170105c5bb9fa3c62fb5ea90272c0dd06b9e920`. Always select this exact extraction, not a glob: an older release is also present.
 - 1,610 enumerated files extracted and hashes verified earlier. Python object/SLK analysis is primary. Node wc3maptranslator 4.0.4 is optional/lossy; comparison accounts for Latin-1, float rounding, and NUL-ID substitutions. See `docs/tooling.md`. Maps/raw assets/dependencies stay ignored; reviewed `data/source/` artifacts are tracked.
@@ -26,20 +26,30 @@ User clarified: deliver an **installable Windows desktop game for another comput
 - `docs/rewards-v8e.md`: real death dispatch, HLE egg-death invalidation versus L5O cleanup suppression, HME/HOE conditions, epic pool and roll counts, quality scaling and Mandible contributions. Ordinary WAR drops draw flat-list offsets -1..count-1 and apply B8 to stored template IDs; later A8 reset/cap prevents assuming identity. Do not repair or assign guessed probabilities.
 - `tools/recover_broodmother_rewards.py` extracts four named templates to `data/source/v8e/broodmother_epics.json`, with source IDs/lines/fingerprint. It is a narrow reader, not a JASS interpreter. I04K Web, I04L Mandible, I04M Archmage Signet, I04N Fighter Signet. Actual drop eligibility/quality belongs to the documented source branches.
 - `docs/progression-v8e.md` and `data/source/v8e/progression.json`: all 81 EMA literals, EJP/GZP save lookup, UGM cap and native forwarding, kill XP range/order, CIP initialization and registered CNP level-up path. Native C9D is sampled using GetHeroXP/SetHeroLevel at 97854–97869; its values remain unknown. GC stays zero, so it does not resolve QB cap 90749 vs EMA[80]=90759. Save lookup maps 90749→79,90759→80,90760→1. Do not substitute EMA for native leveling.
-- CNP grants 1 talent point on even levels, also odd levels≥45, plus 2 at level 50. Armor increment is 1 through 50, 5 through 70, 25 afterward. It refills HP/mana before stat updates. CKD suppresses load-time level events. S7O and CNP both refresh R5O/R7O. Warrior CWL defaults/full loading/native growth remain open.
+- CNP grants 1 talent point on even levels, also odd levels≥45, plus 2 at level 50. Armor increment is 1 through 50, 5 through 70, 25 afterward. It refills HP/mana before stat updates. CKD suppresses load-time level events. S7O and CNP both refresh R5O/R7O. Warrior CWL defaults are now recovered below; full loading/native growth remain open.
 - UV is **Empowered Heartcore**, distinct from bChampionMode. `epic_drop_budget` parameter names reflect UV; BMN's separate Champion branch uses bChampionMode.
+
+## Latest milestone — Warrior and approach enemy
+
+- `docs/slice-units-v8e.md` and `data/source/v8e/slice_units.json`: exact H003/n00C SLK rows with field lines/hashes, Warrior CWL base/growth, all 11 region 2 rectangles plus Broodmother entrance/arena/inside entry/phase rectangle. `tools/recover_slice_units.py` reproduces these after fingerprint checks. They are literal records, not final character snapshots.
+- CWL order sStr/sCon/sEnd/sDex/sRef/sInt/sWis/sSpi/sDur. Base `[10,9,9,1,2,1,1,2,1]`, growth `[1,2,2,0,0,0,0,0,0]`. S5O new hero uses base+growth. SYO effective level: l through50,2l-50 through70,3l-120 afterward. S7O applies growth1/2/3 times and grants4/8/12 unspent points. Extra high-level STO calls occur BEFORE explicit SBO; each substat call itself can convert fractions.
+- SJO…SRO contribution table is documented. SBO converts `R2I(fraction+.001)` and retains `fraction-whole`; negative -1 produces whole0, remainder-1. From zero fractions, initial substat sequence contributes STR6/AGI1/INT0 with remainders .2/.15/.75. These are isolated contributions. R4O clears Warrior spell power. S5O's HSG reload application calls SRO, while SZO calls SSO: unresolved anomaly (71561–71563).
+- H003 native fields STR4/AGI2/INT1/HP175/maxmana105/initialmana750. Native growth and def cells absent; do not zero-fill. Native dice basis2–5 is not final attack damage.
+- Selected approach enemy ordinary Spider n00C, template5/zone2, baseXP3/gold2. Raw level5/HP75/def13/type large/speed275, melee dice basis8–10/cooldown1.4. Region2 selects five enemy templates5…9, not Spider only. FNA2=12 but inclusive IWP loop creates13 units. IQP uses random one of11 rectangles; IVP movement order `$D0016` every15s. TIP respawn stores FJA=J9A[index], initial IWP stores index: unresolved indirection.
+- Candidate NBB→NAB→MKA is geometric only, not verified walkability. Centers21072,2016→21808,3360→22560,2752. Arena/entry rectangles preserved.
+- K8N Normal zone<9 BL: scale=BSD+(.3 ifBTD1 else.5); HP request=baseHP*scale*.985+level*6.25, attack-speed bonus delta=scale*.4*1.35+level*.4, damage bonus delta=scale*.7*1.6+level*.4. MAM/MBM→GPG/WWN;MDM/MEM→GOG/WSN. Retain real bonus accumulators, truncate for native abilities. For Spider BSD=BTD=1:127.2875HP request→WZN integer127, bonus2.702/3.456. Native resulting damage/cadence not tested.
 
 ## Checks and changed files
 
-`python3 -m unittest discover -s tests -v`: **23 tests pass**, including **73 numerical cases and 16 saved-level boundary cases**. Python compilation and diff whitespace checks passed. Reward artifact reproduced byte-for-byte; all four rawcodes exist in primary ItemData. All 81 EMA values matched source literals. No original-game runtime or Windows execution checks.
+`python3 -m unittest discover -s tests -v`: **30 tests pass**, retaining **73 numerical fixture cases and 16 saved-level boundary cases**, plus new growth/conversion/scaling checks. The slice-unit artifact reproduces byte-for-byte; source hashes, Python compilation and diff whitespace checks pass. No original-game runtime or Windows execution checks.
 
-This continuation's changes: README; architecture/spec/roadmap/tooling; Warrior/damage/mechanics docs; new reward/progression docs; new two `data/source/v8e/` JSON files; reward recovery tool/tests; reference math, its tests/fixture; this handoff. No preexisting unrelated user edits found. No known running processes or pending approvals/questions.
+This continuation's changes: README, roadmap/tooling/Warrior docs, new slice-units doc/data/recovery tool/test module, reference math, and this handoff. No preexisting unrelated user edits found. No known running processes or pending approvals/questions. Check git status/log for publication state; handoff is saved before final commit/push.
 
 ## Next concrete actions
 
-1. Recover Warrior CWL defaults, full substat application, native attributes/attack interception, and remaining load paths. CIP/CNP dispatch and grant arithmetic are already documented.
+1. Resolve remaining native attribute defaults and hero load paths, including S5O HSG→SRO anomaly. CWL defaults and SJO…SRO effects are recovered; do not repeat that work. Trace native attacks next (QHN54360–54381).
 2. Trace actual callback initialization order and native damage boundaries. S6N56327–56480; QHN54360–54381. Obtain runtime traces before deciding how to handle shared-state anomalies; do not infer native armor from DefenseArmor=0.01 alone.
-3. Close Broodmother helpers/geometry/aggro/reset and choose a source approach enemy. Phases use registered CWV/CXV/CYV182249–182366, nominal 35/35/5 seconds. Investigate VVR131835's VOR(0) despite HWE[1..4] initialization, and GWE/GXE both reading centerX166407–166408.
+3. Close Broodmother helpers/aggro/reset, terrain/pathing and spawn cleanup (RFM4) and TIP FJA indirection. Ordinary Spider n00C is selected and region rectangles are preserved. Phases use registered CWV/CXV/CYV182249–182366, nominal 35/35/5 seconds. Investigate VVR131835's VOR(0) despite HWE[1..4] initialization, and GWE/GXE both reading centerX166407–166408.
 4. Reconstruct actual flat ordinary-loot storage and template-ID/index mapping; complete relic/special-mode branches as needed. Named epic pool recovery is finished. General-mode AQN extra count versus SLM's locally overwritten SOM is another flagged edge case.
 5. Capture C9D/QB/GetHeroXP at save/load/death and 79→80; settle the cap discrepancy, native curve and multi-level event timing. Complete remaining account/event multipliers for final XP awards.
 6. Finish the slice specification/comparison fixtures, then implement the combat prototype and Windows export/packaging. Keep solo/companion adaptations separate. A Linux run/export alone is not Windows install validation.

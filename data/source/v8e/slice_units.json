@@ -1,0 +1,613 @@
+{
+  "map_sha256": "0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a",
+  "source_sha256": {
+    "war3map.j": "3f379c87d5964dc204349f4ca170105c5bb9fa3c62fb5ea90272c0dd06b9e920",
+    "Units/UnitBalance.slk": "ff1a626cc8b9d04352b6f12ef77dfe336ff436561f972cd56763c82b122fc027",
+    "Units/UnitWeapons.slk": "da98eaf6c53576cbba7095ce141de52ed0283011b92199f1d01b7d7efd9d0971",
+    "Units/UnitData.slk": "75ceee093e007d23583eed51da844c3d7ddf94ec8502191ab0bf392f698f0353",
+    "Units/UnitAbilities.slk": "978675f729a8cc87a2d59a30da5604557202adc4293a95d68ff34b9371cb4ad3"
+  },
+  "status": "Literal source records, not final character stats or verified walkable geometry.",
+  "units": {
+    "H003": {
+      "UnitBalance": {
+        "source": "Units/UnitBalance.slk",
+        "row": 855,
+        "line_start": 23904,
+        "line_end": 23936,
+        "fields": {
+          "unitBalanceID": "H003",
+          "level": 5,
+          "type": "_",
+          "goldcost": 425,
+          "lumbercost": 100,
+          "goldRep": 425,
+          "lumberRep": 100,
+          "bountydice": 8,
+          "bountysides": 3,
+          "bountyplus": 30,
+          "stockMax": 3,
+          "stockRegen": 30,
+          "HP": 175,
+          "regenHP": 0.25,
+          "regenType": "always",
+          "manaN": 105,
+          "mana0": 750,
+          "regenMana": 0.75,
+          "defType": "hero",
+          "spd": 300,
+          "bldtm": 55,
+          "reptm": 55,
+          "sight": 1800,
+          "nsight": 1200,
+          "STR": 4,
+          "INT": 1,
+          "AGI": 2,
+          "Primary": "STR",
+          "upgrades": "_",
+          "tilesets": "*",
+          "preventPlace": "_",
+          "requirePlace": "_",
+          "collision": 32
+        },
+        "field_lines": {
+          "unitBalanceID": 23904,
+          "level": 23905,
+          "type": 23906,
+          "goldcost": 23907,
+          "lumbercost": 23908,
+          "goldRep": 23909,
+          "lumberRep": 23910,
+          "bountydice": 23911,
+          "bountysides": 23912,
+          "bountyplus": 23913,
+          "stockMax": 23914,
+          "stockRegen": 23915,
+          "HP": 23916,
+          "regenHP": 23917,
+          "regenType": 23918,
+          "manaN": 23919,
+          "mana0": 23920,
+          "regenMana": 23921,
+          "defType": 23922,
+          "spd": 23923,
+          "bldtm": 23924,
+          "reptm": 23925,
+          "sight": 23926,
+          "nsight": 23927,
+          "STR": 23928,
+          "INT": 23929,
+          "AGI": 23930,
+          "Primary": 23931,
+          "upgrades": 23932,
+          "tilesets": 23933,
+          "preventPlace": 23934,
+          "requirePlace": 23935,
+          "collision": 23936
+        }
+      },
+      "UnitWeapons": {
+        "source": "Units/UnitWeapons.slk",
+        "row": 855,
+        "line_start": 23693,
+        "line_end": 23729,
+        "fields": {
+          "unitWeapID": "H003",
+          "weapsOn": 1,
+          "acquire": 300,
+          "castpt": 0.25,
+          "castbsw": 0.25,
+          "launchX": 15,
+          "launchZ": 66,
+          "impactZ": 60,
+          "weapType1": "MetalLightSlice",
+          "targs1": "enemies",
+          "showUI1": 1,
+          "rangeN1": 125,
+          "RngBuff1": 250,
+          "atkType1": "hero",
+          "weapTp1": "normal",
+          "cool1": 2,
+          "dice1": 1,
+          "sides1": 4,
+          "dmgplus1": 1,
+          "dmgpt1": 0.55,
+          "backSw1": 0.85,
+          "splashTargs1": "_",
+          "targCount1": 1,
+          "weapType2": "_",
+          "targs2": "ground,structure,debris,air,item,ward",
+          "showUI2": 1,
+          "rangeN2": 500,
+          "RngBuff2": 250,
+          "atkType2": "hero",
+          "weapTp2": "missile",
+          "cool2": 1.64,
+          "dice2": 2,
+          "sides2": 4,
+          "dmgpt2": 0.55,
+          "backSw2": 0.85,
+          "splashTargs2": "_",
+          "targCount2": 1
+        },
+        "field_lines": {
+          "unitWeapID": 23693,
+          "weapsOn": 23694,
+          "acquire": 23695,
+          "castpt": 23696,
+          "castbsw": 23697,
+          "launchX": 23698,
+          "launchZ": 23699,
+          "impactZ": 23700,
+          "weapType1": 23701,
+          "targs1": 23702,
+          "showUI1": 23703,
+          "rangeN1": 23704,
+          "RngBuff1": 23705,
+          "atkType1": 23706,
+          "weapTp1": 23707,
+          "cool1": 23708,
+          "dice1": 23709,
+          "sides1": 23710,
+          "dmgplus1": 23711,
+          "dmgpt1": 23712,
+          "backSw1": 23713,
+          "splashTargs1": 23714,
+          "targCount1": 23715,
+          "weapType2": 23716,
+          "targs2": 23717,
+          "showUI2": 23718,
+          "rangeN2": 23719,
+          "RngBuff2": 23720,
+          "atkType2": 23721,
+          "weapTp2": 23722,
+          "cool2": 23723,
+          "dice2": 23724,
+          "sides2": 23725,
+          "dmgpt2": 23726,
+          "backSw2": 23727,
+          "splashTargs2": 23728,
+          "targCount2": 23729
+        }
+      },
+      "UnitData": {
+        "source": "Units/UnitData.slk",
+        "row": 855,
+        "line_start": 12482,
+        "line_end": 12498,
+        "fields": {
+          "unitID": "H003",
+          "race": "human",
+          "prio": 9,
+          "deathType": 2,
+          "death": 3,
+          "cargoSize": 1,
+          "movetp": "foot",
+          "turnRate": 0.5,
+          "propWin": 60,
+          "orientInterp": 4,
+          "formation": 2,
+          "targType": "ground",
+          "pathTex": "_",
+          "points": 100,
+          "buffType": "_",
+          "nameCount": 8,
+          "canFlee": 1
+        },
+        "field_lines": {
+          "unitID": 12482,
+          "race": 12483,
+          "prio": 12484,
+          "deathType": 12485,
+          "death": 12486,
+          "cargoSize": 12487,
+          "movetp": 12488,
+          "turnRate": 12489,
+          "propWin": 12490,
+          "orientInterp": 12491,
+          "formation": 12492,
+          "targType": 12493,
+          "pathTex": 12494,
+          "points": 12495,
+          "buffType": 12496,
+          "nameCount": 12497,
+          "canFlee": 12498
+        }
+      },
+      "UnitAbilities": {
+        "source": "Units/UnitAbilities.slk",
+        "row": 855,
+        "line_start": 2743,
+        "line_end": 2745,
+        "fields": {
+          "unitAbilID": "H003",
+          "auto": "_",
+          "abilList": "A02S,A0LN,AInv,A01M,A09W,A01W,A01Z,A01U,A00H"
+        },
+        "field_lines": {
+          "unitAbilID": 2743,
+          "auto": 2744,
+          "abilList": 2745
+        }
+      }
+    },
+    "n00C": {
+      "UnitBalance": {
+        "source": "Units/UnitBalance.slk",
+        "row": 863,
+        "line_start": 24161,
+        "line_end": 24192,
+        "fields": {
+          "unitBalanceID": "n00C",
+          "level": 5,
+          "type": "undead",
+          "goldcost": 105,
+          "goldRep": 105,
+          "fused": 1,
+          "bountydice": 1,
+          "bountysides": 3,
+          "bountyplus": 3,
+          "stockMax": 1,
+          "stockRegen": 60,
+          "stockStart": 440,
+          "HP": 75,
+          "regenHP": 0.5,
+          "regenType": "always",
+          "manaN": 50,
+          "mana0": 50,
+          "regenMana": 1,
+          "def": 13,
+          "defUp": 2,
+          "defType": "large",
+          "spd": 275,
+          "bldtm": 20,
+          "reptm": 20,
+          "sight": 1400,
+          "nsight": 800,
+          "Primary": "_",
+          "upgrades": "_",
+          "tilesets": "A,C",
+          "preventPlace": "_",
+          "requirePlace": "_",
+          "collision": 34
+        },
+        "field_lines": {
+          "unitBalanceID": 24161,
+          "level": 24162,
+          "type": 24163,
+          "goldcost": 24164,
+          "goldRep": 24165,
+          "fused": 24166,
+          "bountydice": 24167,
+          "bountysides": 24168,
+          "bountyplus": 24169,
+          "stockMax": 24170,
+          "stockRegen": 24171,
+          "stockStart": 24172,
+          "HP": 24173,
+          "regenHP": 24174,
+          "regenType": 24175,
+          "manaN": 24176,
+          "mana0": 24177,
+          "regenMana": 24178,
+          "def": 24179,
+          "defUp": 24180,
+          "defType": 24181,
+          "spd": 24182,
+          "bldtm": 24183,
+          "reptm": 24184,
+          "sight": 24185,
+          "nsight": 24186,
+          "Primary": 24187,
+          "upgrades": 24188,
+          "tilesets": 24189,
+          "preventPlace": 24190,
+          "requirePlace": 24191,
+          "collision": 24192
+        }
+      },
+      "UnitWeapons": {
+        "source": "Units/UnitWeapons.slk",
+        "row": 863,
+        "line_start": 23932,
+        "line_end": 23960,
+        "fields": {
+          "unitWeapID": "n00C",
+          "weapsOn": 1,
+          "acquire": 600,
+          "castpt": 0.5,
+          "castbsw": 0.51,
+          "launchZ": 60,
+          "impactZ": 60,
+          "weapType1": "WoodLightBash",
+          "targs1": "enemies",
+          "showUI1": 1,
+          "rangeN1": 100,
+          "RngBuff1": 250,
+          "atkType1": "normal",
+          "weapTp1": "normal",
+          "cool1": 1.4,
+          "dice1": 1,
+          "sides1": 3,
+          "dmgplus1": 7,
+          "dmgpt1": 0.5,
+          "backSw1": 0.3,
+          "splashTargs1": "_",
+          "targCount1": 1,
+          "weapType2": "_",
+          "targs2": "_",
+          "showUI2": 1,
+          "atkType2": "normal",
+          "weapTp2": "_",
+          "splashTargs2": "_",
+          "targCount2": 1
+        },
+        "field_lines": {
+          "unitWeapID": 23932,
+          "weapsOn": 23933,
+          "acquire": 23934,
+          "castpt": 23935,
+          "castbsw": 23936,
+          "launchZ": 23937,
+          "impactZ": 23938,
+          "weapType1": 23939,
+          "targs1": 23940,
+          "showUI1": 23941,
+          "rangeN1": 23942,
+          "RngBuff1": 23943,
+          "atkType1": 23944,
+          "weapTp1": 23945,
+          "cool1": 23946,
+          "dice1": 23947,
+          "sides1": 23948,
+          "dmgplus1": 23949,
+          "dmgpt1": 23950,
+          "backSw1": 23951,
+          "splashTargs1": 23952,
+          "targCount1": 23953,
+          "weapType2": 23954,
+          "targs2": 23955,
+          "showUI2": 23956,
+          "atkType2": 23957,
+          "weapTp2": 23958,
+          "splashTargs2": 23959,
+          "targCount2": 23960
+        }
+      },
+      "UnitData": {
+        "source": "Units/UnitData.slk",
+        "row": 863,
+        "line_start": 12610,
+        "line_end": 12624,
+        "fields": {
+          "unitID": "n00C",
+          "race": "creeps",
+          "prio": 1,
+          "deathType": 3,
+          "death": 3,
+          "canSleep": 1,
+          "cargoSize": 1,
+          "movetp": "foot",
+          "turnRate": 0.5,
+          "propWin": 60,
+          "targType": "ground",
+          "pathTex": "_",
+          "points": 100,
+          "buffType": "_",
+          "canFlee": 1
+        },
+        "field_lines": {
+          "unitID": 12610,
+          "race": 12611,
+          "prio": 12612,
+          "deathType": 12613,
+          "death": 12614,
+          "canSleep": 12615,
+          "cargoSize": 12616,
+          "movetp": 12617,
+          "turnRate": 12618,
+          "propWin": 12619,
+          "targType": 12620,
+          "pathTex": 12621,
+          "points": 12622,
+          "buffType": 12623,
+          "canFlee": 12624
+        }
+      },
+      "UnitAbilities": {
+        "source": "Units/UnitAbilities.slk",
+        "row": 863,
+        "line_start": 2765,
+        "line_end": 2767,
+        "fields": {
+          "unitAbilID": "n00C",
+          "auto": "_",
+          "abilList": "_"
+        },
+        "field_lines": {
+          "unitAbilID": 2765,
+          "auto": 2766,
+          "abilList": 2767
+        }
+      }
+    }
+  },
+  "substat_order": [
+    "sStr",
+    "sCon",
+    "sEnd",
+    "sDex",
+    "sRef",
+    "sInt",
+    "sWis",
+    "sSpi",
+    "sDur"
+  ],
+  "cwl": {
+    "base": {
+      "values": [
+        10,
+        9,
+        9,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      "line": 71663
+    },
+    "growth": {
+      "values": [
+        1,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "line": 71664
+    }
+  },
+  "rectangles": {
+    "M9B": {
+      "bounds": [
+        7072.0,
+        1984.0,
+        7360.0,
+        2240.0
+      ],
+      "line": 163561
+    },
+    "NCB": {
+      "bounds": [
+        6880.0,
+        3296.0,
+        7168.0,
+        3552.0
+      ],
+      "line": 163564
+    },
+    "NDB": {
+      "bounds": [
+        9504.0,
+        1216.0,
+        9792.0,
+        1472.0
+      ],
+      "line": 163565
+    },
+    "NEB": {
+      "bounds": [
+        12064.0,
+        320.0,
+        12352.0,
+        576.0
+      ],
+      "line": 163566
+    },
+    "NFB": {
+      "bounds": [
+        11520.0,
+        2464.0,
+        11808.0,
+        2720.0
+      ],
+      "line": 163567
+    },
+    "NGB": {
+      "bounds": [
+        14784.0,
+        1920.0,
+        15072.0,
+        2176.0
+      ],
+      "line": 163568
+    },
+    "NHB": {
+      "bounds": [
+        15936.0,
+        3200.0,
+        16224.0,
+        3456.0
+      ],
+      "line": 163569
+    },
+    "NIB": {
+      "bounds": [
+        18048.0,
+        2464.0,
+        18336.0,
+        2720.0
+      ],
+      "line": 163570
+    },
+    "NJB": {
+      "bounds": [
+        19456.0,
+        2976.0,
+        19744.0,
+        3232.0
+      ],
+      "line": 163571
+    },
+    "NAB": {
+      "bounds": [
+        21664.0,
+        3232.0,
+        21952.0,
+        3488.0
+      ],
+      "line": 163562
+    },
+    "NBB": {
+      "bounds": [
+        20928.0,
+        1888.0,
+        21216.0,
+        2144.0
+      ],
+      "line": 163563
+    },
+    "MKA": {
+      "bounds": [
+        22464.0,
+        2656.0,
+        22656.0,
+        2848.0
+      ],
+      "line": 162576
+    },
+    "MAA": {
+      "bounds": [
+        22624.0,
+        1760.0,
+        24480.0,
+        3712.0
+      ],
+      "line": 162566
+    },
+    "MBA": {
+      "bounds": [
+        22848.0,
+        2656.0,
+        23040.0,
+        2848.0
+      ],
+      "line": 162567
+    },
+    "MLA": {
+      "bounds": [
+        23552.0,
+        2528.0,
+        23584.0,
+        2560.0
+      ],
+      "line": 162577
+    }
+  }
+}

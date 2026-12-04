@@ -131,3 +131,29 @@ def level_up_talent_points(level):
 
 def level_up_armor(level):
     return 1 + (4 if level > 50 else 0) + (20 if level > 70 else 0)
+
+
+def substat_effective_level(level):
+    # SYO, also the cumulative CWL growth schedule in S7O.
+    return 3 * level - 120 if level > 70 else 2 * level - 50 if level > 50 else level
+
+
+def automatic_substats(level, base, growth):
+    # SZO's target counts, excluding allocated/account/equipment/buff contributions.
+    effective = substat_effective_level(level)
+    return [b + effective * g for b, g in zip(base, growth)]
+
+
+def attribute_accumulator(value):
+    # SBO: R2I truncates toward zero AFTER adding .001, including negative inputs.
+    whole = int(value + .001)
+    return [whole, value - whole]
+
+
+def normal_region_enemy_adjustments(base_hp, level, player_count, scaling_count):
+    # K8N, z<9, BVD=1, BL only. Return requested HP and bonus accumulator deltas.
+    # Native HP setter truncates separately; attack speed/damage retain raw reals.
+    scale = scaling_count + (.3 if player_count == 1 else .5)
+    return [base_hp * scale * .985 + level * 6.25,
+            scale * .4 * 1.35 + level * .4,
+            scale * .7 * 1.6 + level * .4]
