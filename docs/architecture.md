@@ -28,7 +28,7 @@ Do not create a large ECS, custom editor, generalized behavior framework, or ela
 
 ## Representative vertical slice
 
-**Candidate after extraction: Warrior (`H003`) with Shield Slam (`A01M`), a short route into Broodmother's arena, then Broodmother (boss ID 0).** This is a proposed slice, not yet implementation-ready. The source provides attack-power scaling, a melee ability, and a timed multi-phase encounter with eggs/adds and spatial hazards. Exact route enemies and the reward item must still be selected from resolved spawn/loot records. See [mechanical findings](mechanics-v8e.md) for evidence and blockers.
+**Candidate after extraction: Warrior (`H003`) with Shield Slam (`A01M`), a short route into Broodmother's arena, then Broodmother (boss ID 0).** This is a proposed slice, not yet implementation-ready. The source provides attack-power scaling, a melee ability, and a timed multi-phase encounter with eggs/adds and spatial hazards. Broodmother's Mandible is the candidate equipment reward from the recovered four-item epic pool; preserve its original roll and eligibility rather than guaranteeing a drop. Exact route enemies and ordinary generated-item drops remain to resolve. See [mechanical findings](mechanics-v8e.md) for evidence and blockers.
 
 The selected slice must contain:
 

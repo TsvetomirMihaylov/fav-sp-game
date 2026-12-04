@@ -2,7 +2,7 @@
 
 The first populated records are in [8e mechanical findings](mechanics-v8e.md), with source locations, formulas, conditional behavior, arithmetic examples, and unresolved dependencies. The inventory and catalog are in the [reverse-engineering report](reverse-engineering.md). This document retains the evidence schema and completion gates; Phase 1 is not complete.
 
-Additional populated records: [Warrior stat/skill dependencies](warrior-v8e.md) and [damage callbacks](damage-hooks-v8e.md). The checked-in `tests/fixtures/source_math_v8e.json` contains 35 manually calculated source-arithmetic cases, explicitly separate from still-missing original-runtime comparisons.
+Additional populated records: [Warrior stat/skill dependencies](warrior-v8e.md), [damage callbacks](damage-hooks-v8e.md), [Broodmother rewards](rewards-v8e.md), and [progression](progression-v8e.md). The checked-in `tests/fixtures/source_math_v8e.json` contains 73 manually calculated source-arithmetic cases; another test covers 16 saved-level boundaries, explicitly separate from still-missing original-runtime comparisons.
 
 ## Evidence vocabulary
 

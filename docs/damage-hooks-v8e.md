@@ -39,6 +39,14 @@ Thus the examined source supplies stable registration order within a stage; ther
 
 Further Warrior ability registration is reached through P7U's J6L[335..338] dispatch. The named source bodies alone are not proof that those bodies themselves run. Follow registered wrapper targets as done for the phase and buff paths in [Warrior dependencies](warrior-v8e.md).
 
+## Per-callback resets and nested damage
+
+S6N restores PT from its local BJN **before every callback's condition**, including conditions that evaluate false: IU at 56362, LU at 56398, OU at 56427. It also restores source, target, category and several identity fields. LU uses the original BJN; immediately before OU the code assigns BJN=PT from the arithmetic result (56413). Thus a direct PT write in one callback is overwritten before a later callback is evaluated. For example, with input 100 and no modifiers, a LU callback setting PT=40 followed by a false-condition callback leaves PT=100 for the arithmetic. Persistent modifier accumulators such as ST/QT/RT behave differently.
+
+SSN resets PT, QT, RT, ST, TT, UT, WT, VT, source/target, identity fields, critical and absorb flags (56142–56163). S6N calls SSN on dodge and on normal return (56378, 56476). It neither snapshots those accumulators on entry nor restores a parent event on return. RBM only assigns dispatch arguments (26807–26816); HVU immediately calls S6N (172962–172965). UnitDamageUnit also uses shared XT/VT before RBM (67537–67568).
+
+Consequently nested calls use the same modifier state and can reset the enclosing event's accumulators when they return. The enclosing loop restores some fields before its next callback, but not QT/RT/ST/TT/UT or absorb state. This is a source-visible dependency on callback order, not a reason to silently replace it with an isolated event stack. For OU specifically, late RT mutations are not automatically reapplied to damage; direct PT mutations may also disappear at the next callback. Native events, TriggerExecute behavior and callbacks that sleep still require a runtime trace before claiming exact resulting HP loss.
+
 ## Required validation
 
 Create original-runtime traces for an ordinary attack, blocked attack, Shield Slam on a regular enemy, Shield Slam on Broodmother, reflected attack, and Nightmare egg damage. Record stage entry/exit values PT/ST/RT/QT/TT/UT, AU/FB flags, callback order, nested-call depth, native damage events, and before/after HP. These traces should settle whether late mutations or nested state resets affect subsequent callbacks. Until then, isolated formula tests validate arithmetic only.

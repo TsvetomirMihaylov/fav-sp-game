@@ -1,0 +1,163 @@
+{
+  "map_sha256": "0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a",
+  "script_sha256": "3f379c87d5964dc204349f4ca170105c5bb9fa3c62fb5ea90272c0dd06b9e920",
+  "status": "Verified source templates; not runtime measurements or a complete loot system.",
+  "pool": "BBL[1*50 + slot]",
+  "items": [
+    {
+      "slot_id": 1,
+      "subtype_id": 0,
+      "required_level": 8,
+      "rarity_id": 4,
+      "price": 232,
+      "ability_rawcode_integer": 1110455624,
+      "item_rawcode_integer": 1227895883,
+      "name": "Broodmother's Web",
+      "description": "It's sticky...",
+      "definition_line": 28681,
+      "name_line": 37277,
+      "stats": [
+        {
+          "stat_id": 8,
+          "value": 14,
+          "line": 28682
+        },
+        {
+          "stat_id": 9,
+          "value": 9,
+          "line": 28683
+        },
+        {
+          "stat_id": 10,
+          "value": 7,
+          "line": 28684
+        },
+        {
+          "stat_id": 12,
+          "value": 0.25,
+          "line": 28685
+        },
+        {
+          "stat_id": 2,
+          "value": 6,
+          "line": 28686
+        }
+      ],
+      "item_rawcode": "I04K",
+      "pool_slot": 1,
+      "pool_assignment_line": 28687,
+      "RTG": 1,
+      "RUG": 10
+    },
+    {
+      "slot_id": 1,
+      "subtype_id": 0,
+      "required_level": 8,
+      "rarity_id": 4,
+      "price": 232,
+      "ability_rawcode_integer": 1110455624,
+      "item_rawcode_integer": 1227895884,
+      "name": "Broodmother's Mandible",
+      "description": "... Yuck!",
+      "definition_line": 28693,
+      "name_line": 37279,
+      "stats": [
+        {
+          "stat_id": 19,
+          "value": 3.88,
+          "line": 28694
+        },
+        {
+          "stat_id": 4,
+          "value": 10,
+          "line": 28695
+        },
+        {
+          "stat_id": 0,
+          "value": 6,
+          "line": 28696
+        },
+        {
+          "stat_id": 6,
+          "value": 14,
+          "line": 28697
+        }
+      ],
+      "item_rawcode": "I04L",
+      "pool_slot": 2,
+      "pool_assignment_line": 28698,
+      "RTG": 1,
+      "RUG": 10
+    },
+    {
+      "slot_id": 8,
+      "subtype_id": 0,
+      "required_level": 8,
+      "rarity_id": 4,
+      "price": 232,
+      "ability_rawcode_integer": 1110455623,
+      "item_rawcode_integer": 1227895885,
+      "name": "Vormur Archmage Signet",
+      "description": "",
+      "definition_line": 28704,
+      "name_line": 37281,
+      "stats": [
+        {
+          "stat_id": 8,
+          "value": 14,
+          "line": 28705
+        },
+        {
+          "stat_id": 10,
+          "value": 10,
+          "line": 28706
+        },
+        {
+          "stat_id": 12,
+          "value": 0.25,
+          "line": 28707
+        }
+      ],
+      "item_rawcode": "I04M",
+      "pool_slot": 3,
+      "pool_assignment_line": 28708,
+      "RTG": 1,
+      "RUG": 10
+    },
+    {
+      "slot_id": 8,
+      "subtype_id": 0,
+      "required_level": 8,
+      "rarity_id": 4,
+      "price": 232,
+      "ability_rawcode_integer": 1110455623,
+      "item_rawcode_integer": 1227895886,
+      "name": "Vormur Fighter Signet",
+      "description": "",
+      "definition_line": 28714,
+      "name_line": 37283,
+      "stats": [
+        {
+          "stat_id": 6,
+          "value": 16,
+          "line": 28715
+        },
+        {
+          "stat_id": 9,
+          "value": 12,
+          "line": 28716
+        },
+        {
+          "stat_id": 1,
+          "value": 6,
+          "line": 28717
+        }
+      ],
+      "item_rawcode": "I04N",
+      "pool_slot": 4,
+      "pool_assignment_line": 28718,
+      "RTG": 1,
+      "RUG": 10
+    }
+  ]
+}

@@ -31,6 +31,17 @@ class SourceArithmeticTests(unittest.TestCase):
             previous = current
         self.assertAlmostEqual(total, 151.0)
 
+    def test_saved_level_boundaries_preserve_source_irregularities(self):
+        path = Path(__file__).resolve().parents[1] / 'data/source/v8e/progression.json'
+        thresholds = json.loads(path.read_text())['save_level_thresholds']
+        # Independently reviewed EMA and EJP/GZP boundaries; not a native XP curve.
+        for xp, expected in [(-1, 1), (0, 1), (29, 1), (30, 2), (114, 2),
+                             (115, 3), (3320, 14), (3321, 15), (3369, 15),
+                             (3370, 16), (4246, 16), (4247, 17),
+                             (90749, 79), (90758, 79), (90759, 80), (90760, 1)]:
+            with self.subTest(xp=xp):
+                self.assertEqual(reference_math.saved_level_lookup(xp, thresholds), expected)
+
 
 if __name__ == '__main__':
     unittest.main()

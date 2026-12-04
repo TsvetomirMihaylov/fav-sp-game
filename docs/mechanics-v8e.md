@@ -90,7 +90,7 @@ Explicit object fields for levels 1 and 2: cooldown acdn=3.5 seconds, mana cost 
 
 **Verified source:** UGM (28127–28133) adds the integer award to QB[p], clamps QB only above 90,749, then calls AddHeroXP with the original award. The native hero XP and QB accumulator can therefore differ. No lower clamp is present here.
 
-The EMA table at 87215–87295 records values for indices 0–80. Examples: 1=0, 2=30, 3=115, 4=228, 15=3321, 16=3370, 17=4247, 79=88518, 80=90759. These are literal source values, not a confirmed smooth level curve. Other code uses EMA when adding XP (e.g. 99913,99926). The level-80 entry differs by 10 from the QB cap; irregular steps require tracing table consumers and actual native level transitions. Kill XP awards, sharing/range, penalties, and repeatable progression remain unresolved.
+The EMA table at 87215–87295 records values for indices 0–80. Examples: 1=0, 2=30, 3=115, 4=228, 15=3321, 16=3370, 17=4247, 79=88518, 80=90759. These are literal source values, not a confirmed smooth level curve. Other code uses EMA when adding XP (e.g. 99913,99926). The level-80 entry differs by 10 from the QB cap; irregular steps require tracing table consumers and actual native level transitions. The [progression follow-up](progression-v8e.md) now traces kill-award range/order, registered level events, save-table consumers, and the separately sampled native C9D table. The cap discrepancy and native thresholds remain unresolved.
 
 ## BOSS-00 — Broodmother encounter
 
@@ -130,7 +130,7 @@ Nightmare callbacks V2R and V7R are registered through SYN into the OU stage. Th
 
 ### Victory, reset, and rewards
 
-WAR sets inactive/completed state, disables triggers, updates quests and achievements, removes encounter units, and branches on difficulty and HLE/HME flags. Its standard item loop begins at i=0 and exits when i>F5N(IDE): the loop is inclusive. F5N returns `BVD+1+R2I(IDE*0.35)`; do not miscount drops as F5N rather than F5N+1 iterations. Each iteration then selects category/index through other helpers. Item identity, conditional probability, and special rewards remain unresolved; iteration count alone is not a loot table.
+WAR sets inactive/completed state, disables triggers, updates quests and achievements, removes encounter units, and branches on difficulty and HLE/HME flags. The [reward follow-up](rewards-v8e.md) resolves the named epic pool, eligibility, rounding, quality and Mandible contributions. Its standard item loop begins at i=0 and exits when i>F5N(IDE): the loop is inclusive. F5N returns `BVD+1+R2I(IDE*0.35)`; do not miscount drops as F5N rather than F5N+1 iterations. Each iteration then selects category/index through other helpers. Ordinary generated-item identity and probabilities, relics, and some special-mode combinations remain unresolved; iteration count alone is not a loot table.
 
 WIR clears phase/active flags, resets counters, pauses timers, removes adds, restores visibility/state, and calls reset helpers before a five-second pause ends. Initialization at 166410–166419 connects WJR/WKR to region entry and WGR/WIR to region exit. Resolve the reset helpers, death dispatch, and all WGR branches before claiming a complete reset state machine.
 

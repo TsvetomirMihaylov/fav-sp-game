@@ -1,43 +1,47 @@
 # TKoK continuation — Phase 1 active
 
-Updated 2026-12-03. The Warrior/callback/arithmetic analysis milestone is complete; the larger game project and Phase 1 are not complete. Read `docs/warrior-v8e.md`, `docs/damage-hooks-v8e.md`, and `docs/mechanics-v8e.md` before continuing.
+Updated 2026-12-04. The reward, buff-lifecycle and progression-source milestone is complete. The larger game and Phase 1 are NOT complete; no playable executable or Windows installer exists. Read this file before resuming; reconcile it with git status/log.
 
 ## Objective and constraints
 
-User clarification 2026-12-03: deliver an installable Windows desktop game for another computer. Default Windows 10/11 x64; bundle required game/runtime/data files. No Godot/Python/Node/repository/raw map required on the player's machine. Add Windows export and installer validation to the prototype/slice milestones. See docs/architecture.md.
+Reconstruct TKoK 3.5.15 **English Version 8e** as a mechanically faithful standalone RPG, eventually with pure solo and AI party modes sharing an engine. First resolve a structured source specification; do not invent missing mechanics or generate the whole game prematurely. Placeholder graphics are acceptable.
 
-Reconstruct TKoK 3.5.15 English Version 8e as a mechanically faithful standalone RPG, eventually with pure solo and AI party modes. First resolve a structured source specification. Do not invent missing mechanics or generate the full game. Prior session authorized pushing to `TsvetomirMihaylov/fav-sp-game`, remote `origin`, branch `main`. Existing GitHub authentication skill supplies credentials without exposing them.
+User clarified: deliver an **installable Windows desktop game for another computer**. Default Windows 10/11 x64. Bundle executable/runtime/data, with no editor, Python/Node, repository or Warcraft map required on the player's machine. Prototype/export/installer and clean-Windows validation gates are in `docs/architecture.md` and `docs/roadmap.md`. Godot/NSIS/Wine were not found in this environment; none has been installed by this continuation.
 
-## State and completed work
+## Repository and evidence
 
-- Previous session `01a232ef-7d56-7a82-acca-249b238b6037` stopped at a usage limit during SLK parsing. This session resumed from that failure, not from stale README claims that the map was missing.
-- Target: `maps/TKoK_Eastern-3515-8e.w3x`, 22,429,766 bytes, SHA-256 `0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a`. Embedded English Version 8e — 2026/09/01.
-- All 1,610 enumerated files are in `extracted/<hash>/raw/`; manifest and original map hashes verified. Raw content is ignored by Git.
-- Fixed `tools/analyze_map.py` to carry F-record cell coordinates, preserve spreadsheet error cells, and retain field line locations. Full analysis succeeds: 1,128 custom abilities, 526 custom buffs, 1,455 unit rows, 1,490 item rows, 191,441 JASS lines / 9,183 functions.
-- Python decoder is primary: UTF-8, exact float bytes, strict binary consumption. Node 4.0.4 is optional and lossy: Latin-1 text, three-decimal floats, NUL-to-zero ID substitution. `tools/verify_analysis.py` accounts for those limits; all 18,876 field modifications compare successfully under its documented rules. Never substitute Node JSON for primary evidence.
-- Nine parser/extraction regression tests passed; all 1,610 hashes verified; Python compilation and diff whitespace checks passed. See `docs/tooling.md` for commands. No Warcraft runtime tests were run.
-- Updated source acquisition, source catalog/report, mechanical spec, roadmap, architecture, and README. Added `docs/mechanics-v8e.md` with source line/offset evidence for damage/scaling/Shield Slam/XP/Broodmother and explicit unresolved dependencies.
-- Candidate slice: Warrior H003 with Shield Slam A01M plus Broodmother, source route and reward still to resolve. No playable runtime exists.
-- At session start the package files and three extraction/analysis tools were untracked prior-agent work; they were reviewed and included in this milestone. No unrelated user changes were found. Check git status/log for publication state rather than relying on a stale commit hash here.
+- Root `/home/vibehacker/My_stuff/vibe_coding/tkok`; branch `main`; remote `https://github.com/TsvetomirMihaylov/fav-sp-game.git`. User previously authorized pushing. Use the `github-local-auth` skill/helper; never print credentials. This continuation started clean at pushed commit `c2d802c`. Check current git log/status for its final publication state.
+- Target `maps/TKoK_Eastern-3515-8e.w3x`, 22,429,766 bytes, SHA-256 `0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a`.
+- Raw source: `extracted/<hash>/raw/war3map.j`; 191,441 lines / 9,183 functions. Script SHA-256 `3f379c87d5964dc204349f4ca170105c5bb9fa3c62fb5ea90272c0dd06b9e920`. Always select this exact extraction, not a glob: an older release is also present.
+- 1,610 enumerated files extracted and hashes verified earlier. Python object/SLK analysis is primary. Node wc3maptranslator 4.0.4 is optional/lossy; comparison accounts for Latin-1, float rounding, and NUL-ID substitutions. See `docs/tooling.md`. Maps/raw assets/dependencies stay ignored; reviewed `data/source/` artifacts are tracked.
+- Candidate slice: Warrior H003, Shield Slam A01M, approach route into Broodmother, source-defined reward. Mandible is the candidate equipment reward from the original four-item epic pool, not a guaranteed drop.
 
-## Latest continuation results
+## Completed findings — do not repeat
 
-- Windows 10/11 x64 installable desktop game is the delivery target; installer must bundle the executable and all required game/runtime data. The other computer must not need developer tools or the Warcraft map. Windows export/installer/clean-machine validation gates are recorded in architecture and roadmap. Godot, NSIS/makensis and Wine were not found in this environment; no export/installer exists yet.
-- Added `tools/index_damage_hooks.py`: 320 lexical registration sites (IU 43, LU 236, OU 41), zero unresolved stage calls/attachments in this source. Output is `analysis/damage-hooks.json`. These are sites, not live callbacks; generated duplicates and branch reachability must not be conflated. Priorities are all initialized to 10 and equal-priority sorting is stable.
-- Added `tools/reference_math.py` and 35 manually calculated source fixtures. The 16-test suite passes, including parser/indexer checks and numerical subcases. Python binary64 math is NOT JASS/native runtime validation.
-- Warrior talent names/rank gates, AP attribute/talent/equipment contribution paths and update dispatch are documented. `H9O` replaces prior tracked AP contribution; don't accumulate on refresh. `R5O -> QUM(14) -> J9L[14] -> I9U -> H9O`; `R7O -> RCM(16) -> KSL[16] -> I8U -> H8O`.
-- Block uses preliminary ST reduction and stacks multiplicatively with 5% stance reduction. V2N/URN implement soft thresholds 70/80, not hard caps. Raw 100 produces 77.03125 / 83.030303.
-- Broodmother's K9H template flag plus WKR's FJA assignment closes her FGN bonus branch. General FGN still uses ambient GetFilterUnit incorrectly/suspiciously.
-- Shield Slam FND is configured nonperiodic (interval 0), so default buff timer does not invoke its QAU damage callback. Do not invent bleed damage from a named callback. Indomitable starts FPD=true and alternates an ability reset on first cast, no reset on second. Native cooldown effects still unmeasured.
-- Explicit reflection predicate A4Q checks target buff but attacker-indexed talents; generic MXG buff reflection effects and nested damage remain unresolved. Do not silently change DU to BU.
+- `docs/mechanics-v8e.md`: initial scaling, damage pipeline, Shield Slam, Broodmother phases. `docs/warrior-v8e.md`: talent gates, AP contribution paths, block/stance and buff effects. `docs/damage-hooks-v8e.md`: 320 lexical sites (IU43/LU236/OU41), stable equal-priority sorting; sites are not live callback counts/order.
+- AP talent contribution H9O replaces old JXG; refreshes must not accumulate it. R5O → QUM(14) → J9L14 → I9U → H9O; R7O → RCM(16) → KSL16 → I8U → H8O. Block has soft thresholds 70/80; stance and block reduce multiplicatively.
+- Broodmother's K9H template flag makes the FGN bonus branch true. FGN's ambient GetFilterUnit behavior remains questionable for other targets. FND's default timer is nonperiodic: do not infer a bleed from its registered-but-unscheduled damage callback.
+- FOD L1G maps to armor, MBG to attack critical power (soft threshold 400 with hidden raw state); MXG is not an ESO generic reflection stat. Buff refresh removes old contributions, clears fields, then reapplies. A2Q overwrites shared FQD on EVERY cast; delayed A1Q does not capture its caster. Native cooldown/mana timing remains unmeasured. Explicit A4Q reflection uses attacker-indexed talents; do not silently fix it.
+- S6N restores PT from local BJN before EVERY callback condition, including false ones. Direct PT edits disappear before a later callback. SSN resets shared accumulators after nested damage; RBM/HVU/S6N do not restore parent modifiers. OU RT mutations occur after arithmetic. Runtime event/sleep behavior remains unverified.
+- `docs/rewards-v8e.md`: real death dispatch, HLE egg-death invalidation versus L5O cleanup suppression, HME/HOE conditions, epic pool and roll counts, quality scaling and Mandible contributions. Ordinary WAR drops draw flat-list offsets -1..count-1 and apply B8 to stored template IDs; later A8 reset/cap prevents assuming identity. Do not repair or assign guessed probabilities.
+- `tools/recover_broodmother_rewards.py` extracts four named templates to `data/source/v8e/broodmother_epics.json`, with source IDs/lines/fingerprint. It is a narrow reader, not a JASS interpreter. I04K Web, I04L Mandible, I04M Archmage Signet, I04N Fighter Signet. Actual drop eligibility/quality belongs to the documented source branches.
+- `docs/progression-v8e.md` and `data/source/v8e/progression.json`: all 81 EMA literals, EJP/GZP save lookup, UGM cap and native forwarding, kill XP range/order, CIP initialization and registered CNP level-up path. Native C9D is sampled using GetHeroXP/SetHeroLevel at 97854–97869; its values remain unknown. GC stays zero, so it does not resolve QB cap 90749 vs EMA[80]=90759. Save lookup maps 90749→79,90759→80,90760→1. Do not substitute EMA for native leveling.
+- CNP grants 1 talent point on even levels, also odd levels≥45, plus 2 at level 50. Armor increment is 1 through 50, 5 through 70, 25 afterward. It refills HP/mana before stat updates. CKD suppresses load-time level events. S7O and CNP both refresh R5O/R7O. Warrior CWL defaults/full loading/native growth remain open.
+- UV is **Empowered Heartcore**, distinct from bChampionMode. `epic_drop_budget` parameter names reflect UV; BMN's separate Champion branch uses bChampionMode.
+
+## Checks and changed files
+
+`python3 -m unittest discover -s tests -v`: **23 tests pass**, including **73 numerical cases and 16 saved-level boundary cases**. Python compilation and diff whitespace checks passed. Reward artifact reproduced byte-for-byte; all four rawcodes exist in primary ItemData. All 81 EMA values matched source literals. No original-game runtime or Windows execution checks.
+
+This continuation's changes: README; architecture/spec/roadmap/tooling; Warrior/damage/mechanics docs; new reward/progression docs; new two `data/source/v8e/` JSON files; reward recovery tool/tests; reference math, its tests/fixture; this handoff. No preexisting unrelated user edits found. No known running processes or pending approvals/questions.
 
 ## Next concrete actions
 
-1. Close remaining Warrior initialization/load/level and generic buff-effect paths. Trace MXG/MBG/L1G effect application, native cooldown reset, and simultaneous-cast FQD state. Talent names/gates, AP contribution formulas, and R5O/R7O dispatch are already documented; do not redo them.
-2. Use the completed lexical IU/LU/OU inventory to trace actual runtime registration order and nested-event behavior. `S6N` 56327–56480; RBM → KQL[1] → HVU. BMN 42398–42436 and BNN 42453–42460 are documented. Do not infer native armor from DefenseArmor=0.01 alone.
-3. Complete Broodmother helpers/geometry/aggro/loot. Timers are 35/35/5 seconds; registered phase callbacks CWV/CXV/CYV are at 182249–182366, not just the named duplicate phase functions. WKR/WIR/WAR entry points are documented.
-4. Investigate VVR's first VOR(0) call despite HWE initialization at slots 1–4. Nightmare mitigation callbacks are in OU after mitigation arithmetic; do not assume advertised reduction takes effect. No speculative repairs.
-5. Resolve progression discrepancy: UGM caps QB at 90749 (28127–28133), EMA[80]=90759 (87295), with native AddHeroXP receiving the original award. Also resolve one approach enemy and full reward/drop path.
-6. Extend the existing numerical fixtures and obtain original-runtime traces; then build the combat prototype with Windows export/packaging. Keep solo/companion adaptations separate and do not claim Windows validation based on Linux tests/export alone.
+1. Recover Warrior CWL defaults, full substat application, native attributes/attack interception, and remaining load paths. CIP/CNP dispatch and grant arithmetic are already documented.
+2. Trace actual callback initialization order and native damage boundaries. S6N56327–56480; QHN54360–54381. Obtain runtime traces before deciding how to handle shared-state anomalies; do not infer native armor from DefenseArmor=0.01 alone.
+3. Close Broodmother helpers/geometry/aggro/reset and choose a source approach enemy. Phases use registered CWV/CXV/CYV182249–182366, nominal 35/35/5 seconds. Investigate VVR131835's VOR(0) despite HWE[1..4] initialization, and GWE/GXE both reading centerX166407–166408.
+4. Reconstruct actual flat ordinary-loot storage and template-ID/index mapping; complete relic/special-mode branches as needed. Named epic pool recovery is finished. General-mode AQN extra count versus SLM's locally overwritten SOM is another flagged edge case.
+5. Capture C9D/QB/GetHeroXP at save/load/death and 79→80; settle the cap discrepancy, native curve and multi-level event timing. Complete remaining account/event multipliers for final XP awards.
+6. Finish the slice specification/comparison fixtures, then implement the combat prototype and Windows export/packaging. Keep solo/companion adaptations separate. A Linux run/export alone is not Windows install validation.
 
-No pending user questions or approvals; no known running processes. Original-runtime verification still needs a compatible Warcraft installation/recordings, but substantial source tracing can continue locally.
+Original-runtime verification needs a compatible Warcraft installation/recordings, but substantial source work remains possible locally. Update this checkpoint at milestones; do not reset the session yourself or treat a handoff as completing the game.

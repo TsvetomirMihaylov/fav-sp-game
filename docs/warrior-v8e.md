@@ -50,7 +50,7 @@ Target buff FND is registered at 164965 with callback IDs 339/340/341. The actua
 
 Consequently the default FND timer **does not schedule QAU periodic damage**, even though QAU contains a damage expression and P9U can store 2× Shield Slam damage in MJG. Do not invent a periodic damage effect from the callback's name alone. An external dispatch or mutation would require separate evidence. Natural expiry calls the on-end path, which disables LDO only when FGN is false. LDO itself includes immunity/resistance branches (66740–66819), so nominal buff duration is not proof of actual control duration.
 
-Self buff FOD uses callback 342/P8U. It conditionally sets armor from an item, MXG=1 under Defensive Stance at Improved Shield Slam rank≥3, or MBG=100 under Aggressive Stance. Those generic buff fields still need full effect-hook tracing.
+Self buff FOD uses callback 342/P8U. Its stat application and refresh behavior are now traced below.
 
 Indomitable rank≥2 enables the double-cast path. FPD[0..6] starts true (164970–164976). A2Q toggles it false on the first enabled cast and schedules A1Q after 0.001 seconds, then true on the second cast without a reset. A1Q subtracts 5 mana and removes/re-adds A01M at its prior level. This is a timed ability reset, not a fully modeled charge system. Whether it resets cooldown and how it interacts with the native 10-mana cost require Windows Warcraft observation. FQD is a shared global, so simultaneous casts are an additional timing dependency.
 
@@ -69,12 +69,30 @@ V2N (57453–57468) maintains an uncapped HBG accumulator and exposes G5G throug
 
 These are diminishing-return thresholds, **not hard caps**. A raw value of 100 gives 77.03125 or approximately 83.030303 respectively. V4N uses the 70 branch for attack crit chance. Setter bookkeeping uses the difference from the current exposed value to update the hidden accumulator, so a sequence of updates must preserve both values rather than repeatedly applying URN to an already-diminished result.
 
-Shield Slam's explicit reflection condition A4Q reads talents via XS[DU], the attacker's player, while checking the FOD buff on MT, the target (101873–101875). Its action reverses source and target through UnitDamageUnit in IU. This ownership mismatch and nested global damage state require investigation; do not silently substitute BU or assume it proves all FOD reflection is broken, because generic buff-effect hooks remain separate.
+Shield Slam's explicit reflection condition A4Q reads talents via XS[DU], the attacker's player, while checking the FOD buff on MT, the target (101873–101875). Its action reverses source and target through UnitDamageUnit in IU. This ownership mismatch and nested global damage state require investigation; do not silently substitute BU. ESO does not implement a generic reflection effect for MXG.
+
+## Self-buff effects and replacement lifecycle
+
+FOD is registered nonperiodic with K7G=true (164966; ECO 60215–60226). E1O invokes its on-add callback before calling ESO with that sign flag (60465–60471). P8U (175755–175770) initializes MXG=0, then:
+
+- When the specified item BBL[14*50+4] is equipped, sets L1G to `20 + NDO(caster)`. For a hero, NDO returns GetHeroLevel (67872–67877). ND[11], tested by the cast path, refers to this same item (33398–33399).
+- With Improved Shield Slam rank≥3 and Defensive Stance, sets MXG=1.
+- With Improved Shield Slam rank≥3 and Aggressive Stance, sets MBG=100.
+
+ESO maps L1G to WTN plus armor bookkeeping X9N, and MBG to VHN plus bookkeeping YJN (60331–60334, 60371–60374). **MBG is attack critical power, not crit chance or AP.** VHN adds to exposed GXG through VGN; VGN updates hidden aTrueACP by the requested delta, then applies URN above 400 (57247–57267). That branch is `400 + 650*(raw-400)/(raw+400)` (57100–57101). Raw 500 exposes about 472.2222. The +100 buff contribution therefore need not increase exposed critical power by exactly 100. UnitDamageUnit uses the applicable critical-power percentage in its multiplier after selecting whether a hit crits (67537–67568).
+
+WTN retains the real armor accumulator GNG but uses R2I when toggling binary native armor abilities (57902–57943). This resolves how the armor buff reaches the engine, but not the engine's damage mitigation formula.
+
+MXG is absent from ESO's generic stat mappings (60307–60410). P8U's MXG=1 is a stored per-buff marker; A4Q's explicit reflection predicate checks FOD and talents directly without reading MXG. Do not invent a universal reflection stat from that assignment.
+
+Refreshing the same buff uses the existing record: FFO marks refresh, optionally dispatches the old end callback, removes old signed contributions through ESO, clears fields through EOO, replaces caster/target/duration, then invokes E1O and restarts the timer (60578–60618). Expiry removes contributions with the opposite sign before its end callback (60438–60454). Consequently a refresh recomputes and **replaces** the contribution; it does not stack a second +100 critical-power bonus. For FOD, end callback ID is zero; no custom end body is specified in its registration.
+
+A2Q's duration matrix (101839–101852) is exact: Aggressive Stance gives 3 seconds with the item and 1 without; without Aggressive Stance, 2.1 seconds with the item and 1.5 without. Entry requires the item or Improved Shield Slam rank≥3. A1Q's delayed reset reads shared FQD; every A2Q cast overwrites FQD, even a cast that does not schedule a reset. If another cast runs before the first timer callback, it changes which unit that callback addresses. The source does not capture the original caster per timer. Actual scheduling, cooldown and mana outcomes remain runtime tests.
 
 ## Numerical studies and remaining work
 
-`tools/reference_math.py` implements only isolated, source-backed arithmetic: scaling, random bounds, Shield Slam, AP contributions, diminishing returns, reduction stacking, and the S6N arithmetic block. Thirty-five manually calculated fixtures are in `tests/fixtures/source_math_v8e.json`; an additional test covers replacement of the prior talent AP contribution.
+`tools/reference_math.py` implements isolated, source-backed arithmetic: scaling, random bounds, Shield Slam, AP contributions, diminishing returns, reduction stacking, the S6N arithmetic block, reward/quality formulas, and level-up grants. Seventy-three manually calculated fixtures are in `tests/fixtures/source_math_v8e.json`; an additional test covers replacement of the prior talent AP contribution.
 
 The studies use Python binary64 and do not claim JASS float precision, RNG sequences, native armor, event semantics, cooldown behavior, or a full character simulation. They are developer-only verification tools and will not be a prerequisite for installing the Windows game.
 
-Next resolve native armor/attack interaction, complete generic buff effects and damage reentrancy, close the stat initialization/load paths, and obtain runtime traces for the flagged scheduling/ownership issues. The Windows build pipeline should be established with the first runnable combat prototype; full game implementation remains separate from these arithmetic studies.
+The [progression follow-up](progression-v8e.md) traces CIP initialization and registered level-up refreshes. Next resolve native armor/attack interaction, Warrior CWL defaults and remaining load/substat paths, and obtain runtime traces for the flagged scheduling/ownership and shared-damage-state issues. FOD's generic effect mapping and refresh lifecycle are source-resolved above; other buffs remain separate. The Windows build pipeline should be established with the first runnable combat prototype; full game implementation remains separate from these arithmetic studies.

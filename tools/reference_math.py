@@ -48,7 +48,9 @@ def diminished_stat(raw, threshold):
         return 70. + 30. * (raw - 70.) / (raw + 28.)
     if threshold == 80:
         return 80. + 20. * (raw - 80.) / (raw + 32.)
-    raise ValueError('This study only includes the verified 70/80 chance-stat branches')
+    if threshold == 400:
+        return 400. + 650. * (raw - 400.) / (raw + 400.)
+    raise ValueError('This study only includes the verified 70/80/400 stat branches')
 
 
 def stack_reduction(current, addition):
@@ -62,3 +64,70 @@ def damage_arithmetic(damage, preliminary_reduction, amplification, flat_bonus,
     bonus = damage * amplification + flat_bonus
     removed = (damage + bonus) * reduction + flat_reduction
     return damage + (bonus - removed)
+
+
+def standard_broodmother_drop_attempts(difficulty, player_count_at_pull):
+    # WAR's inclusive 0..F5N loop only runs outside Nightmare.
+    if difficulty == 4:
+        return 0
+    return max(0, difficulty + 2 + int(player_count_at_pull * .35))
+
+
+def epic_drop_budget(difficulty, player_count, empowered_heartcore, empowered_level,
+                     account_multiplier, luck_bonus, pioneer_enabled):
+    # CalculateBossEpicDrops only. RYO applies the KJD buff and other branches later.
+    value = 0.
+    if difficulty == 1:
+        value = .18 + player_count * .02
+    elif difficulty == 2:
+        value = 1. + player_count * .1
+    elif difficulty == 3:
+        value = 1. + player_count * .5
+        if empowered_heartcore:
+            value *= .5 + .5 * empowered_level
+    elif difficulty == 4:
+        value = 1.5 + player_count * .5
+    value = value * account_multiplier + luck_bonus
+    if pioneer_enabled:
+        value += difficulty * 2
+    return value
+
+
+def rounded_drop_count(budget, roll, extra):
+    # RYO's final rounding after budget adjustments, excluding General Mode.
+    # Strict < matters at both integer budgets and exact fractional boundaries.
+    whole = int(budget)
+    return whole + (1 if roll < budget - whole else 0) + extra
+
+
+def equipment_quality_factor(quality):
+    # J4N explicitly initializes indices 0..50; other indices are outside this study.
+    if not isinstance(quality, int) or not 0 <= quality <= 50:
+        raise ValueError('Expected an initialized quality index, 0..50')
+    return 1. + .02778 * quality
+
+
+def saved_level_lookup(xp, thresholds):
+    # EJP/GZP table lookup for save data, NOT native Warcraft leveling.
+    if xp < 0 or xp > 90759:
+        return 1
+    if xp == 90759:
+        return 80
+    level = 2
+    while xp >= thresholds[level]:
+        level += 1
+    return level - 1
+
+
+def script_xp_award(current, award):
+    # UGM caps only QB and forwards the unchanged award to AddHeroXP.
+    return [min(current + award, 90749), award]
+
+
+def level_up_talent_points(level):
+    # CNP's per-event grant, excluding the initial point in CIP.
+    return int(level % 2 == 0) + int(level % 2 == 1 and level >= 45) + (2 if level == 50 else 0)
+
+
+def level_up_armor(level):
+    return 1 + (4 if level > 50 else 0) + (20 if level > 70 else 0)

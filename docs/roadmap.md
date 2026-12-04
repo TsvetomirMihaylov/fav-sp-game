@@ -2,7 +2,7 @@
 
 ## Phase 1 — Reverse engineering
 
-Current phase. Target acquisition, extraction, table decoding, and script indexing are complete. Initial damage/scaling/Shield Slam/Broodmother findings are documented. Warrior talent gates, AP contribution paths, block/stance arithmetic, and default buff scheduling are traced; 320 callback registration sites are indexed and 35 arithmetic examples have executable checks. Next close native armor/event behavior, the remaining stat/load/buff paths, encounter helpers, progression conflicts, and one reward path. Exit with a complete slice specification and comparison fixtures. Unknown systems remain explicitly unknown.
+Current phase. Target acquisition, extraction, table decoding, and script indexing are complete. Initial damage/scaling/Shield Slam/Broodmother findings are documented. Warrior talent gates, AP contribution paths, block/stance arithmetic, and default buff scheduling are traced; 320 callback registration sites are indexed and 73 arithmetic examples have executable checks. FOD stat effects/replacement, per-callback damage resets, and the four named Broodmother epic templates and conditional rolls are traced. XP award paths, the separate save/native tables, and registered level-up refreshes are documented; native XP values remain unmeasured. Next close native armor/event behavior, stat initialization/load paths, encounter helpers, progression conflicts, and ordinary generated-item drops. Exit with a complete slice specification and comparison fixtures. Unknown systems remain explicitly unknown.
 
 ## Phase 2 — Combat prototype
 
