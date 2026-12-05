@@ -1,6 +1,6 @@
 # TKoK continuation — Phase 1 active
 
-Updated 2026-12-04. The Warrior growth and approach-enemy source milestone is complete. The larger game and Phase 1 are NOT complete; no playable executable or Windows installer exists. Read this file before resuming; reconcile it with git status/log.
+Updated 2026-12-05. The native-damage boundary source milestone is complete. The larger game and Phase 1 are NOT complete; no playable executable or Windows installer exists. Read this file before resuming; reconcile it with git status/log.
 
 ## Objective and constraints
 
@@ -10,7 +10,7 @@ User clarified: deliver an **installable Windows desktop game for another comput
 
 ## Repository and evidence
 
-- Root `/home/vibehacker/My_stuff/vibe_coding/tkok`; branch `main`; remote `https://github.com/TsvetomirMihaylov/fav-sp-game.git`. User previously authorized pushing. Use the `github-local-auth` skill/helper; never print credentials. This continuation started clean at pushed commit `4bfe1da`. Check current git log/status for its final publication state.
+- Root `/home/vibehacker/My_stuff/vibe_coding/tkok`; branch `main`; remote `https://github.com/TsvetomirMihaylov/fav-sp-game.git`. User previously authorized pushing. Use the `github-local-auth` skill/helper; never print credentials. This continuation started at pushed commit `8e9890d` with two preexisting untracked task files: `tools/damage_boundary.py` and `tests/test_damage_boundary.py`. Both were reviewed and extended, not discarded. Check current git log/status for final publication state.
 - Target `maps/TKoK_Eastern-3515-8e.w3x`, 22,429,766 bytes, SHA-256 `0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a`.
 - Raw source: `extracted/<hash>/raw/war3map.j`; 191,441 lines / 9,183 functions. Script SHA-256 `3f379c87d5964dc204349f4ca170105c5bb9fa3c62fb5ea90272c0dd06b9e920`. Always select this exact extraction, not a glob: an older release is also present.
 - 1,610 enumerated files extracted and hashes verified earlier. Python object/SLK analysis is primary. Node wc3maptranslator 4.0.4 is optional/lossy; comparison accounts for Latin-1, float rounding, and NUL-ID substitutions. See `docs/tooling.md`. Maps/raw assets/dependencies stay ignored; reviewed `data/source/` artifacts are tracked.
@@ -29,7 +29,7 @@ User clarified: deliver an **installable Windows desktop game for another comput
 - CNP grants 1 talent point on even levels, also odd levels≥45, plus 2 at level 50. Armor increment is 1 through 50, 5 through 70, 25 afterward. It refills HP/mana before stat updates. CKD suppresses load-time level events. S7O and CNP both refresh R5O/R7O. Warrior CWL defaults are now recovered below; full loading/native growth remain open.
 - UV is **Empowered Heartcore**, distinct from bChampionMode. `epic_drop_budget` parameter names reflect UV; BMN's separate Champion branch uses bChampionMode.
 
-## Latest milestone — Warrior and approach enemy
+## Previous milestone — Warrior and approach enemy
 
 - `docs/slice-units-v8e.md` and `data/source/v8e/slice_units.json`: exact H003/n00C SLK rows with field lines/hashes, Warrior CWL base/growth, all 11 region 2 rectangles plus Broodmother entrance/arena/inside entry/phase rectangle. `tools/recover_slice_units.py` reproduces these after fingerprint checks. They are literal records, not final character snapshots.
 - CWL order sStr/sCon/sEnd/sDex/sRef/sInt/sWis/sSpi/sDur. Base `[10,9,9,1,2,1,1,2,1]`, growth `[1,2,2,0,0,0,0,0,0]`. S5O new hero uses base+growth. SYO effective level: l through50,2l-50 through70,3l-120 afterward. S7O applies growth1/2/3 times and grants4/8/12 unspent points. Extra high-level STO calls occur BEFORE explicit SBO; each substat call itself can convert fractions.
@@ -39,16 +39,25 @@ User clarified: deliver an **installable Windows desktop game for another comput
 - Candidate NBB→NAB→MKA is geometric only, not verified walkability. Centers21072,2016→21808,3360→22560,2752. Arena/entry rectangles preserved.
 - K8N Normal zone<9 BL: scale=BSD+(.3 ifBTD1 else.5); HP request=baseHP*scale*.985+level*6.25, attack-speed bonus delta=scale*.4*1.35+level*.4, damage bonus delta=scale*.7*1.6+level*.4. MAM/MBM→GPG/WWN;MDM/MEM→GOG/WSN. Retain real bonus accumulators, truncate for native abilities. For Spider BSD=BTD=1:127.2875HP request→WZN integer127, bonus2.702/3.456. Native resulting damage/cadence not tested.
 
+## Latest milestone — native damage boundary (completed)
+
+- `docs/native-damage-v8e.md`, `data/source/v8e/native_damage.json`, `tools/recover_native_damage.py`: native interception/deferred replay, dispatch selection, local Warrior hook order; 22 function ranges/body hashes, 15 Misc literals and reviewed lexical hook sites. Exact manifest/script checks; artifact reproduces byte-for-byte.
+- TON clears HS/GS/FS and registers native damage; main invokes TRN at164695. TPN filters event damage<1 from this handler, NOT from native damage itself. OT=0 invokes QHN; TQN still has trailing TNN/Q9M bookkeeping. QHN uses native life/max when FS=false, shared GS/HS otherwise. GS+d<=HS restores life then RBM category1; overflow schedules QGN/QFN at zero delay and requests +15000 max life only if FS was false.
+- QFN uses current shared FS/GS; it does not capture per-hit life. Only the first pending replay seeing FS=true requests current max-15000, but every replay restores current GS. S6N non-attack entries and IJP spawn setup can write GS. L8M→GRL/B7U→WZN truncates max-life requests and applies abilities; studies preserve requests/symbolic native reads, not claimed actual HP effects.
+- S6N post-OU absorb→R2I gate must reach1 for native call. Category8 then uses pre-OU BJN even after partial absorb/last OU PT edits; full absorb or sub1 gate prevents it. Others use integer PT; NORMAL only when S9N and current OT!=1, otherwise UNIVERSAL. Native call arguments/HP loss/return value differ: TDN reads shared PT AFTER native handlers. Study key `pre_native_pt` replaces the preexisting misleading `reported`; threat/display side effects and native handler mutations are not simulated.
+- CHP H003 branch guards J6L120/P7U with FMD. P7U registers LU A0Q→AYQ then executes slots335/336/337/338: LU CGQ→CHQ, LU B2Q→B3Q, IU A4Q→A5Q, LU CCQ→CDQ. M9O startup at164707 registers eight LU callbacks ending L7O→L8O. Local relative orders resolved; full runtime callback order remains open. Named duplicate bodies are not extra live hooks.
+- DefenseArmor=.01 and seven eight-entry DamageBonus rows of1 are preserved, not sufficient to infer engine armor/immune behavior. EtherealDamageBonus has seven entries. No original-runtime behavior has been newly measured.
+
 ## Checks and changed files
 
-`python3 -m unittest discover -s tests -v`: **30 tests pass**, retaining **73 numerical fixture cases and 16 saved-level boundary cases**, plus new growth/conversion/scaling checks. The slice-unit artifact reproduces byte-for-byte; source hashes, Python compilation and diff whitespace checks pass. No original-game runtime or Windows execution checks.
+`python3 -m unittest discover -s tests -v`: **42 tests pass**, retaining **73 numerical fixture cases and 16 saved-level boundary cases**. Added nine operation/sequence checks and three evidence checks. Native-damage artifact reproduces byte-for-byte; fingerprints, Python compilation and diff whitespace checks pass. No original-game runtime or Windows execution checks.
 
-This continuation's changes: README, roadmap/tooling/Warrior docs, new slice-units doc/data/recovery tool/test module, reference math, and this handoff. No preexisting unrelated user edits found. No known running processes or pending approvals/questions. Check git status/log for publication state; handoff is saved before final commit/push.
+This continuation changed README, roadmap/tooling/mechanics/damage-hooks docs, added native-damage doc/data/recovery tool, and extended the two preexisting untracked boundary files. This handoff is saved before final commit/push; check git status/log. No known running processes, unrelated user changes or pending questions/approvals.
 
 ## Next concrete actions
 
-1. Resolve remaining native attribute defaults and hero load paths, including S5O HSG→SRO anomaly. CWL defaults and SJO…SRO effects are recovered; do not repeat that work. Trace native attacks next (QHN54360–54381).
-2. Trace actual callback initialization order and native damage boundaries. S6N56327–56480; QHN54360–54381. Obtain runtime traces before deciding how to handle shared-state anomalies; do not infer native armor from DefenseArmor=0.01 alone.
+1. Resolve remaining native attribute defaults and hero load paths, including S5O HSG→SRO anomaly. CWL defaults and SJO…SRO effects are recovered; do not repeat that work. Native attack source boundaries are now documented; do not repeat QHN/QFN recovery.
+2. Extend actual callback initialization order beyond the resolved local Warrior/M9O paths. Obtain runtime traces for S6N/QHN/QFN before deciding how to handle shared-state anomalies; see the measurement checklist in `docs/native-damage-v8e.md`. Do not infer native armor from DefenseArmor=0.01 alone.
 3. Close Broodmother helpers/aggro/reset, terrain/pathing and spawn cleanup (RFM4) and TIP FJA indirection. Ordinary Spider n00C is selected and region rectangles are preserved. Phases use registered CWV/CXV/CYV182249–182366, nominal 35/35/5 seconds. Investigate VVR131835's VOR(0) despite HWE[1..4] initialization, and GWE/GXE both reading centerX166407–166408.
 4. Reconstruct actual flat ordinary-loot storage and template-ID/index mapping; complete relic/special-mode branches as needed. Named epic pool recovery is finished. General-mode AQN extra count versus SLM's locally overwritten SOM is another flagged edge case.
 5. Capture C9D/QB/GetHeroXP at save/load/death and 79→80; settle the cap discrepancy, native curve and multi-level event timing. Complete remaining account/event multipliers for final XP awards.

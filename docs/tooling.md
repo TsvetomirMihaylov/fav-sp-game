@@ -59,3 +59,15 @@ python3 tools/recover_slice_units.py extracted/0965a1268c7559693ea6e5a4fe069d038
 ```
 
 The 30-test suite includes seven new tests for literal-reader rejection, absent/conflicting source fields, growth boundaries, signed attribute conversion, the initial substat sequence, and Normal Spider scaling. Existing 73 arithmetic fixtures and 16 saved-level boundaries still pass. See [source findings and limits](slice-units-v8e.md). No original-runtime or Windows execution checks were performed.
+
+## Native damage recovery added 2026-12-05
+
+`recover_native_damage.py` verifies the manifest and reviewed script hash, selects 22 function ranges with normalized body hashes, preserves 15 numeric Misc constants, and records the reviewed functions' lexical damage hooks. It reuses the existing lexical inventory; it does not resolve full runtime order. Reproduce the artifact with:
+
+```sh
+python3 tools/recover_native_damage.py extracted/0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a data/source/v8e/native_damage.json
+```
+
+`damage_boundary.py` studies source operations at interception, deferred replay, and the absorb/integer/native-call boundary. Native life reads remain symbolic. Its `pre_native_pt` result is not actual health loss or the function's eventual reported value. See [assumptions, local hook order and required observations](native-damage-v8e.md).
+
+The 42-test suite includes nine boundary/sequence checks and three evidence-reader/artifact checks added in this milestone; previous numerical fixtures still pass. The new artifact reproduces byte-for-byte. These checks do not validate native engine behavior or a Windows build.

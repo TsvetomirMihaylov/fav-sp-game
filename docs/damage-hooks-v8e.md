@@ -39,6 +39,8 @@ Thus the examined source supplies stable registration order within a stage; ther
 
 Further Warrior ability registration is reached through P7U's J6L[335..338] dispatch. The named source bodies alone are not proof that those bodies themselves run. Follow registered wrapper targets as done for the phase and buff paths in [Warrior dependencies](warrior-v8e.md).
 
+The [native damage follow-up](native-damage-v8e.md) now traces this local order: P7U installs LU A0Q→AYQ, then slots 335/336/337/338 install LU CGQ→CHQ, LU B2Q→B3Q, IU A4Q→A5Q, and LU CCQ→CDQ respectively. CHP's H003 branch guards that initialization with FMD. M9O's startup registrations and their local order are also recovered. This remains a partial order, not a complete live callback list.
+
 ## Per-callback resets and nested damage
 
 S6N restores PT from its local BJN **before every callback's condition**, including conditions that evaluate false: IU at 56362, LU at 56398, OU at 56427. It also restores source, target, category and several identity fields. LU uses the original BJN; immediately before OU the code assigns BJN=PT from the arithmetic result (56413). Thus a direct PT write in one callback is overwritten before a later callback is evaluated. For example, with input 100 and no modifiers, a LU callback setting PT=40 followed by a false-condition callback leaves PT=100 for the arithmetic. Persistent modifier accumulators such as ST/QT/RT behave differently.

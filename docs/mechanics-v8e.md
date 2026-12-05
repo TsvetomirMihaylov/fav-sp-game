@@ -64,6 +64,8 @@ Accumulator operations: RT combines reduction as `RT + (1-RT)*r`, clamped only a
 
 **Open dependencies:** all callback priorities and side effects; AU/NT/FB flags; reentrant damage and shared globals; resistance stat formation; native armor/attacktype interactions; native event order. In particular, OU callbacks run after step 5: an RT change there cannot be assumed to reapply mitigation in the same event. Native attack interception QHN (54360–54381) restores/intercepts life before redispatch, so an isolated S6N port is insufficient.
 
+The [native damage follow-up](native-damage-v8e.md) resolves QHN's immediate/deferred branches, QFN's shared health snapshot reads, the category-8 integer gate, and local Warrior registration order. Native event timing, armor effects, actual HP loss, and shared-state changes during native dispatch remain unmeasured. The isolated dispatch study exposes the pre-native PT value, not a predicted S6N return.
+
 ## ABILITY-01 — Warrior Shield Slam
 
 **Verified source:** Warrior object H003; ability A01M (decimal 1093677389). Ability object starts at byte 176875 in `war3map.w3a`; H8O (64061–64130) calculates values, A2Q (101830–101869) handles casting, A3Q (101870–101872) checks the ability ID.

@@ -1,0 +1,646 @@
+{
+  "map_sha256": "0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a",
+  "source_sha256": {
+    "war3map.j": "3f379c87d5964dc204349f4ca170105c5bb9fa3c62fb5ea90272c0dd06b9e920",
+    "war3mapMisc.txt": "18821f8f614d86fc26e267a7bb59a0c84f1fccdad4c9719065933530cae050ef"
+  },
+  "status": "Source locations, literal configuration and lexical hook sites only; not native engine behavior or a complete live callback order.",
+  "misc": {
+    "DefenseArmor": {
+      "line": 15,
+      "literal": "0.01",
+      "value": 0.01
+    },
+    "AgiDefenseBase": {
+      "line": 2,
+      "literal": "1.0",
+      "value": 1.0
+    },
+    "AgiDefenseBonus": {
+      "line": 17,
+      "literal": "0.22",
+      "value": 0.22
+    },
+    "StrHitPointBonus": {
+      "line": 4,
+      "literal": "3.0",
+      "value": 3.0
+    },
+    "StrAttackBonus": {
+      "line": 24,
+      "literal": "1.0",
+      "value": 1.0
+    },
+    "AgiAttackSpeedBonus": {
+      "line": 16,
+      "literal": "0.01",
+      "value": 0.01
+    },
+    "IntManaBonus": {
+      "line": 5,
+      "literal": "1.0",
+      "value": 1.0
+    },
+    "DamageBonusSpells": {
+      "line": 43,
+      "literal": "1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00",
+      "value": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "DamageBonusSiege": {
+      "line": 44,
+      "literal": "1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00",
+      "value": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "DamageBonusPierce": {
+      "line": 45,
+      "literal": "1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00",
+      "value": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "DamageBonusNormal": {
+      "line": 46,
+      "literal": "1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00",
+      "value": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "DamageBonusMagic": {
+      "line": 47,
+      "literal": "1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00",
+      "value": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "DamageBonusHero": {
+      "line": 48,
+      "literal": "1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00",
+      "value": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "EtherealDamageBonus": {
+      "line": 49,
+      "literal": "1.00,1.00,1.00,1.00,1.00,1.00,1.00",
+      "value": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "DamageBonusChaos": {
+      "line": 50,
+      "literal": "1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00",
+      "value": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "functions": {
+    "L8M": {
+      "start": 25185,
+      "end": 25189,
+      "normalized_body_sha256": "9f992d3783939fef0f28dcbe05542d5528ad08562609ee3df18634eab0189bcd"
+    },
+    "QFN": {
+      "start": 54332,
+      "end": 54343,
+      "normalized_body_sha256": "0e7ea40884cfe91eaeee8b545f9d7672db813c970b852ec0509b937e294b4592"
+    },
+    "QGN": {
+      "start": 54344,
+      "end": 54359,
+      "normalized_body_sha256": "c930a7437b376a2d41e29656e8d2444d20e3d9779df85194f340ccd02f5cd0a2"
+    },
+    "QHN": {
+      "start": 54360,
+      "end": 54381,
+      "normalized_body_sha256": "f22a88d6f1a5b0bb79ddfc0f337abd2b614204fceef443168b4208e9929594df"
+    },
+    "SSN": {
+      "start": 56142,
+      "end": 56163,
+      "normalized_body_sha256": "3a039958b4c90f87a3c3f05f5f7cbeced2bf2054081f7cb61ceb2613cfc4c596"
+    },
+    "S6N": {
+      "start": 56327,
+      "end": 56480,
+      "normalized_body_sha256": "3bd08a23c9d9d372c8e320b52b869d0ac6e4322b5a5b41676fc4503bca685bef"
+    },
+    "TON": {
+      "start": 56526,
+      "end": 56532,
+      "normalized_body_sha256": "aff8019d639a4457a9226233ca90d170be4ec179bbe310146c6cfb025a5b6c27"
+    },
+    "TPN": {
+      "start": 56533,
+      "end": 56535,
+      "normalized_body_sha256": "f91a0ec82c295bf659df3d419310f55240b25d18f4a623d9976c38ef186f6c91"
+    },
+    "TQN": {
+      "start": 56536,
+      "end": 56558,
+      "normalized_body_sha256": "c6177b9eb438da0dc6d06f0dd29d0571b5c762602e280056a2145f63438ca271"
+    },
+    "TRN": {
+      "start": 56559,
+      "end": 56562,
+      "normalized_body_sha256": "21229ed0b7dc851ae0594f8135bbcad5a9a07d0d61dee0a4747816172786d6fc"
+    },
+    "WZN": {
+      "start": 58151,
+      "end": 58194,
+      "normalized_body_sha256": "255d867a374c9dcd8d7e837590f62f296a9da4d1c3c87df76bc2dd5e7880a30f"
+    },
+    "LAO": {
+      "start": 66657,
+      "end": 66679,
+      "normalized_body_sha256": "8772906273fdcc94b3f2f91541f5d5857b9aeb752879a45e5efd31a074e74f8c"
+    },
+    "M9O": {
+      "start": 67742,
+      "end": 67779,
+      "normalized_body_sha256": "6fc4d20ac2cff1705024b20205898dfc955de8aa70e2a411628db050d4e16afd"
+    },
+    "CHP": {
+      "start": 81512,
+      "end": 81809,
+      "normalized_body_sha256": "be5697188c41ba11fd05f9e6c5902e5ac96059f09c8911b627eccbfbe78326bd"
+    },
+    "IJP": {
+      "start": 88055,
+      "end": 88065,
+      "normalized_body_sha256": "5197d562e2ed5173615597abcb2dfff4ae3d7b99c603c73fd5d2883912e3baac"
+    },
+    "B7U": {
+      "start": 170580,
+      "end": 170583,
+      "normalized_body_sha256": "823509310987e30b7f31d873ef33fa4fd7bfb48c6a84c2d324e5c650ee28eba5"
+    },
+    "HVU": {
+      "start": 172962,
+      "end": 172965,
+      "normalized_body_sha256": "5f3530c2a492f9c69784dbd3bdf00b35d6f9d37f138888ae53411ff6fc3247fb"
+    },
+    "P7U": {
+      "start": 175743,
+      "end": 175754,
+      "normalized_body_sha256": "1e11f157e15105d49d5c31b06dbca018f88f96ca2f12a8bcffa75bb2a74f82f1"
+    },
+    "QOU": {
+      "start": 175902,
+      "end": 175908,
+      "normalized_body_sha256": "2ea92e3de3e9e168edfb850f542963f7bd952668d6cf86d662fc959aa5f505e5"
+    },
+    "QJU": {
+      "start": 175853,
+      "end": 175859,
+      "normalized_body_sha256": "8b8df722c15b2d96843a849d7c744af11da899e24672682b624f2d7fcf10cace"
+    },
+    "QCU": {
+      "start": 175796,
+      "end": 175802,
+      "normalized_body_sha256": "06e7c8d9bbb35856f6989f316a2eb48022803236d6ac850f67f051eaf0e4a127"
+    },
+    "QMU": {
+      "start": 175885,
+      "end": 175891,
+      "normalized_body_sha256": "fc50140c1cbbeb7f76cd67b18663bf72e5e3dc405226cc855c15aff3e0682a44"
+    }
+  },
+  "hook_sites": {
+    "M9O": [
+      {
+        "function": "M9O",
+        "registration_line": 67744,
+        "stage": "LU",
+        "trigger": "B9D",
+        "creation_line": 67743,
+        "conditions": [
+          {
+            "name": "MUO",
+            "attachment_line": 67745,
+            "definition": {
+              "start": 67683,
+              "end": 67685
+            }
+          }
+        ],
+        "actions": [
+          {
+            "name": "MVO",
+            "attachment_line": 67746,
+            "definition": {
+              "start": 67686,
+              "end": 67692
+            }
+          }
+        ],
+        "unresolved_attachments": []
+      },
+      {
+        "function": "M9O",
+        "registration_line": 67752,
+        "stage": "LU",
+        "trigger": "B9D",
+        "creation_line": 67751,
+        "conditions": [
+          {
+            "name": "MLO",
+            "attachment_line": 67753,
+            "definition": {
+              "start": 67584,
+              "end": 67586
+            }
+          }
+        ],
+        "actions": [
+          {
+            "name": "MMO",
+            "attachment_line": 67754,
+            "definition": {
+              "start": 67587,
+              "end": 67627
+            }
+          }
+        ],
+        "unresolved_attachments": []
+      },
+      {
+        "function": "M9O",
+        "registration_line": 67756,
+        "stage": "LU",
+        "trigger": "B9D",
+        "creation_line": 67755,
+        "conditions": [
+          {
+            "name": "MYO",
+            "attachment_line": 67757,
+            "definition": {
+              "start": 67698,
+              "end": 67700
+            }
+          }
+        ],
+        "actions": [
+          {
+            "name": "MZO",
+            "attachment_line": 67758,
+            "definition": {
+              "start": 67701,
+              "end": 67704
+            }
+          }
+        ],
+        "unresolved_attachments": []
+      },
+      {
+        "function": "M9O",
+        "registration_line": 67760,
+        "stage": "LU",
+        "trigger": "B9D",
+        "creation_line": 67759,
+        "conditions": [
+          {
+            "name": "M1O",
+            "attachment_line": 67761,
+            "definition": {
+              "start": 67718,
+              "end": 67720
+            }
+          }
+        ],
+        "actions": [
+          {
+            "name": "M2O",
+            "attachment_line": 67762,
+            "definition": {
+              "start": 67721,
+              "end": 67723
+            }
+          }
+        ],
+        "unresolved_attachments": []
+      },
+      {
+        "function": "M9O",
+        "registration_line": 67764,
+        "stage": "LU",
+        "trigger": "B9D",
+        "creation_line": 67763,
+        "conditions": [
+          {
+            "name": "M3O",
+            "attachment_line": 67765,
+            "definition": {
+              "start": 67724,
+              "end": 67726
+            }
+          }
+        ],
+        "actions": [
+          {
+            "name": "M4O",
+            "attachment_line": 67766,
+            "definition": {
+              "start": 67727,
+              "end": 67729
+            }
+          }
+        ],
+        "unresolved_attachments": []
+      },
+      {
+        "function": "M9O",
+        "registration_line": 67768,
+        "stage": "LU",
+        "trigger": "B9D",
+        "creation_line": 67767,
+        "conditions": [
+          {
+            "name": "M5O",
+            "attachment_line": 67769,
+            "definition": {
+              "start": 67730,
+              "end": 67732
+            }
+          }
+        ],
+        "actions": [
+          {
+            "name": "M6O",
+            "attachment_line": 67770,
+            "definition": {
+              "start": 67733,
+              "end": 67735
+            }
+          }
+        ],
+        "unresolved_attachments": []
+      },
+      {
+        "function": "M9O",
+        "registration_line": 67772,
+        "stage": "LU",
+        "trigger": "B9D",
+        "creation_line": 67771,
+        "conditions": [
+          {
+            "name": "M7O",
+            "attachment_line": 67773,
+            "definition": {
+              "start": 67736,
+              "end": 67738
+            }
+          }
+        ],
+        "actions": [
+          {
+            "name": "M8O",
+            "attachment_line": 67774,
+            "definition": {
+              "start": 67739,
+              "end": 67741
+            }
+          }
+        ],
+        "unresolved_attachments": []
+      },
+      {
+        "function": "M9O",
+        "registration_line": 67776,
+        "stage": "LU",
+        "trigger": "B9D",
+        "creation_line": 67775,
+        "conditions": [
+          {
+            "name": "L7O",
+            "attachment_line": 67777,
+            "definition": {
+              "start": 67456,
+              "end": 67458
+            }
+          }
+        ],
+        "actions": [
+          {
+            "name": "L8O",
+            "attachment_line": 67778,
+            "definition": {
+              "start": 67459,
+              "end": 67461
+            }
+          }
+        ],
+        "unresolved_attachments": []
+      }
+    ],
+    "P7U": [
+      {
+        "function": "P7U",
+        "registration_line": 175746,
+        "stage": "LU",
+        "trigger": "B9D",
+        "creation_line": 175745,
+        "conditions": [
+          {
+            "name": "A0Q",
+            "attachment_line": 175747,
+            "definition": {
+              "start": 101771,
+              "end": 101773
+            }
+          }
+        ],
+        "actions": [
+          {
+            "name": "AYQ",
+            "attachment_line": 175748,
+            "definition": {
+              "start": 101759,
+              "end": 101770
+            }
+          }
+        ],
+        "unresolved_attachments": []
+      }
+    ],
+    "QOU": [
+      {
+        "function": "QOU",
+        "registration_line": 175904,
+        "stage": "LU",
+        "trigger": "B9D",
+        "creation_line": 175903,
+        "conditions": [
+          {
+            "name": "CGQ",
+            "attachment_line": 175906,
+            "definition": {
+              "start": 102425,
+              "end": 102427
+            }
+          }
+        ],
+        "actions": [
+          {
+            "name": "CHQ",
+            "attachment_line": 175905,
+            "definition": {
+              "start": 102428,
+              "end": 102430
+            }
+          }
+        ],
+        "unresolved_attachments": []
+      }
+    ],
+    "QJU": [
+      {
+        "function": "QJU",
+        "registration_line": 175855,
+        "stage": "LU",
+        "trigger": "B9D",
+        "creation_line": 175854,
+        "conditions": [
+          {
+            "name": "B2Q",
+            "attachment_line": 175857,
+            "definition": {
+              "start": 102210,
+              "end": 102212
+            }
+          }
+        ],
+        "actions": [
+          {
+            "name": "B3Q",
+            "attachment_line": 175856,
+            "definition": {
+              "start": 102213,
+              "end": 102215
+            }
+          }
+        ],
+        "unresolved_attachments": []
+      }
+    ],
+    "QCU": [
+      {
+        "function": "QCU",
+        "registration_line": 175798,
+        "stage": "IU",
+        "trigger": "B9D",
+        "creation_line": 175797,
+        "conditions": [
+          {
+            "name": "A4Q",
+            "attachment_line": 175800,
+            "definition": {
+              "start": 101873,
+              "end": 101875
+            }
+          }
+        ],
+        "actions": [
+          {
+            "name": "A5Q",
+            "attachment_line": 175799,
+            "definition": {
+              "start": 101876,
+              "end": 101878
+            }
+          }
+        ],
+        "unresolved_attachments": []
+      }
+    ],
+    "QMU": [
+      {
+        "function": "QMU",
+        "registration_line": 175887,
+        "stage": "LU",
+        "trigger": "B9D",
+        "creation_line": 175886,
+        "conditions": [
+          {
+            "name": "CCQ",
+            "attachment_line": 175888,
+            "definition": {
+              "start": 102357,
+              "end": 102359
+            }
+          }
+        ],
+        "actions": [
+          {
+            "name": "CDQ",
+            "attachment_line": 175889,
+            "definition": {
+              "start": 102360,
+              "end": 102362
+            }
+          }
+        ],
+        "unresolved_attachments": []
+      }
+    ]
+  }
+}
