@@ -1,12 +1,16 @@
 # Development roadmap
 
+Updated direction, 2026-12-05: [standalone adaptations](standalone-decisions.md) are authorized. Build the offline prototype while resolving gameplay dependencies. Warcraft save codes, lobby behavior and native damage-event quirks are reference material, not implementation gates.
+
 ## Phase 1 — Reverse engineering
 
-Current phase. Target acquisition, extraction, table decoding, and script indexing are complete. Initial damage/scaling/Shield Slam/Broodmother findings are documented. Warrior talent gates, AP contribution paths, block/stance arithmetic, and default buff scheduling are traced; 320 callback registration sites are indexed and 73 arithmetic examples have executable checks. FOD stat effects/replacement, per-callback damage resets, and the four named Broodmother epic templates and conditional rolls are traced. XP award paths, the separate save/native tables, and registered level-up refreshes are documented; native XP values remain unmeasured. Warrior CWL defaults, substat effects and fractional attributes are recovered, along with an ordinary Spider, region 2 spawn geometry and Normal scaling inputs. Native attack interception/deferred replay, native damage-call selection, and local Warrior hook registration order are source-traced; 42 tests pass. Next close native armor/event behavior through runtime observations, remaining hero load paths, encounter helpers, progression conflicts, and ordinary generated-item drops. Exit with a complete slice specification and comparison fixtures. Unknown systems remain explicitly unknown.
+Source foundation established; targeted research continues alongside Phase 2. Target acquisition, extraction, table decoding, and script indexing are complete. Initial damage/scaling/Shield Slam/Broodmother findings are documented. Warrior talent gates, AP contribution paths, block/stance arithmetic, and default buff scheduling are traced; 320 callback registration sites are indexed and 73 arithmetic examples have executable checks. FOD stat effects/replacement, per-callback damage resets, and the four named Broodmother epic templates and conditional rolls are traced. XP award paths, the separate save/native tables, and registered level-up refreshes are documented; native XP values remain unmeasured. Warrior CWL defaults, substat effects and fractional attributes are recovered, along with an ordinary Spider, region 2 spawn geometry and Normal scaling inputs. Native attack interception/deferred replay, native damage-call selection, and local Warrior hook registration order are source-traced; 42 tests pass. Prioritize gameplay-relevant encounter helpers, progression decisions and ordinary loot as their features enter the prototype. Native event timing and original hero save-code loaders are no longer blockers. Unknown gameplay remains explicit; preserve comparison fixtures and record adaptation choices.
 
 ## Phase 2 — Combat prototype
 
-Implement movement, targeting, source-derived stats/damage, attacks, selected abilities, resources, timing, and initial enemy behavior. Establish repeatable Windows x64 export. Exit with a runnable placeholder Windows prototype and passing numerical comparisons. This phase starts after the slice specification gate.
+Active alongside focused source work. The Godot 4.5.1 shell implements offline Warrior creation, bounded movement, pause and versioned local save/continue with recovery. Linux save and scene-flow checks pass; no combat or Windows export yet.
+
+Next implement canonical Warrior stats, direct combat resolution, targeting, basic attack, Shield Slam, resources/timing and an ordinary Spider. Record explicit standalone rules wherever a meaningful mechanic depended on the old engine. Establish repeatable Windows x64 export. Exit with a runnable placeholder Windows combat prototype and passing source/adaptation comparisons. Full source closure is not a prerequisite for each independent feature.
 
 ## Phase 3 — Playable vertical slice
 
@@ -22,4 +26,4 @@ Expand verified classes, skills/talents, areas, bosses, items, farming, and endg
 
 ## Standing priorities
 
-Mechanical fidelity over visuals; difficulty and strategic depth; source reconstruction before redesign; shared mode systems; modular configurable data; no unnecessary systems; no full-game implementation before source inspection. Placeholder graphics remain acceptable throughout.
+Gameplay fidelity over visuals; difficulty and strategic depth; source-informed design; explicit standalone adaptations; shared mode systems; modular configurable data; no unnecessary systems. Source inspection is established and now supports incremental implementation. Placeholder graphics remain acceptable throughout.

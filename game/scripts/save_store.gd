@@ -1,0 +1,106 @@
+extends RefCounted
+## Standalone state only. Never replay Warcraft's load-time derived-stat mutations.
+
+const VERSION := 1
+const AREA := "prototype_camp"
+const BOUNDS := Rect2(80, 160, 1040, 440)
+var directory: String
+
+func _init(save_directory: String = "user://saves") -> void:
+	directory = save_directory
+
+static func new_character(hero_name: String) -> Dictionary:
+	return {
+		"schema_version": VERSION,
+		"hero": {"name": hero_name.strip_edges(), "class_id": "warrior"},
+		"mode": "solo",
+		"location": {"area_id": AREA, "x": 270.0, "y": 380.0},
+	}
+
+static func validate(data: Variant) -> String:
+	if not data is Dictionary:
+		return "Save data is not an object."
+	if not _number(data.get("schema_version")) or data.schema_version != VERSION:
+		return "This save needs a different game version."
+	if not data.get("hero") is Dictionary or not data.get("location") is Dictionary:
+		return "Character or location is missing."
+	var hero: Dictionary = data.hero
+	var place: Dictionary = data.location
+	if not hero.get("name") is String or hero.name.strip_edges().is_empty() or hero.name.length() > 32:
+		return "Choose a character name of 1–32 characters."
+	if hero.get("class_id") != "warrior" or data.get("mode") != "solo":
+		return "This character is not supported by this build."
+	if place.get("area_id") != AREA or not _number(place.get("x")) or not _number(place.get("y")):
+		return "Saved location is invalid."
+	if not BOUNDS.has_point(Vector2(place.x, place.y)):
+		return "Saved position is outside the area."
+	return ""
+
+static func _number(value: Variant) -> bool:
+	return (value is int or value is float) and is_finite(float(value))
+
+func _read(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {"ok": false, "kind": "missing", "error": "No saved journey yet."}
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return {"ok": false, "kind": "io", "error": "The save could not be read."}
+	if file.get_length() > 1048576:
+		file.close()
+		return {"ok": false, "kind": "invalid", "error": "Save file is too large."}
+	var parser := JSON.new()
+	var result := parser.parse(file.get_as_text())
+	file.close()
+	if result != OK:
+		return {"ok": false, "kind": "invalid", "error": "Save file is incomplete or damaged."}
+	var data: Variant = parser.data
+	if data is Dictionary and _number(data.get("schema_version")) and data.schema_version > VERSION:
+		return {"ok": false, "kind": "newer", "error": "This save needs a newer game version."}
+	var problem := validate(data)
+	if not problem.is_empty():
+		return {"ok": false, "kind": "invalid", "error": problem}
+	return {"ok": true, "data": data, "recovered": false}
+
+func load_game() -> Dictionary:
+	var primary := _read(directory.path_join("journey.json"))
+	if primary.ok or primary.kind in ["newer", "io"]:
+		return primary
+	var backup := _read(directory.path_join("journey.backup.json"))
+	if backup.ok:
+		backup.recovered = true
+		return backup
+	if backup.kind == "newer":
+		return backup
+	return primary
+
+func save_game(state: Dictionary) -> Dictionary:
+	var problem := validate(state)
+	if not problem.is_empty():
+		return {"ok": false, "error": problem}
+	var primary_path := directory.path_join("journey.json")
+	var old := _read(primary_path)
+	# Never downgrade a future save, including its recovery copy.
+	var backup := _read(directory.path_join("journey.backup.json"))
+	if (not old.ok and old.kind in ["newer", "io"]) or (not backup.ok and backup.kind == "newer"):
+		return {"ok": false, "error": "Existing save cannot be replaced by this build."}
+	if DirAccess.make_dir_recursive_absolute(directory) != OK:
+		return {"ok": false, "error": "The save folder could not be created."}
+	var temporary := directory.path_join("journey.tmp")
+	var file := FileAccess.open(temporary, FileAccess.WRITE)
+	if file == null:
+		return {"ok": false, "error": "The save could not be written."}
+	file.store_string(JSON.stringify(state, "\t"))
+	file.flush()
+	var write_error := file.get_error()
+	file.close()
+	if write_error != OK or not _read(temporary).ok:
+		return {"ok": false, "error": "The new save could not be verified. Your previous save is intact."}
+	if old.ok:
+		var backup_temp := directory.path_join("journey.backup.tmp")
+		if DirAccess.copy_absolute(primary_path, backup_temp) != OK or not _read(backup_temp).ok:
+			return {"ok": false, "error": "The previous save could not be backed up."}
+		if DirAccess.rename_absolute(backup_temp, directory.path_join("journey.backup.json")) != OK:
+			return {"ok": false, "error": "The backup could not be stored."}
+	if DirAccess.rename_absolute(temporary, primary_path) != OK:
+		return {"ok": false, "error": "The save could not be replaced. Your previous save is intact."}
+	return {"ok": true}

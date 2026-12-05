@@ -1,5 +1,7 @@
 # Reproducing the 8e source analysis
 
+For the runnable standalone project, engine version, local saves and Godot checks, see [game/README.md](../game/README.md). The source tools below remain development evidence; Warcraft save-code and native-event emulation are not requirements for the game under the [current standalone scope](standalone-decisions.md).
+
 Run from the repository root. Raw maps, extracted assets, dependencies, and bulk analysis JSON remain ignored by Git. Reviewed slice data under `data/source/` is checked in. Never execute the recovered JASS as host code.
 
 ```sh

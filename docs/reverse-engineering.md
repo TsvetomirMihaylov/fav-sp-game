@@ -1,5 +1,7 @@
 # Reverse-engineering report — 8e source inspected
 
+Current implementation scope: the user authorized removing Warcraft-specific limitations on 2026-12-05. See [standalone decisions](standalone-decisions.md). This report preserves historical source findings; its native-engine and save-code gaps are not prerequisites for the offline prototype.
+
 Updated 2026-12-02. Target: **TKoK 3.5.15 English Version 8e**. The user-supplied map has been acquired, extracted, and indexed. Phase 1 remains active; there is no playable standalone build or original-runtime comparison yet.
 
 ## Evidence identity

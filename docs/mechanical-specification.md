@@ -33,7 +33,7 @@ Each recovered mechanic needs:
 
 ## Required system coverage
 
-Every row requires a complete source record or observation before implementation is considered faithful. Initial coverage: damage core, scaling, one ability, and one encounter are **partial**; class/object names are cataloged; progression has a documented conflict; complete loot, aggro, item effects, and endgame behavior remain unresolved.
+Every gameplay row needs source/runtime evidence or an explicit standalone adaptation before the slice is considered complete. Initial coverage: damage core, scaling, one ability, and one encounter are **partial**; class/object names are cataloged; progression has a documented conflict; complete loot, aggro, item effects, and endgame behavior remain unresolved.
 
 | System | Required recovered details |
 | --- | --- |
@@ -62,6 +62,8 @@ Keep three linked definitions:
 
 Do not silently remove mechanics or treat reduced HP/damage as sufficient evidence of solo feasibility.
 
-## Completion gate before combat implementation
+## Implementation and fidelity gates
 
-For the first slice: resolve its damage pipeline, resource costs, timing, one class/build, item interactions, progression step, enemy behavior, and full boss state machine. Unresolved dependencies need explicit test plans and must not be presented as fidelity-complete. Exact numerical tests must derive from source or original-runtime evidence, not from the port's own output.
+The user's 2026-12-05 [standalone direction](standalone-decisions.md) permits implementation without reproducing Warcraft damage plumbing, save codes or lobby limitations. Build the prototype incrementally from recovered gameplay and documented standalone decisions; unresolved unrelated source behavior does not block movement, menus, local saves or other independent features.
+
+Before claiming the complete slice is faithful, resolve or explicitly adapt its damage pipeline, resource costs, timing, class/build, item interactions, progression, enemy behavior and boss state machine. Unknown gameplay remains labeled. Numerical tests must derive from reviewed source/runtime expectations or a stated adaptation decision, not the port's own output. No requirement remains to reproduce engine defects just to match an obfuscated implementation.

@@ -1,6 +1,6 @@
 # TKoK standalone RPG
 
-Reconstruct **TKoK — Eastern Kingdom 3.5.15, English Version 8e** as a standalone single-player RPG. Mechanical fidelity, difficulty, and build depth take priority over graphics.
+Reconstruct **TKoK — Eastern Kingdom 3.5.15, English Version 8e** as a standalone single-player RPG. Meaningful RPG mechanics, difficulty, and build depth take priority over graphics. Warcraft lobby limitations, native damage plumbing and save codes are replaced with standalone systems; see the [approved adaptation direction](docs/standalone-decisions.md).
 
 **Delivery target:** an installable desktop game for another Windows computer. Default target is Windows 10/11 x64. Release the game as a Windows installer with the executable and all required runtime/data files included; players must not need Godot, Python, Node, or this repository. Development tools and the raw map are not installation prerequisites.
 
@@ -11,9 +11,11 @@ One shared engine is intended to support:
 
 ## Current state
 
-Phase 1 source analysis. The user supplied the target map, and its embedded metadata confirms **English Version 8e — 2026/09/01**. All 1,610 enumerated archive entries were extracted and their hashes rechecked. The analysis pipeline now decodes legacy objects and SLK/text tables and indexes the 191,441-line JASS script.
+An initial [Godot game shell](game/README.md) now supports offline Warrior creation, movement, pause and local save/continue. It is runnable from the project with Godot 4.5.1; combat and the Windows installer are not implemented yet. Source research continues alongside feature development rather than blocking on Warcraft-specific behavior.
 
-The [first mechanical findings](docs/mechanics-v8e.md) cover difficulty scaling, damage processing, Shield Slam, progression discrepancies, and Broodmother's phase schedule. These are source findings, not original-runtime validation. The first proposed slice is Warrior plus Broodmother; its remaining dependencies are explicit. There is no playable build yet.
+The user supplied the target map, and its embedded metadata confirms **English Version 8e — 2026/09/01**. All 1,610 enumerated archive entries were extracted and their hashes rechecked. The analysis pipeline decodes legacy objects and SLK/text tables and indexes the 191,441-line JASS script.
+
+The [first mechanical findings](docs/mechanics-v8e.md) cover difficulty scaling, damage processing, Shield Slam, progression discrepancies, and Broodmother's phase schedule. These are source findings, not original-runtime validation. The first gameplay slice remains Warrior plus Broodmother; the current movement area is only a placeholder shell.
 
 Further analysis resolves [Warrior talents, attack power, block, and buff scheduling](docs/warrior-v8e.md), inventories [320 damage callback registration sites](docs/damage-hooks-v8e.md), and adds 73 source-calculated arithmetic fixtures. The [reward study](docs/rewards-v8e.md) now includes four extracted named items and their drop conditions. The [progression study](docs/progression-v8e.md) traces XP, saved-level lookups, and hero-level refreshes. The [unit and growth study](docs/slice-units-v8e.md) recovers Warrior starting substats and growth, plus an ordinary Spider and its regional spawn/scaling path. The [native damage study](docs/native-damage-v8e.md) traces attack interception, deferred health restoration, native-call selection, and local Warrior callback registration order. Forty-two tests now pass. The numerical studies are development tools, not the Windows game.
 
@@ -40,4 +42,4 @@ This read-only preflight prints JSON with a SHA-256 fingerprint, basic container
 - [Proposed architecture and vertical slice](docs/architecture.md)
 - [Development roadmap and validation gates](docs/roadmap.md)
 
-Do not introduce systems absent from the source. Keep original mechanics separate from adaptations and label uncertainty explicitly.
+Keep original gameplay evidence separate from standalone adaptations and label uncertainty explicitly. Do not copy Warcraft platform workarounds simply because they appear in the source.
