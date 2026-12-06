@@ -16,6 +16,8 @@ Starting stats and explicit standalone combat rules are documented in [the proto
 
 Add the chosen source area, class/build, enemies, boss, equipment/loot, XP, and progression. Compare encounter behavior and gameplay feel with the original. Package a Windows installer and validate it on a separate clean Windows machine/VM without development tools. Maintain a runnable build and document incomplete fidelity rather than filling gaps with invented systems.
 
+**Required future modes, confirmed by the user2026-12-06:** VX, UVX, Champion and Empowered Heartcore already exist in TKoK and must be implemented in the standalone game. Their implementation may wait for encounter/build/progression dependencies; it is not optional. Also retain Task VX, Pioneer, Empowered Tower, Victorious General, Practice and Hero Test. The [mode implementation checklist](difficulties.md#required-implementation-plan) defines the work and completion checks. Start with Broodmother VX/UVX, then Champion/Empowered Heartcore and campaign-dependent modes. A guide entry or selector does not satisfy this milestone.
+
 ## Phase 4 — Two game modes
 
 Add explicit solo encounter adaptations and companion AI with the verified roles. Expose a mode selector over the shared engine. Validate solo feasibility, meaningful difficulty, commands, and party encounter fidelity separately; keep mode balance records distinct.

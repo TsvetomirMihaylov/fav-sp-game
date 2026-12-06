@@ -1,6 +1,8 @@
 # Difficulties and challenge modes
 
-The user explicitly requested all difficulties and modifiers on 2026-12-06. They remain part of the standalone scope. Version0.3.0 implements the **four base difficulties in the Spider practice encounter** and adds an in-game guide to the remaining modes. The guide labels unfinished modes; it does not offer inactive switches or claim the boss challenges work already.
+The user explicitly requested all difficulties and modifiers on 2026-12-06 and confirmed that implementation may be deferred, provided it remains a written commitment. **VX, UVX, Champion and Empowered Heartcore already exist in TKoK. Their existence is established, including by the user's experience.** In this document, pending or unfinished always means not yet implemented in our standalone game. These are required future features, not speculative modes or optional stretch goals.
+
+Version0.3.0 implements the **four base difficulties in the Spider practice encounter** and adds an in-game guide to the remaining modes. A catalog, guide entry or selection control does not complete a mode's implementation.
 
 ## Source catalog and implementation status
 
@@ -14,7 +16,7 @@ python3 tools/recover_difficulties.py extracted/0965a1268c7559693ea6e5a4fe069d03
 | --- | --- | --- |
 | Normal | BVD1, A7O | Playable practice scaling |
 | Legendary | BVD2, A8O | Playable practice scaling |
-| Heartcore | BVD3, A9O | Playable practice scaling; not a permadeath toggle |
+| Heartcore | BVD3, A9O | Playable practice scaling; campaign death/revival rules still pending |
 | Nightmare | BVD4, BBO | Playable practice scaling; boss mechanics still pending |
 | Champion | BVD3 + bChampionMode, InitChampionMode; selected boss and fixed hero level | Pending boss/build systems; not just a Heartcore multiplier |
 | Empowered Heartcore | BVD3 + UV, BAO; levels2–6 in ShowOptionsDialog | Pending explicit outgoing/incoming damage, reward and World Level rules |
@@ -31,7 +33,36 @@ python3 tools/recover_difficulties.py extracted/0965a1268c7559693ea6e5a4fe069d03
 
 GetEmpHCMultiplier returns1.70/2.30/2.80/3.30/3.80 at levels2/3/4/5/6. ProcessGameOptions sets WV to that value and XV to `1-1/WV`; BAO's initial globals instead start WV1.8/XV.444, with czLevel2. Resolve this default-versus-explicit-selection difference in the standalone rules rather than reproducing hidden UI history. A5O/A6O scope the original damage modifiers by unit categories; they are not a blanket multiplier to apply to every event. Empowered Tower has separate contextual multipliers. No such factors are applied to the current four base modes.
 
-The original host selector,60-second setup limit, human-slot counts, loading codes, and bans on resuming a challenge are platform restrictions. Replace them with explicit offline setup and resumable challenge state. Preserve meaningful eligibility, encounter objectives, restrictions and separate rewards. Hero Test is a sandbox, not an additional campaign difficulty. Multiplayer-only objectives need deliberate solo/companion adaptations as their bosses arrive.
+Replace the original host selector,60-second setup limit, human-slot counts and loading codes with explicit offline setup and local challenge state. Preserve meaningful eligibility, encounter objectives, death/failure rules and separate rewards. Suspending/resuming a living run must not erase a defeat or bypass an objective; distinguish session continuity from gameplay restrictions before adapting save behavior. Hero Test is a sandbox, not an additional campaign difficulty. Multiplayer-only objectives need deliberate solo/companion adaptations as their bosses arrive.
+
+## Community references
+
+Researched2026-12-06 after the user requested a deeper internet search. These complement the exact8e source; older guides and other map builds can differ in numerical details.
+
+- [Broodmother VX/UVX guide](https://tkokrpg.com/bosses/broodmother/): documents egg preservation for VX and an Ultra VX route requiring two egg phases plus preservation of hatchlings. It distinguishes hatchlings from colored phase adds, describes their hazards, and lists separate Ultra VX rewards. Use these distinctions when tracing the corresponding8e encounter handlers.
+- [Xibron's newcomers' guide](https://tkokrpg.com/xibrons-newcomers-guide/): explicitly lists Empowered Heartcore and the abbreviation `emp hc`, describes it as a later-game mode, and discusses Heartcore death consequences. Its displayed update date is2019-03-07; exact8e eligibility and balance still come from the target source.
+- [Champion Ancient Hydra, three players](https://www.youtube.com/watch?v=zL2Xy-QKBxc): indexed video title and description identify Champion Mode, `TKoK_Eastern-3515-8-alpha4`, and Druid/Warrior/Medicaster participants; published2023-05-18.
+- [Champion VX Tal'navi](https://www.youtube.com/watch?v=LJbHSRzxen4): indexed title/description identify a3.5.15 Korean-version Champion VX run with level33 heroes; published2019-10-02. Champion and VX therefore must not be assumed mutually exclusive simply because they are separate concepts.
+
+The video pages were not playable through the research tool; only indexed metadata was inspected. Do not claim frame-by-frame observation or infer exact mechanics from those titles. The target map already contains Champion and Empowered Heartcore implementations; external references are additional research material, not proof the user must supply.
+
+## Required implementation plan
+
+Implementation can follow the core combat, boss and progression dependencies. Every unchecked item below remains required work. A mode is complete only when its rules, UI, rewards/records, persistence and regression checks function in the standalone game.
+
+- [ ] **Complete Normal, Legendary, Heartcore and Nightmare beyond practice scaling.** Apply enemy and boss behavior, XP/gold/loot, eligibility, and death/revival consequences. Verify that practice retries cannot bypass campaign or challenge failures. The four selector entries are only the first step.
+- [ ] **VX, starting with Broodmother, then each supported boss.** Implement boss-specific triggers and objectives, visible progress/failure, reset/abandon behavior, victory qualification and corresponding loot/records. Check both success and failure paths, including scripted hatching versus an actual egg kill.
+- [ ] **UVX, starting with Nightmare Broodmother, then each supported boss.** Implement additional phase, survival, add and arena rules; distinguish protected hatchlings from killable colored adds. Verify phase-count and premature-kill conditions, wipe/reset, rewards and records. Trace exact8e behavior before adopting older guide numbers.
+- [ ] **Champion.** Add boss selection, prescribed hero level/build/equipment setup, Champion balance and result records. Support applicable boss objectives, including VX, rather than flattening Champion into a stat multiplier. Validate each supported encounter and preserve a suspended run without permitting a fresh-build/reward exploit.
+- [ ] **Empowered Heartcore.** Add the source-supported empowered levels and eligibility, correctly scoped outgoing/incoming damage and encounter changes, reward/quality rules, and persistent run configuration. Resolve the default-versus-explicit-level discrepancy documented above. Validate levels separately and keep this mode distinct from UVX.
+- [ ] **Task VX.** Implement the ordered boss quest, travel limits, qualification/failure, World Level rewards and saved progress once campaign travel and progression exist.
+- [ ] **Pioneer.** Implement World Level0 eligibility, progress-dependent hero-level caps, encounter qualification and achievement records.
+- [ ] **Empowered Tower.** Implement Nightmare/Tower eligibility, contextual encounter multipliers, relevant mechanics and rewards once Ommog and advanced progression exist.
+- [ ] **Victorious General.** Implement fresh-character run setup, distinct balance, progression restrictions, The Twins VX completion and achievement/reward accounting.
+- [ ] **Practice and Hero Test.** Add encounter/build preparation, practice retry rules and separate reward/record handling. Ensure neither mode can unintentionally grant campaign/challenge completion.
+- [ ] **Cross-mode validation.** Verify allowed combinations from source and play evidence, solo and companion adaptations, save/load without lost objectives or free resets, migration, and Windows execution. Preserve mechanics that create challenge while removing Warcraft lobby/loading-code constraints.
+
+Sequence: core encounter/progression foundation → Broodmother VX/UVX → Champion and Empowered Heartcore → remaining campaign-dependent challenges and expansion to other bosses. Dependencies may change the order, never silently remove a mode from scope.
 
 ## Playable Spider scaling
 

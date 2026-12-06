@@ -10,6 +10,8 @@ User authorized removing Warcraft lobby/platform limitations: damage-type/native
 
 **Latest user request:** “continue work and dont forget to add all difficultiez and modifierz like vx, uvx, champion, nomral, legendary, heartcore, nightmare etc”. The complete mode scope is now catalogued in `docs/difficulties.md` and `data/source/v8e/difficulties.json`. Only the four base difficulties are playable so far. Champion, Empowered Heartcore, VX/UVX, Task VX, Pioneer, Empowered Tower, Victorious General and build-test modes are NOT complete; do not treat the guide/catalog as their gameplay implementation.
 
+**Subsequent clarification2026-12-06:** the user has personally played VX, UVX, Champion and Empowered Heartcore. Their existence in original TKoK is established; never ask the user to prove it or confuse “not ported yet” with “does not exist”. User explicitly permits deferring them while requiring a written eventual implementation plan. `docs/difficulties.md#required-implementation-plan` now contains that mandatory checklist and completion criteria, linked from the roadmap. Deeper web research found Broodmother VX/UVX and Empowered Heartcore guides plus indexed Champion Hydra/Tal'navi recordings; links and version limits are recorded there. Champion+VX is an observed named combination. Video metadata was inspected, not playback. Do not remove meaningful death/failure rules under the banner of removing Warcraft limitations. This research/planning clarification is complete; game code and0.3.0 artifacts are unchanged, full mode implementation remains active future work.
+
 ## Repository and publication
 
 - Root `/home/vibehacker/My_stuff/vibe_coding/tkok`, branch `main`, remote `https://github.com/TsvetomirMihaylov/fav-sp-game.git`.
