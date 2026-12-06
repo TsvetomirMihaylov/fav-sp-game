@@ -1,16 +1,16 @@
 # TKoK continuation — standalone prototype active
 
-Updated 2026-12-05. Standalone direction and the initial offline Godot shell milestone are complete. The larger RPG is NOT complete: no combat, Windows export or installer yet. Read this file before resuming; reconcile it with git status/log.
+Updated 2026-12-06. The first Warrior/Spider combat prototype and portable Windows x64 cross-export milestone are complete. The larger RPG is NOT complete: no campaign/boss/loot/progression/companions or installer; Windows execution remains untested. Read this file before resuming; reconcile it with git status/log.
 
 ## Objective and constraints
 
 Reconstruct TKoK 3.5.15 **English Version 8e** as an offline standalone RPG, with pure solo and eventual AI-companion modes sharing an engine. On 2026-12-05 the user explicitly authorized removing Warcraft III lobby artifacts/limitations, including damage-type machinery and loading codes, and analogous platform workarounds. Preserve meaningful builds, combat, defenses, progression and encounter challenge. Do NOT keep reconstructing native event plumbing or old save-code loaders as implementation gates. Begin incremental playable features using recovered gameplay and explicit adaptations; do not invent unknown mechanics without labeling decisions. Placeholder graphics are acceptable. This supersedes earlier strict source-completion/native-emulation instructions. `docs/standalone-decisions.md` is the current policy.
 
-User clarified: deliver an **installable Windows desktop game for another computer**. Default Windows 10/11 x64. Bundle executable/runtime/data, with no editor, Python/Node, repository or Warcraft map required on the player's machine. Prototype/export/installer and clean-Windows validation gates are in `docs/architecture.md` and `docs/roadmap.md`. Godot 4.5.1 standard is now downloaded to ignored `.tools/godot/Godot_v4.5.1-stable_linux.x86_64`. NSIS/Wine and export templates have not been installed/configured.
+User clarified: deliver an **installable Windows desktop game for another computer**. Default Windows 10/11 x64. Bundle executable/runtime/data, with no editor, Python/Node, repository or Warcraft map required on the player's machine. Prototype/export/installer and clean-Windows validation gates are in `docs/architecture.md` and `docs/roadmap.md`. Godot 4.5.1 standard is now downloaded to ignored `.tools/godot/Godot_v4.5.1-stable_linux.x86_64`. Official4.5.1 export templates are now in ignored `.tools/godot/templates/`, extracted after checking the official archive SHA256. NSIS/Wine are not installed; no Windows execution checks.
 
 ## Repository and evidence
 
-- Root `/home/vibehacker/My_stuff/vibe_coding/tkok`; branch `main`; remote `https://github.com/TsvetomirMihaylov/fav-sp-game.git`. User previously authorized pushing. Use the already-read `github-local-auth` skill/helper; never print credentials. This continuation started clean at pushed `24197bd`. Hero-loader investigation was read-only before the user redirected scope. Check current status/log for final publication state.
+- Root `/home/vibehacker/My_stuff/vibe_coding/tkok`; branch `main`; remote `https://github.com/TsvetomirMihaylov/fav-sp-game.git`. User previously authorized pushing. Use the already-read `github-local-auth` skill/helper; never print credentials. This continuation started clean at pushed `82ec4df`. No preexisting user changes. Check current status/log for final publication state.
 - Target `maps/TKoK_Eastern-3515-8e.w3x`, 22,429,766 bytes, SHA-256 `0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a`.
 - Raw source: `extracted/<hash>/raw/war3map.j`; 191,441 lines / 9,183 functions. Script SHA-256 `3f379c87d5964dc204349f4ca170105c5bb9fa3c62fb5ea90272c0dd06b9e920`. Always select this exact extraction, not a glob: an older release is also present.
 - 1,610 enumerated files extracted and hashes verified earlier. Python object/SLK analysis is primary. Node wc3maptranslator 4.0.4 is optional/lossy; comparison accounts for Latin-1, float rounding, and NUL-ID substitutions. See `docs/tooling.md`. Maps/raw assets/dependencies stay ignored; reviewed `data/source/` artifacts are tracked.
@@ -48,36 +48,48 @@ User clarified: deliver an **installable Windows desktop game for another comput
 - CHP H003 branch guards J6L120/P7U with FMD. P7U registers LU A0Q→AYQ then executes slots335/336/337/338: LU CGQ→CHQ, LU B2Q→B3Q, IU A4Q→A5Q, LU CCQ→CDQ. M9O startup at164707 registers eight LU callbacks ending L7O→L8O. Local relative orders resolved; full runtime callback order remains open. Named duplicate bodies are not extra live hooks.
 - DefenseArmor=.01 and seven eight-entry DamageBonus rows of1 are preserved, not sufficient to infer engine armor/immune behavior. EtherealDamageBonus has seven entries. No original-runtime behavior has been newly measured.
 
-## Latest milestone — standalone shell (completed)
+## Previous milestone — standalone shell (completed)
 
 - `game/project.godot`, `game/main.tscn`, `game/scripts/main.gd`: offline title, named Warrior creation, WASD/arrows/click movement within bounds, pause/focus pause, Save/Continue, autosave after 30 active seconds and save on close/return to title. Placeholder scenery has no collision; no combat/XP/equipment/companions yet. Source speed300 is used, pixel scale/feel uncalibrated.
 - `game/scripts/save_store.gd`: version1 JSON contains only name/class, solo mode, area/position. `user://saves` is separate from installation (`~/.local/share/TKoK/saves` on this Linux host; expected `%APPDATA%/TKoK/saves` on Windows). Validate temp writes, retain previous valid backup, recover missing/corrupt primary; reject newer versions without fallback/overwrite. No legacy save codes or server APIs. Tests use unique cache folders, not player saves.
 - `docs/standalone-decisions.md` records removed platform mechanisms and preserved gameplay; architecture/spec/roadmap/README revised. Keep physical/spell/defense distinctions when meaningful, but do not port Warcraft enum matrices, native damage interception, +15000 health protection, shared-state bugs, player slots, lobby/host/network checks or staged save-code loading. Explicit damage-event state and canonical saves replace those systems.
 - Read-only hero-load investigation before the redirect: S5O really calls SRO for HSG, but s__SLLoad_callback loads Greed at stage33 (86899–86901), after CMP/CJP begins at22; FAP applies Greed with SSO at39 (83850). Do not claim ordinary loads always corrupt Greed. This old loader investigation is deferred as unnecessary for standalone saving.
 
+## Latest milestone — combat prototype and Windows export (completed)
+
+- `game/scripts/warrior_stats.gd`: pure fixed level1 starting build from native4/2/1 plus source substats. STR10/AGI3/INT1; HP238/mana108/AP18.225/armor6.86. Composition and armor equation are explicit standalone choices, not a measured Warcraft snapshot. See `docs/combat-prototype.md` for all coefficients, provenance, omissions and decisions.
+- `game/scripts/combat_session.gd`: event-local physical damage; seeded RNG supported; one Spider127HP/armor13/speed275/range100/interval1.4/windup.5, attack dice8…10+3.456. Warrior attacks2…5+STR, range125/interval2/windup.55. Shield Slam20+1.6AP, ±4.5% variation,10mana/3.5s cooldown/range140. Starting talent point assigned to Shield Slam. No stun/rank buffs or stance. Armor once: damage/(1+.01*max(armor,0)), final truncation; crit/block/dodge present. No stat growth/XP/loot/equipment yet.
+- `main.gd`: click Spider to approach/auto-attack; WASD/ground click cancels player windup and auto-attack; target remains for Q. Q/button Slam, R/button camp rest, HP/mana HUD, health bars, windup telegraph and damage text. Fixed60Hz steps with.25sec per-frame catch-up cap. Esc/focus loss pauses all simulation. Dead hero gets retry/title menu. Retry/camp rest reset practice encounter without a campaign penalty/reward.
+- Standalone Spider aggro250, leash350 from spawn, return-home refill, invulnerable while returning. Camp rest within110 and outside combat. Scenery and actors have no physical collision yet. These are explicit practice rules, not recovered Broodmother encounter behavior.
+- Save schema2 adds health/mana/Slam cooldown/Spider-defeated flag; pure derived stats rebuild on entry. Version1 migrates in memory preserving identity/position, fresh encounter; read does not rewrite files. Saves block during active/retreating fights, attack windup or death; autosave defers. Outside combat, damage/cooldown/victory persist. Existing backup/future-version/write-failure protection remains.
+- `game/export_presets.cfg`, `tools/export_windows.sh`, `packaging/`, `docs/windows-build.md`: pinned Windows x64 release export, separate PCK, no test scripts/raw map/dev dependencies. Explicit ZIP contents include EXE/PCK/player README/Godot license+third-party notices. Export is unsigned, portable, NOT an installer.
+- Artifact: `build/TKoK-0.2.0-windows-x64.zip`, SHA256 `c09aadb026127265f1d4affc2559db146450813005326b847bdf871b6fc568d3`; sidecar `.zip.sha256`. Rebuild changes ZIP timestamps/hash. Build outputs ignored, not pushed. Official template archive `.tools/godot/export-templates-4.5.1.tpz` SHA256 `1998af37f1387684e2c211cdb483daf492fc64dc6b12096bddcdca25b6910c86`; selected Windows debug/release and Linux release binaries extracted.
+
 ## Checks and current changes
 
-- Source Python suite: **42 tests pass**, retaining the previous 73 numerical cases and16 saved-level boundaries. These still document the source, not mandatory standalone bugs.
-- Godot4.5.1 editor import/parse passed. `game/tests/test_saves.gd` passed round-trip, Unicode, corruption/missing-primary recovery, future-version protection, malformed state, and actual write-failure preservation.
-- `game/tests/test_shell.gd` passed scene flow, movement, pause, Save/Continue. Rendered with Linux OpenGL compatibility on Intel UHD630; world preview inspected. No Windows execution or installer checks.
-- Current changes: new `game/` project/scripts/tests/README, standalone decisions doc, updated root README, architecture/spec/roadmap/reverse-engineering docs and this handoff. No preexisting user changes. Engine/archive and `.godot` cache stay ignored. This checkpoint is saved before final commit/push; inspect actual status/log. No pending questions or approvals.
+- Source Python suite: **42 tests pass**, preserving prior numerical fixtures.
+- Godot editor import/parse passed. `test_combat.gd` passed independent stat/damage expectations, cast rejection without costs, windups, movement avoidance, leash/reset, death/retry/rest and seeded replay. `test_saves.gd` passed migration/resources/cooldown/victory round-trip plus prior corruption/version/write-failure checks. `test_shell.gd` passed title/movement/fight/victory/save-load/pause and defeat-menu/retry integration, headless and rendered (final added retry checks headless).
+- Linux OpenGL compatibility rendering inspected; previews in `/home/vibehacker/.cache/tkok-shell-title.png`, `tkok-shell-combat.png`, `tkok-shell-world.png`. Last world image is after victory. Floating damage text moved above enemy label to avoid overlap.
+- Windows cross-export succeeds. ZIP CRC/exact file list and PE x64 header verified. Exported PCK boots under matching Linux release runtime using isolated temporary user data. **Windows binary has not been run**; do not call this clean-Windows validation.
+- Current changes: gameplay/session/stats, schema2, tests, export preset/script/licenses/player README, combat/build docs, current project docs and handoff. No unrelated user changes. No running processes or pending approvals/questions. Check git status/log for final publication state; handoff is saved before final commit/push.
 
 ## Next concrete actions
 
-1. Implement canonical Warrior stats from recovered base/growth/substat rules, with explicit standalone defaults where meaningful source mechanics are unresolved. Derived stats are rebuilt once, not persisted as replayed bonuses.
-2. Add a direct combat resolver with event-local state; retain relevant physical/spell/armor/resistance/crit/block rules. Document adapted decisions and test source-derived arithmetic plus the chosen standalone rules. No native-event emulation.
-3. Add targeting, basic attack, Shield Slam/resource/cooldown behavior and an ordinary Spider to the runnable shell. Then source the remaining Broodmother encounter helpers, aggro/reset and walkable arena geometry needed by that feature.
-4. Extend canonical saves with migrations as stats/progression/equipment arrive. Choose one explicit XP representation and resolve meaningful curve/cap decisions; do not reimplement original code encoding/load pipelines.
-5. Establish Windows x64 export and installer packaging, then validate install/play/save/load/update/uninstall on clean Windows. Linux-only checks do not meet that delivery gate.
-6. Add complete boss/reward/progression gameplay, then deliberate solo adaptations and AI companions. Both modes are single-player.
+1. Validate the portable build on Windows10/11 x64 (or an appropriate VM), then implement installer/shortcuts/uninstaller and upgrade/save preservation checks. Linux packaged-data smoke is not Windows verification.
+2. Expand real gameplay: explicit talent/build choices, collision/navigation, remaining Warrior mechanics and a route toward Broodmother. Keep first fight runnable while adding systems. Do not treat practice rest/retry/scaling as final campaign balance.
+3. Source/adapt Broodmother aggro/reset, phase/helpers, arena geometry and meaningful solo interactions. Native-event/save-code emulation remains out of scope.
+4. Add equipment/rewards and progression with canonical saves and schema migrations. Choose one explicit XP representation/curve; resolve meaningful source discrepancies without porting code encoding or staged loader machinery.
+5. Add AI companions later; both intended modes are single-player. Keep party size/difficulty explicit rather than deriving from old human slots.
 
 Useful commands (repository root):
 
 ```sh
 .tools/godot/Godot_v4.5.1-stable_linux.x86_64 --path game
+.tools/godot/Godot_v4.5.1-stable_linux.x86_64 --headless --path game --script res://tests/test_combat.gd
 .tools/godot/Godot_v4.5.1-stable_linux.x86_64 --headless --path game --script res://tests/test_saves.gd
 .tools/godot/Godot_v4.5.1-stable_linux.x86_64 --headless --path game --script res://tests/test_shell.gd
 python3 -m unittest discover -s tests -q
+bash tools/export_windows.sh
 ```
 
-Remove `--headless` from the shell test to render previews in the OS cache directory. Original-runtime observations remain useful for gameplay comparison, but absent Warcraft is not a blanket prototype blocker. Refresh this checkpoint at milestones; do not treat it as completing the RPG.
+Remove `--headless` from the scene test to render previews in the OS cache directory. Original-runtime observations remain useful for gameplay comparison, but absent Warcraft is not a blanket prototype blocker. Refresh this checkpoint at milestones; do not treat it as completing the RPG.

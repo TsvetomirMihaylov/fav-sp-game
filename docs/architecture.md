@@ -6,7 +6,7 @@ The user clarified on 2026-12-03 that the game must install on another Windows c
 
 Store player saves separately from installed binaries so ordinary updates and reinstalls can preserve progress. The two game modes remain modes of the same installed game. The core single-player campaign should launch offline; any source dependence on platform/server APIs needs an explicit offline replacement or a documented unresolved requirement.
 
-Once the combat prototype exists, establish repeatable Windows export and packaging alongside it. Validate the package on a clean Windows machine or VM: install, launch, play, save/load, update, and uninstall. A Linux-only run or successful export alone does not satisfy this release gate. Godot is pinned below. Signing, installer tooling and export/runtime packaging remain to be configured and validated.
+The initial combat prototype now has repeatable Windows x64 export and portable ZIP packaging; see [Windows builds](windows-build.md). Installer packaging is still pending. Validate the package on a clean Windows machine or VM: install, launch, play, save/load, update, and uninstall. A Linux-only run or successful export alone does not satisfy this release gate. Godot is pinned below. Signing and installer tooling remain unconfigured; cross-export is established but Windows runtime validation is pending.
 
 ## Standalone scope
 
@@ -16,7 +16,7 @@ The [standalone decisions](standalone-decisions.md) record the user's 2026-12-05
 
 Use **Godot 4.5.1 standard and GDScript**, pinned for the initial desktop 2D shell. Placeholder visuals and the compatibility renderer keep the first build small. This is a standalone implementation choice, not a source-derived mechanic. Do not adopt a second language without a demonstrated need.
 
-The engine project lives in `game/`. Start with offline movement, pause and local persistence, then add combat from recovered rules and documented adaptations. Keep the project runnable at each milestone. Windows export, installation and clean-machine validation remain separate delivery gates.
+The engine project lives in `game/`. It now contains offline movement, pause, local persistence and the first direct Warrior-versus-Spider combat loop with documented adaptations. Keep the project runnable at each milestone. Windows export, installation and clean-machine validation remain separate delivery gates.
 
 ## Small shared engine
 

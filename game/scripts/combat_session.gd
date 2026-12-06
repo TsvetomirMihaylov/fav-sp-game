@@ -1,0 +1,181 @@
+extends RefCounted
+## One repeatable practice encounter. State advances only when the game ticks.
+
+const Stats = preload("res://scripts/warrior_stats.gd")
+const SPAWN := Vector2(890, 330)
+const CAMP := Vector2(230, 340)
+const SPIDER_HEALTH := 127.0
+const SPIDER_ARMOR := 13.0
+const SPIDER_SPEED := 275.0
+const SPIDER_RANGE := 100.0
+const SPIDER_INTERVAL := 1.4
+const SPIDER_WINDUP := .5
+const LEASH := 350.0
+
+var stats := Stats.starting()
+var rng := RandomNumberGenerator.new()
+var health: float
+var mana: float
+var slam_remaining := 0.0
+var attack_remaining := 0.0
+var hero_windup := 0.0
+var spider_health := SPIDER_HEALTH
+var spider_position := SPAWN
+var spider_attack_remaining := 0.0
+var spider_windup := 0.0
+var spider_phase := "idle"
+var selected := false
+var auto_attack := false
+var events: Array[Dictionary] = []
+
+func _init(seed_value: int = -1) -> void:
+	if seed_value < 0:
+		rng.randomize()
+	else:
+		rng.seed = seed_value
+	health = stats.max_health
+	mana = stats.max_mana
+
+func restore(data: Dictionary) -> void:
+	health = data.health
+	mana = data.mana
+	slam_remaining = data.slam_remaining
+	if data.spider_defeated:
+		spider_health = 0
+		spider_phase = "dead"
+
+func snapshot() -> Dictionary:
+	return {"health": health, "mana": mana, "slam_remaining": slam_remaining,
+		"spider_defeated": spider_health <= 0}
+
+func can_save() -> bool:
+	return health > 0 and spider_phase in ["idle", "dead"] and hero_windup <= 0
+
+func select_spider() -> void:
+	if health > 0 and spider_health > 0 and spider_phase != "returning":
+		selected = true
+		auto_attack = true
+
+func cancel_attack() -> void:
+	auto_attack = false
+	hero_windup = 0
+
+func needs_approach(position: Vector2) -> bool:
+	return auto_attack and selected and spider_health > 0 and spider_phase != "returning" and position.distance_to(spider_position) > stats.attack_range - 8
+
+func cast_slam(position: Vector2) -> String:
+	if health <= 0:
+		return "You are defeated. Return to camp to retry."
+	if not selected or spider_health <= 0:
+		return "Select the Spider first."
+	if spider_phase == "returning":
+		return "The Spider is retreating."
+	if position.distance_to(spider_position) > stats.slam_range:
+		return "Move closer for Shield Slam."
+	if slam_remaining > 0:
+		return "Shield Slam is recharging."
+	if mana < stats.slam_cost:
+		return "Not enough mana."
+	mana -= stats.slam_cost
+	slam_remaining = stats.slam_cooldown
+	var base: float = Stats.shield_slam(stats.attack_power)
+	var varied: float = rng.randf_range(base * .955, base * 1.045)
+	_hit_spider(varied, "Shield Slam")
+	return ""
+
+func rest(position: Vector2) -> String:
+	if not can_save():
+		return "Finish the fight or escape before resting."
+	if position.distance_to(CAMP) > 110:
+		return "Return to the campfire to rest."
+	reset()
+	return ""
+
+func reset() -> void:
+	health = stats.max_health
+	mana = stats.max_mana
+	slam_remaining = 0
+	attack_remaining = 0
+	hero_windup = 0
+	spider_health = SPIDER_HEALTH
+	spider_position = SPAWN
+	spider_phase = "idle"
+	spider_attack_remaining = 0
+	spider_windup = 0
+	selected = false
+	auto_attack = false
+	events.clear()
+
+func step(delta: float, position: Vector2) -> void:
+	if health <= 0:
+		return
+	slam_remaining = maxf(0, slam_remaining - delta)
+	attack_remaining = maxf(0, attack_remaining - delta)
+	mana = minf(stats.max_mana, mana + stats.mana_regen * delta)
+	if spider_health <= 0:
+		return
+	var distance := position.distance_to(spider_position)
+	if spider_phase == "idle" and distance <= 250:
+		spider_phase = "chasing"
+	if spider_phase in ["chasing", "attacking"] and position.distance_to(SPAWN) > LEASH:
+		spider_phase = "returning"
+		spider_windup = 0
+		cancel_attack()
+	if spider_phase == "returning":
+		spider_position = spider_position.move_toward(SPAWN, SPIDER_SPEED * delta)
+		if spider_position.distance_to(SPAWN) < 1:
+			spider_phase = "idle"
+			spider_health = SPIDER_HEALTH
+			spider_attack_remaining = 0
+		return
+	if hero_windup > 0:
+		hero_windup = maxf(0, hero_windup - delta)
+		if hero_windup == 0 and distance <= stats.attack_range:
+			_hit_spider(rng.randi_range(2, 5) + stats.strength, "Attack")
+	elif auto_attack and selected and distance <= stats.attack_range and attack_remaining == 0:
+		hero_windup = stats.attack_windup
+		attack_remaining = stats.attack_interval
+	if spider_health <= 0:
+		return
+	spider_attack_remaining = maxf(0, spider_attack_remaining - delta)
+	if spider_windup > 0:
+		spider_windup = maxf(0, spider_windup - delta)
+		if spider_windup == 0:
+			if distance <= SPIDER_RANGE:
+				_hit_hero()
+			else:
+				events.append({"text": "Spider missed", "target": "hero"})
+			spider_phase = "chasing"
+	elif spider_phase == "chasing":
+		if distance > SPIDER_RANGE - 8:
+			spider_position = spider_position.move_toward(position, minf(SPIDER_SPEED * delta, distance - (SPIDER_RANGE - 8)))
+		elif spider_attack_remaining == 0:
+			spider_windup = SPIDER_WINDUP
+			spider_attack_remaining = SPIDER_INTERVAL
+			spider_phase = "attacking"
+
+func _hit_spider(raw: float, ability: String) -> void:
+	var critical: bool = rng.randf() * 100.0 < stats.crit_chance
+	var damage: int = Stats.physical_damage(raw, SPIDER_ARMOR, false, stats.crit_power if critical else 0.0)
+	spider_health = maxf(0, spider_health - damage)
+	if spider_phase == "idle":
+		spider_phase = "chasing"
+	events.append({"text": "%s %d%s" % [ability, damage, "!" if critical else ""], "target": "spider"})
+	if spider_health == 0:
+		spider_phase = "dead"
+		spider_windup = 0
+		cancel_attack()
+		events.append({"text": "Spider defeated · Rest at camp to fight again", "target": "world"})
+
+func _hit_hero() -> void:
+	if rng.randf() * 100.0 < stats.dodge_chance:
+		events.append({"text": "Dodge", "target": "hero"})
+		return
+	var blocked: bool = rng.randf() * 100.0 < stats.block_chance
+	var damage: int = Stats.physical_damage(rng.randi_range(8, 10) + 3.456, stats.armor, blocked)
+	health = maxf(0, health - damage)
+	events.append({"text": "%s%d" % ["Block · " if blocked else "−", damage], "target": "hero"})
+	if health == 0:
+		cancel_attack()
+		spider_windup = 0
+		events.append({"text": "Defeated", "target": "world"})

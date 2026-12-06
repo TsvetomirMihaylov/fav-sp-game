@@ -1,6 +1,7 @@
 extends Node2D
 
 const SaveStore = preload("res://scripts/save_store.gd")
+const CombatSession = preload("res://scripts/combat_session.gd")
 const SPEED := 300.0 # H003 source movement speed; scale/feel not runtime-matched.
 var store := SaveStore.new()
 var state: Dictionary = {}
@@ -15,6 +16,12 @@ var menu_items: VBoxContainer
 var status: Label
 var identity: Label
 var name_input: LineEdit
+var combat: RefCounted
+var combat_hud: Label
+var actions: HBoxContainer
+var slam_button: Button
+var accumulator := 0.0
+var floating: Array[Dictionary] = []
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
@@ -34,12 +41,27 @@ func _build_ui() -> void:
 	identity = _label("Offline adventure", 17)
 	identity.position = Vector2(42, 65)
 	ui.add_child(identity)
-	var build_label := _label("EARLY PROTOTYPE · MOVEMENT & SAVING", 13)
+	var build_label := _label("COMBAT PROTOTYPE · WARRIOR", 13)
 	build_label.position = Vector2(810, 36)
 	ui.add_child(build_label)
 	status = _label("", 17)
-	status.position = Vector2(42, 657)
+	status.position = Vector2(42, 687)
 	ui.add_child(status)
+	combat_hud = _label("", 17)
+	combat_hud.position = Vector2(42, 635)
+	ui.add_child(combat_hud)
+	actions = HBoxContainer.new()
+	actions.position = Vector2(690, 638)
+	actions.add_theme_constant_override("separation", 10)
+	ui.add_child(actions)
+	for entry in [["Q · Shield Slam", _cast_slam], ["R · Rest", _rest]]:
+		var button := Button.new()
+		button.text = entry[0]
+		button.custom_minimum_size = Vector2(205, 38)
+		button.focus_mode = Control.FOCUS_NONE
+		button.pressed.connect(entry[1])
+		actions.add_child(button)
+	slam_button = actions.get_child(0)
 	menu = PanelContainer.new()
 	menu.position = Vector2(390, 175)
 	menu.custom_minimum_size = Vector2(420, 0)
@@ -81,13 +103,15 @@ func _show_title() -> void:
 	playing = false
 	paused = false
 	identity.text = "Offline adventure"
+	combat_hud.hide()
+	actions.hide()
 	_clear_menu()
 	menu_items.add_child(_label("Your journey", 30))
 	var loaded := store.load_game()
 	_button("Continue", _continue_game, not loaded.ok)
 	_button("New Warrior", _create_menu)
 	_button("Quit", func(): get_tree().quit())
-	status.text = "A quiet place to begin. Combat and encounters are still in development."
+	status.text = "Practice against a Spider. The campaign, loot and progression are still in development."
 	if not loaded.ok and loaded.get("kind") != "missing":
 		status.text = loaded.error
 	queue_redraw()
@@ -125,19 +149,27 @@ func _continue_game() -> void:
 
 func _enter_game(data: Dictionary) -> void:
 	state = data.duplicate(true)
+	combat = CombatSession.new()
+	combat.restore(state.combat)
+	floating.clear()
+	accumulator = 0
 	actor = Vector2(state.location.x, state.location.y)
 	destination = actor
 	playing = true
 	paused = false
 	autosave_elapsed = 0
 	menu.hide()
-	identity.text = "%s  ·  Warrior  ·  Solo" % state.hero.name
-	status.text = "WASD / arrows or click to move     ·     Esc to pause     ·     F5 to save"
+	identity.text = "%s  ·  Warrior  ·  Solo · Practice grounds" % state.hero.name
+	status.text = "Click Spider to attack · WASD / ground click to move · Q Slam · R Rest · Esc Pause · F5 Save"
+	combat_hud.show()
+	actions.show()
+	_update_hud()
 	queue_redraw()
 
 func _pause_game() -> void:
 	paused = true
 	destination = actor
+	actions.hide()
 	_clear_menu()
 	menu_items.add_child(_label("Paused", 30))
 	_button("Resume", _resume_game)
@@ -147,10 +179,15 @@ func _pause_game() -> void:
 func _resume_game() -> void:
 	paused = false
 	menu.hide()
+	actions.show()
 
 func _save_game() -> bool:
+	if not combat.can_save():
+		status.text = "Save after the fight or after escaping. Your previous save is intact."
+		return false
 	state.location.x = actor.x
 	state.location.y = actor.y
+	state.combat = combat.snapshot()
 	var result := store.save_game(state)
 	status.text = "Journey saved." if result.ok else result.error
 	return result.ok
@@ -164,31 +201,115 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
+			if combat.health <= 0:
+				return
 			if paused:
 				_resume_game()
 			else:
 				_pause_game()
 		elif event.keycode == KEY_F5:
 			_save_game()
+		elif not paused and event.keycode == KEY_Q:
+			_cast_slam()
+		elif not paused and event.keycode == KEY_R:
+			_rest()
 	if not paused and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		destination = _bounded(get_global_mouse_position())
+		_command_click(get_global_mouse_position())
+
+func _command_click(point: Vector2) -> void:
+	if combat.health <= 0:
+		return
+	if point.distance_to(combat.spider_position) <= 35 and combat.spider_health > 0:
+		combat.select_spider()
+	else:
+		combat.cancel_attack()
+		destination = _bounded(point)
 
 func _process(delta: float) -> void:
 	if not playing or paused:
 		return
+	accumulator += minf(delta, .25)
+	while accumulator >= 1.0 / 60.0 and not paused:
+		_tick(1.0 / 60.0)
+		accumulator -= 1.0 / 60.0
+	_update_hud()
+	queue_redraw()
+
+func _tick(delta: float) -> void:
 	var direction := Vector2(
 		float(Input.is_physical_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT)) - float(Input.is_physical_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT)),
 		float(Input.is_physical_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN)) - float(Input.is_physical_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)))
 	if direction != Vector2.ZERO:
+		combat.cancel_attack()
 		actor = _bounded(actor + direction.normalized() * SPEED * delta)
+		destination = actor
+	elif combat.needs_approach(actor):
+		actor = _bounded(actor.move_toward(combat.spider_position, minf(SPEED * delta, actor.distance_to(combat.spider_position) - (combat.stats.attack_range - 8))))
 		destination = actor
 	else:
 		actor = actor.move_toward(destination, SPEED * delta)
+	combat.step(delta, actor)
+	_drain_events()
+	for entry in floating:
+		entry.life -= delta
+	floating = floating.filter(func(entry): return entry.life > 0)
 	autosave_elapsed += delta
-	if autosave_elapsed >= 30.0:
+	if autosave_elapsed >= 30.0 and combat.can_save():
 		autosave_elapsed = 0
 		_save_game()
+	if combat.health <= 0:
+		_defeat_menu()
+
+func _cast_slam() -> void:
+	if not playing or paused:
+		return
+	var error: String = combat.cast_slam(actor)
+	if not error.is_empty():
+		status.text = error
+	_drain_events()
+	_update_hud()
 	queue_redraw()
+
+func _rest() -> void:
+	if not playing or paused:
+		return
+	var error: String = combat.rest(actor)
+	status.text = error if not error.is_empty() else "Rested. Health and mana restored; the Spider is ready again."
+	_update_hud()
+	queue_redraw()
+
+func _drain_events() -> void:
+	for event in combat.events:
+		if event.target == "world":
+			status.text = event.text
+		else:
+			floating.append({"text": event.text, "point": actor if event.target == "hero" else combat.spider_position,
+				"life": 1.3, "hero": event.target == "hero"})
+	combat.events.clear()
+
+func _update_hud() -> void:
+	combat_hud.text = "HP %d / %d    Mana %d / %d    AP %.2f    Armor %.2f" % [combat.health, combat.stats.max_health, combat.mana, combat.stats.max_mana, combat.stats.attack_power, combat.stats.armor]
+	slam_button.text = "Q · Shield Slam · %.1fs" % combat.slam_remaining if combat.slam_remaining > 0 else "Q · Shield Slam · 10 mana"
+
+func _defeat_menu() -> void:
+	paused = true
+	combat.cancel_attack()
+	actions.hide()
+	_clear_menu()
+	menu_items.add_child(_label("Defeated", 30))
+	menu_items.add_child(_label("Practice encounter · no progress lost", 16))
+	_button("Retry from camp", _retry)
+	_button("Return to title", _show_title)
+
+func _retry() -> void:
+	combat.reset()
+	actor = Vector2(270, 380)
+	destination = actor
+	accumulator = 0
+	floating.clear()
+	_resume_game()
+	status.text = "Ready for another attempt. Click the Spider to attack."
+	_update_hud()
 
 func _bounded(point: Vector2) -> Vector2:
 	return point.clamp(SaveStore.BOUNDS.position, SaveStore.BOUNDS.end - Vector2.ONE)
@@ -198,9 +319,12 @@ func _notification(what: int) -> void:
 		if not playing or _save_game():
 			get_tree().quit()
 		else:
-			_pause_game()
+			if combat.health <= 0:
+				_defeat_menu()
+			else:
+				_pause_game()
 			_button("Quit without saving", func(): get_tree().quit())
-	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and playing:
+	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and playing and not paused:
 		_pause_game()
 
 func _draw() -> void:
@@ -217,6 +341,7 @@ func _draw() -> void:
 	draw_circle(Vector2(230, 340), 17, Color("b0753f"))
 	draw_circle(Vector2(230, 340), 9, Color("e2b767"))
 	if playing:
+		_draw_spider()
 		if actor.distance_to(destination) > 5:
 			draw_arc(destination, 10, 0, TAU, 24, Color("bba46f"), 2)
 		draw_ellipse_shadow(actor + Vector2(0, 16))
@@ -225,6 +350,36 @@ func _draw() -> void:
 		draw_arc(actor, 20, 0, TAU, 32, Color("dfc783"), 2)
 		draw_line(actor + Vector2(15, 5), actor + Vector2(27, -20), Color("e2dfcf"), 4, true)
 		draw_circle(actor + Vector2(-14, 3), 9, Color("637d8a"))
+		if combat.hero_windup > 0:
+			draw_arc(actor, 28, -PI / 2, -PI / 2 + TAU * (1.0 - combat.hero_windup / combat.stats.attack_windup), 24, Color("f6d990"), 3)
+		_draw_bar(actor + Vector2(-25, -36), 50, combat.health / combat.stats.max_health, Color("73b97a"))
+		for entry in floating:
+			draw_string(ThemeDB.fallback_font, entry.point + Vector2(-35, -78 - (1.3 - entry.life) * 28), entry.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("f6b3a1") if entry.hero else Color("f4df9b"))
+
+func _draw_bar(point: Vector2, width: float, ratio: float, color: Color) -> void:
+	draw_rect(Rect2(point, Vector2(width, 6)), Color("121c1d"))
+	draw_rect(Rect2(point, Vector2(width * clampf(ratio, 0, 1), 6)), color)
+
+func _draw_spider() -> void:
+	var p: Vector2 = combat.spider_position
+	if combat.spider_health <= 0:
+		draw_circle(p, 18, Color("3b3830"))
+		draw_string(ThemeDB.fallback_font, p + Vector2(-38, -30), "Defeated", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("aeaa97"))
+		return
+	if combat.selected:
+		draw_arc(p, 30, 0, TAU, 32, Color("dec584"), 2)
+	if combat.spider_windup > 0:
+		draw_circle(p, CombatSession.SPIDER_RANGE, Color(1, .45, .15, .12))
+		draw_arc(p, CombatSession.SPIDER_RANGE, 0, TAU, 48, Color("d58c4d"), 2)
+	for side in [-1, 1]:
+		for leg in range(4):
+			var joint := p + Vector2(side * 28, (leg - 1.5) * 12)
+			draw_polyline(PackedVector2Array([p, joint, joint + Vector2(side * 7, 12)]), Color("967b65"), 3, true)
+	draw_circle(p, 19, Color("786655"))
+	draw_circle(p + Vector2(-7, -5), 3, Color("f3b774"))
+	draw_circle(p + Vector2(7, -5), 3, Color("f3b774"))
+	_draw_bar(p + Vector2(-35, -39), 70, combat.spider_health / CombatSession.SPIDER_HEALTH, Color("ca8060"))
+	draw_string(ThemeDB.fallback_font, p + Vector2(-55, -49), "Spider · %d HP" % combat.spider_health, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("e4dfcd"))
 
 func draw_ellipse_shadow(center: Vector2) -> void:
 	draw_set_transform(center, 0, Vector2(1.0, 0.45))

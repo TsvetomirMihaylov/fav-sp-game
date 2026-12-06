@@ -23,10 +23,10 @@ No blanket removal of defenses, immunities, status interactions, death penalties
 
 Begin a runnable prototype now using recovered content and explicit adaptations. Resolve only the source dependencies needed by the next gameplay feature. Exact native event timing, save-code compatibility and Warcraft lobby execution are no longer blockers. Original-runtime comparison remains useful for challenge and feel, but is not a prerequisite for unrelated work such as movement, menus or local persistence.
 
-The first shell is deliberately small: one offline Warrior, a placeholder movement area, pause and local save/continue. It is not the Broodmother encounter, a complete progression system or a Windows release. Combat, equipment and progression will extend the same canonical state rather than porting the old load-time stat replay.
+The first shell has advanced to a Warrior-versus-Spider practice fight; see [combat decisions](combat-prototype.md). It is not the Broodmother encounter or a complete progression system. Equipment and progression will extend the same canonical state rather than porting the old load-time stat replay.
 
-## Persistence contract, version 1
+## Persistence contract
 
-The shell stores `schema_version`, `hero` (name and stable class ID), `mode`, and `location` (stable area ID and position). It does not create fictitious levels, earned XP, inventory or combat stats before those systems exist. Later additions require a schema migration and round-trip tests. There are no Warcraft player IDs, encoded save strings, native handles or temporary combat accumulators.
+Version1 stored `schema_version`, `hero` (name and stable class ID), `mode`, and `location` (stable area ID and position). Version2 adds canonical current HP/mana, Shield Slam cooldown and the practice Spider-defeated flag; it migrates version1 while preserving identity/location. Derived stats are rebuilt once. Saving is outside combat; no transient attack events are serialized. There are no earned XP or inventory fields until those features exist. Later additions require a schema migration and round-trip tests. There are no Warcraft player IDs, encoded save strings, native handles or temporary combat accumulators.
 
 Files live in Godot's writable `user://saves` directory, separate from installation files. A write uses a temporary file, validates it, retains a previous valid save, then replaces the primary file. A missing/corrupt primary can recover the backup. A newer unsupported schema is reported, not silently downgraded or overwritten. These protections are local reliability features, not account/anti-cheat enforcement. File replacement is not a guarantee against every filesystem or power-loss failure; clean-Windows recovery testing remains required.

@@ -8,9 +8,9 @@ Source foundation established; targeted research continues alongside Phase 2. Ta
 
 ## Phase 2 — Combat prototype
 
-Active alongside focused source work. The Godot 4.5.1 shell implements offline Warrior creation, bounded movement, pause and versioned local save/continue with recovery. Linux save and scene-flow checks pass; no combat or Windows export yet.
+Active alongside focused source work. The Godot4.5.1 prototype implements offline Warrior creation, bounded movement, direct combat, targeting/auto-attack, Shield Slam, a telegraphed Spider fight, retreat/reset, defeat/retry, rest, pause and schema2 local saves with version1 migration. Linux combat/save/scene checks pass. Windows x64 cross-export and portable ZIP packaging are reproducible; Windows execution and installation remain unvalidated.
 
-Next implement canonical Warrior stats, direct combat resolution, targeting, basic attack, Shield Slam, resources/timing and an ordinary Spider. Record explicit standalone rules wherever a meaningful mechanic depended on the old engine. Establish repeatable Windows x64 export. Exit with a runnable placeholder Windows combat prototype and passing source/adaptation comparisons. Full source closure is not a prerequisite for each independent feature.
+Starting stats and explicit standalone combat rules are documented in [the prototype contract](combat-prototype.md). Next add build choices, collision/navigation and campaign encounter/progression content, while validating the exported build on Windows and preparing the installer. Exit with a runnable placeholder Windows combat prototype and passing source/adaptation comparisons. Full source closure is not a prerequisite for each independent feature.
 
 ## Phase 3 — Playable vertical slice
 

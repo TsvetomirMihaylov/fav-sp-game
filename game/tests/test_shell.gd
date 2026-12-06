@@ -13,6 +13,7 @@ func _run() -> void:
 	game.store = SaveStore.new(folder)
 	root.add_child(game)
 	await process_frame
+	game.set_process(false) # Tests own simulation time, including rendered runs.
 	check(game.menu.visible and not game.playing, "boots to offline title")
 	await capture("title")
 	game._create_menu()
@@ -20,7 +21,8 @@ func _run() -> void:
 	game._begin_game()
 	check(game.playing and not game.menu.visible, "create character enters world")
 	game.destination = Vector2(700, 400)
-	game._process(0.5)
+	for i in range(30):
+		game._process(1.0 / 60.0)
 	check(game.actor.distance_to(Vector2(270, 380)) > 100, "movement advances character")
 	game._pause_game()
 	var stopped: Vector2 = game.actor
@@ -30,16 +32,54 @@ func _run() -> void:
 	check(not game.playing, "save returns to title")
 	game._continue_game()
 	check(game.state.hero.name == "Mira" and game.actor == stopped, "continue restores character and position")
+	# Exercise the UI commands against the actual session, with fixed test RNG.
+	game.combat.rng.seed = 123
+	game.combat.stats.crit_chance = 0
+	game.actor = Vector2(780, 330)
+	game.destination = game.actor
+	game._command_click(game.combat.spider_position)
+	game._cast_slam()
+	check(game.combat.spider_health < 127 and game.combat.mana < 100, "Q command deals damage and spends mana")
+	check(not game._save_game(), "active fight cannot be saved")
+	game._pause_game()
+	var cooldown: float = game.combat.slam_remaining
+	var spider: Vector2 = game.combat.spider_position
+	game._process(1)
+	check(game.combat.slam_remaining == cooldown and game.combat.spider_position == spider, "pause freezes enemy and cooldown")
+	game._resume_game()
+	for i in range(12):
+		game._process(1.0 / 60.0)
+	await process_frame
+	await capture("combat")
+	for i in range(1500):
+		if game.combat.spider_health <= 0:
+			break
+		game._process(1.0 / 60.0)
+	check(game.combat.spider_health <= 0 and game.combat.health > 0, "player can complete practice fight")
+	game._save_and_title()
+	game._continue_game()
+	check(game.combat.spider_health == 0 and game.combat.health < game.combat.stats.max_health, "victory and resource damage survive save/load")
 	game.set_process(false)
 	await process_frame
 	await capture("world")
+	game._retry()
+	game.actor = Vector2(800, 330)
+	game.destination = game.actor
+	game.combat.health = 1
+	game.combat.stats.dodge_chance = 0
+	game.combat.stats.block_chance = 0
+	for i in range(60):
+		game._process(1.0 / 60.0)
+	check(game.paused and game.menu.visible and game.combat.health == 0, "defeat opens retry menu")
+	game._retry()
+	check(not game.paused and not game.menu.visible and game.combat.health == 238 and game.actor == Vector2(270, 380), "retry returns a living hero to camp")
 	game.queue_free()
 	await process_frame
 	for file in DirAccess.get_files_at(folder):
 		DirAccess.remove_absolute(folder.path_join(file))
 	DirAccess.remove_absolute(folder)
 	if failures == 0:
-		print("PASS: offline title, character creation, movement, pause, save and continue")
+		print("PASS: title, movement, combat, pause, victory and save/continue")
 	quit(0 if failures == 0 else 1)
 
 func capture(screen: String) -> void:

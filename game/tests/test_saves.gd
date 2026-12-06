@@ -15,6 +15,17 @@ func _initialize() -> void:
 	state.location.x = 700.0
 	check(store.save_game(state).ok, "replace existing save")
 	check(store.load_game().data.location.x == 700.0, "position round-trip")
+	state.combat.health = 120.0
+	state.combat.mana = 25.0
+	state.combat.slam_remaining = 2.25
+	state.combat.spider_defeated = true
+	check(store.save_game(state).ok, "combat snapshot saves")
+	check(store.load_game().data.combat == state.combat, "resources, cooldown and victory round-trip")
+	# Reset the primary so the next backup expectation remains the initial location.
+	state.location.x = 270.0
+	check(store.save_game(state).ok, "reset backup fixture")
+	state.location.x = 700.0
+	check(store.save_game(state).ok, "rotate backup fixture")
 	write_raw("journey.json", "{broken")
 	var recovered: Dictionary = store.load_game()
 	check(recovered.ok and recovered.recovered and recovered.data.location.x == 270.0, "corrupt primary recovers previous position")
@@ -44,6 +55,18 @@ func _initialize() -> void:
 	check(not store.save_game(state).ok, "write failure is reported")
 	check(store.load_game().data.location.x == 700.0, "write failure preserves primary")
 	DirAccess.remove_absolute(folder.path_join("journey.tmp"))
+	var legacy := {"schema_version": 1, "hero": {"name": "Old Warrior", "class_id": "warrior"},
+		"mode": "solo", "location": {"area_id": "prototype_camp", "x": 400, "y": 300}}
+	write_raw("journey.json", JSON.stringify(legacy))
+	var migrated: Dictionary = store.load_game()
+	check(migrated.ok and migrated.data.schema_version == 2, "version1 migrates")
+	check(migrated.data.hero.name == "Old Warrior" and migrated.data.location.x == 400, "migration preserves identity and position")
+	check(migrated.data.combat == SaveStore.fresh_combat(), "migration supplies fresh encounter only")
+	check(JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("journey.json"))).schema_version == 1, "reading does not rewrite legacy file")
+	for key in ["health", "mana", "slam_remaining"]:
+		var bad := state.duplicate(true)
+		bad.combat[key] = INF
+		check(not store.save_game(bad).ok, "nonfinite combat fields rejected")
 	for file in DirAccess.get_files_at(folder):
 		DirAccess.remove_absolute(folder.path_join(file))
 	DirAccess.remove_absolute(folder)

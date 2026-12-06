@@ -1,7 +1,8 @@
 extends RefCounted
 ## Standalone state only. Never replay Warcraft's load-time derived-stat mutations.
 
-const VERSION := 1
+const VERSION := 2
+const Stats = preload("res://scripts/warrior_stats.gd")
 const AREA := "prototype_camp"
 const BOUNDS := Rect2(80, 160, 1040, 440)
 var directory: String
@@ -15,7 +16,21 @@ static func new_character(hero_name: String) -> Dictionary:
 		"hero": {"name": hero_name.strip_edges(), "class_id": "warrior"},
 		"mode": "solo",
 		"location": {"area_id": AREA, "x": 270.0, "y": 380.0},
+		"combat": fresh_combat(),
 	}
+
+static func fresh_combat() -> Dictionary:
+	var stats := Stats.starting()
+	return {"health": stats.max_health, "mana": stats.max_mana,
+		"slam_remaining": 0.0, "spider_defeated": false}
+
+static func migrate(data: Variant) -> Variant:
+	if data is Dictionary and _number(data.get("schema_version")) and data.schema_version == 1:
+		var upgraded: Dictionary = data.duplicate(true)
+		upgraded.schema_version = VERSION
+		upgraded.combat = fresh_combat()
+		return upgraded
+	return data
 
 static func validate(data: Variant) -> String:
 	if not data is Dictionary:
@@ -34,6 +49,17 @@ static func validate(data: Variant) -> String:
 		return "Saved location is invalid."
 	if not BOUNDS.has_point(Vector2(place.x, place.y)):
 		return "Saved position is outside the area."
+	if not data.get("combat") is Dictionary:
+		return "Combat state is missing."
+	var combat: Dictionary = data.combat
+	var stats := Stats.starting()
+	for key in ["health", "mana", "slam_remaining"]:
+		if not _number(combat.get(key)) or combat[key] < 0:
+			return "Saved resources are invalid."
+	if combat.health <= 0 or combat.health > stats.max_health or combat.mana > stats.max_mana or combat.slam_remaining > stats.slam_cooldown:
+		return "Saved resources are outside their limits."
+	if not combat.get("spider_defeated") is bool:
+		return "Saved encounter state is invalid."
 	return ""
 
 static func _number(value: Variant) -> bool:
@@ -56,6 +82,7 @@ func _read(path: String) -> Dictionary:
 	var data: Variant = parser.data
 	if data is Dictionary and _number(data.get("schema_version")) and data.schema_version > VERSION:
 		return {"ok": false, "kind": "newer", "error": "This save needs a newer game version."}
+	data = migrate(data)
 	var problem := validate(data)
 	if not problem.is_empty():
 		return {"ok": false, "kind": "invalid", "error": problem}

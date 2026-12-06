@@ -11,11 +11,13 @@ One shared engine is intended to support:
 
 ## Current state
 
-An initial [Godot game shell](game/README.md) now supports offline Warrior creation, movement, pause and local save/continue. It is runnable from the project with Godot 4.5.1; combat and the Windows installer are not implemented yet. Source research continues alongside feature development rather than blocking on Warcraft-specific behavior.
+The [Godot combat prototype](game/README.md) now supports a Warrior-versus-Spider practice fight: targeting, basic attacks, Shield Slam, attack telegraphs, retreat, defeat/retry, camp rest, pause and local saves. Starting stats rebuild from recovered inputs with [explicit standalone rules](docs/combat-prototype.md). Existing shell saves migrate to schema2.
+
+A [repeatable Windows x64 export](docs/windows-build.md) produces a portable ZIP at `build/TKoK-0.2.0-windows-x64.zip`. Linux gameplay and packaged-data startup checks pass; the executable has not been run on Windows. The installer, campaign, boss, loot, progression and companions remain unfinished. Source research supports feature development rather than blocking on Warcraft-specific behavior.
 
 The user supplied the target map, and its embedded metadata confirms **English Version 8e — 2026/09/01**. All 1,610 enumerated archive entries were extracted and their hashes rechecked. The analysis pipeline decodes legacy objects and SLK/text tables and indexes the 191,441-line JASS script.
 
-The [first mechanical findings](docs/mechanics-v8e.md) cover difficulty scaling, damage processing, Shield Slam, progression discrepancies, and Broodmother's phase schedule. These are source findings, not original-runtime validation. The first gameplay slice remains Warrior plus Broodmother; the current movement area is only a placeholder shell.
+The [first mechanical findings](docs/mechanics-v8e.md) cover difficulty scaling, damage processing, Shield Slam, progression discrepancies, and Broodmother's phase schedule. These are source findings, not original-runtime validation. The first gameplay slice remains Warrior plus Broodmother; the current area is a placeholder practice encounter.
 
 Further analysis resolves [Warrior talents, attack power, block, and buff scheduling](docs/warrior-v8e.md), inventories [320 damage callback registration sites](docs/damage-hooks-v8e.md), and adds 73 source-calculated arithmetic fixtures. The [reward study](docs/rewards-v8e.md) now includes four extracted named items and their drop conditions. The [progression study](docs/progression-v8e.md) traces XP, saved-level lookups, and hero-level refreshes. The [unit and growth study](docs/slice-units-v8e.md) recovers Warrior starting substats and growth, plus an ordinary Spider and its regional spawn/scaling path. The [native damage study](docs/native-damage-v8e.md) traces attack interception, deferred health restoration, native-call selection, and local Warrior callback registration order. Forty-two tests now pass. The numerical studies are development tools, not the Windows game.
 
