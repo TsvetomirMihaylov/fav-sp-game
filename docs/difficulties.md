@@ -2,7 +2,7 @@
 
 The user explicitly requested all difficulties and modifiers on 2026-12-06 and confirmed that implementation may be deferred, provided it remains a written commitment. **VX, UVX, Champion and Empowered Heartcore already exist in TKoK. Their existence is established, including by the user's experience.** In this document, pending or unfinished always means not yet implemented in our standalone game. These are required future features, not speculative modes or optional stretch goals.
 
-Version0.3.0 implements the **four base difficulties in the Spider practice encounter** and adds an in-game guide to the remaining modes. A catalog, guide entry or selection control does not complete a mode's implementation.
+Version0.4.0 retains the **four base difficulties in the Spider practice encounter** and adds a [Normal Broodmother rehearsal](broodmother-prototype.md) with per-attempt VX qualification. The in-game guide retains the remaining required modes. A catalog, guide entry or selection control does not complete a mode's implementation.
 
 ## Source catalog and implementation status
 
@@ -20,7 +20,7 @@ python3 tools/recover_difficulties.py extracted/0965a1268c7559693ea6e5a4fe069d03
 | Nightmare | BVD4, BBO | Playable practice scaling; boss mechanics still pending |
 | Champion | BVD3 + bChampionMode, InitChampionMode; selected boss and fixed hero level | Pending boss/build systems; not just a Heartcore multiplier |
 | Empowered Heartcore | BVD3 + UV, BAO; levels2–6 in ShowOptionsDialog | Pending explicit outgoing/incoming damage, reward and World Level rules |
-| VX | Boss-specific optional objectives and rewards | Pending each boss encounter; source help catalogued |
+| VX | Boss-specific optional objectives and rewards | Normal Broodmother practice predicate implemented; campaign loot/records and other encounters pending |
 | Ultra VX / UVX | Additional Nightmare encounter objectives | Pending phase/kill/arena conditions and reward dispatch |
 | Task VX | bVXQuestGuide; Heartcore story bosses in order, restricted teleports, World Level quest | Pending campaign quest/travel/progression |
 | Empowered Tower | bEmpTower on Nightmare; FinishGameOptions also sets UV/VV | Pending Ommog encounters and World Level eligibility |
@@ -83,6 +83,6 @@ Schema3 stores a stable difficulty ID. Version1 and2 migrate to Normal, preservi
 
 ## VX / UVX implementation order
 
-Implement Broodmother phases and eggs first, then explicit objective state per encounter, with no reward on abandonment/wipe. The source help says preserve eggs for VX and hatchlings too for Nightmare Ultra VX. The actual source reward condition is more specific: HLE records ordinary egg deaths; scripted hatching uses suppressed cleanup; Nightmare HME is evaluated at death as `HOE>1 and HLE`; phase2 increments HOE, and a relevant add leaving the arena can set it to-1. See [reward dispatch](rewards-v8e.md). Do not substitute help prose for that full state machine or promise UVX rewards merely for selecting Nightmare.
+The Normal Broodmother rehearsal now has phases, eggs and per-attempt VX state, with no rewards and no campaign-save changes. Next complete encounter effects, campaign integration and reward records; the objective layer alone does not complete VX/UVX. The source help says preserve eggs for VX and hatchlings too for Nightmare Ultra VX. The actual source reward condition is more specific: HLE records ordinary egg deaths; scripted hatching uses suppressed cleanup; Nightmare HME is evaluated at death as `HOE>1 and HLE`; phase2 increments HOE, and a relevant add leaving the arena can set it to-1. See [reward dispatch](rewards-v8e.md). Do not substitute help prose for that full state machine or promise UVX rewards merely for selecting Nightmare.
 
-Next wire objective progress into the boss HUD, persist completed records separately from transient encounter attempts, and apply source-defined reward eligibility. Then add Champion boss selection/fixed builds, Empowered Heartcore levels, and campaign-dependent modes. Keep both pure solo and companion play offline; redesign human-count-dependent objectives explicitly rather than deleting the challenge.
+Next extend the current Normal objective HUD to full Nightmare mechanics, persist completed records separately from transient encounter attempts, and apply source-defined reward eligibility. Then add Champion boss selection/fixed builds, Empowered Heartcore levels, and campaign-dependent modes. Keep both pure solo and companion play offline; redesign human-count-dependent objectives explicitly rather than deleting the challenge.

@@ -10,7 +10,7 @@ The engine in `.tools/` is a local development dependency, not tracked. Obtain t
 
 Create a Warrior and select Normal, Legendary, Heartcore or Nightmare, or Continue an existing journey. The title menu also has a guide to [all planned challenge modes](../docs/difficulties.md). Click the Spider to approach and auto-attack; WASD/arrows or a ground click cancel your windup and move. Q/button uses Shield Slam (10 mana, 3.5-second cooldown). Move outside the orange circle before the Spider hits. Escape pauses; F5 saves outside combat. R/button near the campfire restores resources and resets the practice encounter. Defeat offers retry at camp or return to title. Losing focus pauses simulation.
 
-This is a practice fight with a fixed starting Warrior build. There is no XP, loot, boss, equipment management or companion mode yet. Scenery and actors do not have physical collision; movement is bounded. See [source inputs and provisional combat rules](../docs/combat-prototype.md), including the explicit armor/starting-stat composition. Starting a new Warrior replaces the active journey with a notice on the creation screen.
+This is a practice fight with a fixed starting Warrior build. There is no XP, loot, equipment management or companion mode yet. A separate **Broodmother practice** entry on the title screen starts a Normal rehearsal with a temporary training Warrior, timed phases, eggs/adds and a VX practice result. R uses one of three training potions there. It never changes your saved journey. See [the encounter contract](../docs/broodmother-prototype.md) for source rules, adaptations and unfinished systems. Scenery and actors do not have physical collision; movement is bounded. See [source inputs and provisional combat rules](../docs/combat-prototype.md), including the explicit armor/starting-stat composition. Starting a new Warrior replaces the active journey with a notice on the creation screen.
 
 ## Saves
 
@@ -28,6 +28,7 @@ From the repository root:
 .tools/godot/Godot_v4.5.1-stable_linux.x86_64 --headless --path game --script res://tests/test_difficulties.gd
 .tools/godot/Godot_v4.5.1-stable_linux.x86_64 --headless --path game --script res://tests/test_saves.gd
 .tools/godot/Godot_v4.5.1-stable_linux.x86_64 --headless --path game --script res://tests/test_shell.gd
+.tools/godot/Godot_v4.5.1-stable_linux.x86_64 --headless --path game --script res://tests/test_broodmother.gd
 python3 -m unittest discover -s tests -q
 ```
 

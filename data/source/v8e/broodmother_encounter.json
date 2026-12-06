@@ -1,0 +1,406 @@
+{
+  "map_sha256": "0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a",
+  "source_sha256": {
+    "war3map.j": "3f379c87d5964dc204349f4ca170105c5bb9fa3c62fb5ea90272c0dd06b9e920",
+    "Units/UnitBalance.slk": "ff1a626cc8b9d04352b6f12ef77dfe336ff436561f972cd56763c82b122fc027",
+    "Units/UnitWeapons.slk": "da98eaf6c53576cbba7095ce141de52ed0283011b92199f1d01b7d7efd9d0971"
+  },
+  "status": "Source inputs, not final native stat snapshots. Standalone adaptations are documented separately.",
+  "functions": [
+    {
+      "name": "WKR",
+      "start_line": 132223,
+      "end_line": 132304,
+      "normalized_sha256": "1375a199dbcbfef892886af0973342db643756f4fc3489453b4de51529a4336f"
+    },
+    {
+      "name": "V0R",
+      "start_line": 131981,
+      "end_line": 132000,
+      "normalized_sha256": "e23b38c2ed0057352b2c8aaf4a771e3fc45be70b61e9fa6b90775e3873fc731d"
+    },
+    {
+      "name": "CWV",
+      "start_line": 182249,
+      "end_line": 182253,
+      "normalized_sha256": "9bea7f73aea026fca24a32bf3d72c766ac087d9af283e3f1e428d7ac2b455be2"
+    },
+    {
+      "name": "CXV",
+      "start_line": 182254,
+      "end_line": 182288,
+      "normalized_sha256": "2f3440acbb6d4db043f655dae308be921cdf87b2ae564db1b2552f9011dc8f9f"
+    },
+    {
+      "name": "CYV",
+      "start_line": 182289,
+      "end_line": 182366,
+      "normalized_sha256": "a3be7a7df841070f36f6d1e8b3c35c4789cede77cde63628d9aaf2ce68804273"
+    },
+    {
+      "name": "VMR",
+      "start_line": 131781,
+      "end_line": 131797,
+      "normalized_sha256": "7218cdec6e7d0bf207c05f49ecefe87665b16b65a405ed28cb9cdb063a97c507"
+    },
+    {
+      "name": "VNR",
+      "start_line": 131806,
+      "end_line": 131811,
+      "normalized_sha256": "c51bddf369e29a7845aee6876e5aff4ca60ef38151f39b87595f6cdb55e8319c"
+    },
+    {
+      "name": "VOR",
+      "start_line": 131812,
+      "end_line": 131834,
+      "normalized_sha256": "a242fd624578fdd115a4c615089483c76bcf54de4c23a2e41a4fcbf866877e9a"
+    },
+    {
+      "name": "VVR",
+      "start_line": 131835,
+      "end_line": 131865,
+      "normalized_sha256": "ec735b016ccd3d583375f11fbed74bc1c2edcfe52d903d99f2409466588e491e"
+    },
+    {
+      "name": "V8R",
+      "start_line": 132056,
+      "end_line": 132058,
+      "normalized_sha256": "5b216026c14100787cd9f8a9f4019caa472b8ab7da24d1f6571dd5f59ebe03a0"
+    },
+    {
+      "name": "V9R",
+      "start_line": 132059,
+      "end_line": 132064,
+      "normalized_sha256": "37660dfba61062735112ed62a64f14a068878f81e2e9805d59c2a30650879ca3"
+    },
+    {
+      "name": "WGR",
+      "start_line": 132157,
+      "end_line": 132188,
+      "normalized_sha256": "c1fc13530133235146ff057448aa0c41433b8ad36c2d3a891840f4601440104d"
+    },
+    {
+      "name": "WIR",
+      "start_line": 132189,
+      "end_line": 132219,
+      "normalized_sha256": "8871411963b49e76b8a0755af38f6548a7401b0ddd1fdbf4273d67020f901caf"
+    },
+    {
+      "name": "WAR",
+      "start_line": 132065,
+      "end_line": 132156,
+      "normalized_sha256": "b3a7f40e90d55d6a3d29fb7dfa0b96f551a52f2a3fadae2e5536e7d85ef682b2"
+    }
+  ],
+  "rectangles": {
+    "MAA": {
+      "bounds": [
+        22624.0,
+        1760.0,
+        24480.0,
+        3712.0
+      ],
+      "line": 162566
+    },
+    "MBA": {
+      "bounds": [
+        22848.0,
+        2656.0,
+        23040.0,
+        2848.0
+      ],
+      "line": 162567
+    },
+    "MCA": {
+      "bounds": [
+        23104.0,
+        2496.0,
+        23136.0,
+        2528.0
+      ],
+      "line": 162568
+    },
+    "MDA": {
+      "bounds": [
+        23424.0,
+        2304.0,
+        23456.0,
+        2336.0
+      ],
+      "line": 162569
+    },
+    "MEA": {
+      "bounds": [
+        23840.0,
+        2304.0,
+        23872.0,
+        2336.0
+      ],
+      "line": 162570
+    },
+    "MFA": {
+      "bounds": [
+        24160.0,
+        2720.0,
+        24192.0,
+        2752.0
+      ],
+      "line": 162571
+    },
+    "MGA": {
+      "bounds": [
+        24032.0,
+        3200.0,
+        24064.0,
+        3232.0
+      ],
+      "line": 162572
+    },
+    "MHA": {
+      "bounds": [
+        23776.0,
+        3296.0,
+        23808.0,
+        3328.0
+      ],
+      "line": 162573
+    },
+    "MIA": {
+      "bounds": [
+        23264.0,
+        3168.0,
+        23296.0,
+        3200.0
+      ],
+      "line": 162574
+    },
+    "MJA": {
+      "bounds": [
+        23072.0,
+        2944.0,
+        23104.0,
+        2976.0
+      ],
+      "line": 162575
+    },
+    "MLA": {
+      "bounds": [
+        23552.0,
+        2528.0,
+        23584.0,
+        2560.0
+      ],
+      "line": 162577
+    },
+    "MMA": {
+      "bounds": [
+        23552.0,
+        3136.0,
+        23584.0,
+        3168.0
+      ],
+      "line": 162578
+    },
+    "MNA": {
+      "bounds": [
+        23264.0,
+        2496.0,
+        23296.0,
+        2528.0
+      ],
+      "line": 162579
+    },
+    "MOA": {
+      "bounds": [
+        23744.0,
+        2368.0,
+        23776.0,
+        2400.0
+      ],
+      "line": 162580
+    },
+    "MPA": {
+      "bounds": [
+        24064.0,
+        2496.0,
+        24096.0,
+        2528.0
+      ],
+      "line": 162581
+    }
+  },
+  "units": {
+    "n00M": {
+      "UnitBalance": {
+        "source": "Units/UnitBalance.slk",
+        "row": 885,
+        "fields": {
+          "unitBalanceID": "n00M",
+          "level": 8,
+          "HP": 2650,
+          "def": 15,
+          "spd": 280,
+          "collision": 164
+        },
+        "field_lines": {
+          "unitBalanceID": 24857,
+          "level": 24858,
+          "HP": 24871,
+          "def": 24876,
+          "spd": 24879,
+          "collision": 24889
+        }
+      },
+      "UnitWeapons": {
+        "source": "Units/UnitWeapons.slk",
+        "row": 885,
+        "fields": {
+          "unitWeapID": "n00M",
+          "rangeN1": 100,
+          "cool1": 1.4,
+          "dice1": 1,
+          "sides1": 5,
+          "dmgplus1": 22,
+          "dmgpt1": 0.5
+        },
+        "field_lines": {
+          "unitWeapID": 24635,
+          "rangeN1": 24645,
+          "cool1": 24649,
+          "dice1": 24650,
+          "sides1": 24651,
+          "dmgplus1": 24652,
+          "dmgpt1": 24653
+        }
+      }
+    },
+    "n02H": {
+      "UnitBalance": {
+        "source": "Units/UnitBalance.slk",
+        "row": 975,
+        "fields": {
+          "unitBalanceID": "n02H",
+          "level": 6,
+          "HP": 65,
+          "def": 10
+        },
+        "field_lines": {
+          "unitBalanceID": 27165,
+          "level": 27166,
+          "HP": 27179,
+          "def": 27181
+        }
+      },
+      "UnitWeapons": {
+        "source": "Units/UnitWeapons.slk",
+        "row": 975,
+        "fields": {
+          "unitWeapID": "n02H",
+          "rangeN1": 100,
+          "cool1": 1.35,
+          "dice1": 1,
+          "sides1": 2,
+          "dmgplus1": 13,
+          "dmgpt1": 0.53
+        },
+        "field_lines": {
+          "unitWeapID": 26925,
+          "rangeN1": 26933,
+          "cool1": 26937,
+          "dice1": 26938,
+          "sides1": 26939,
+          "dmgplus1": 26940,
+          "dmgpt1": 26941
+        }
+      }
+    },
+    "n02I": {
+      "UnitBalance": {
+        "source": "Units/UnitBalance.slk",
+        "row": 976,
+        "fields": {
+          "unitBalanceID": "n02I",
+          "level": 6,
+          "HP": 100,
+          "def": 13,
+          "spd": 275,
+          "collision": 28
+        },
+        "field_lines": {
+          "unitBalanceID": 27193,
+          "level": 27194,
+          "HP": 27205,
+          "def": 27210,
+          "spd": 27213,
+          "collision": 27223
+        }
+      },
+      "UnitWeapons": {
+        "source": "Units/UnitWeapons.slk",
+        "row": 976,
+        "fields": {
+          "unitWeapID": "n02I",
+          "rangeN1": 100,
+          "cool1": 1.8,
+          "dice1": 1,
+          "sides1": 3,
+          "dmgplus1": 12,
+          "dmgpt1": 0.5
+        },
+        "field_lines": {
+          "unitWeapID": 26952,
+          "rangeN1": 26962,
+          "cool1": 26966,
+          "dice1": 26967,
+          "sides1": 26968,
+          "dmgplus1": 26969,
+          "dmgpt1": 26970
+        }
+      }
+    },
+    "n02K": {
+      "UnitBalance": {
+        "source": "Units/UnitBalance.slk",
+        "row": 977,
+        "fields": {
+          "unitBalanceID": "n02K",
+          "level": 6,
+          "HP": 80,
+          "def": 11,
+          "spd": 300,
+          "collision": 24
+        },
+        "field_lines": {
+          "unitBalanceID": 27224,
+          "level": 27225,
+          "HP": 27236,
+          "def": 27241,
+          "spd": 27244,
+          "collision": 27254
+        }
+      },
+      "UnitWeapons": {
+        "source": "Units/UnitWeapons.slk",
+        "row": 977,
+        "fields": {
+          "unitWeapID": "n02K",
+          "rangeN1": 100,
+          "cool1": 1.7,
+          "dice1": 1,
+          "sides1": 3,
+          "dmgplus1": 12,
+          "dmgpt1": 0.5
+        },
+        "field_lines": {
+          "unitWeapID": 26981,
+          "rangeN1": 26991,
+          "cool1": 26995,
+          "dice1": 26996,
+          "sides1": 26997,
+          "dmgplus1": 26998,
+          "dmgpt1": 26999
+        }
+      }
+    }
+  }
+}

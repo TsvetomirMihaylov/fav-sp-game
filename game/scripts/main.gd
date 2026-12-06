@@ -3,6 +3,7 @@ extends Node2D
 const SaveStore = preload("res://scripts/save_store.gd")
 const CombatSession = preload("res://scripts/combat_session.gd")
 const Difficulty = preload("res://scripts/difficulty_rules.gd")
+const BroodmotherPractice = preload("res://scripts/broodmother_practice.gd")
 const SPEED := 300.0 # H003 source movement speed; scale/feel not runtime-matched.
 var store := SaveStore.new()
 var state: Dictionary = {}
@@ -116,12 +117,22 @@ func _show_title() -> void:
 	var loaded := store.load_game()
 	_button("Continue", _continue_game, not loaded.ok)
 	_button("New Warrior", _create_menu)
+	_button("Broodmother practice", _open_broodmother)
 	_button("Difficulties & challenges", _challenge_guide)
 	_button("Quit", func(): get_tree().quit())
-	status.text = "Practice against a Spider. The campaign, loot and progression are still in development."
+	status.text = "Spider and Broodmother practice available. Campaign loot and progression are still in development."
 	if not loaded.ok and loaded.get("kind") != "missing":
 		status.text = loaded.error
 	queue_redraw()
+
+func _open_broodmother() -> void:
+	playing = false
+	ui.hide()
+	var practice := BroodmotherPractice.new()
+	practice.finished.connect(func():
+		ui.show()
+		_show_title())
+	add_child(practice)
 
 func _create_menu() -> void:
 	_clear_menu()

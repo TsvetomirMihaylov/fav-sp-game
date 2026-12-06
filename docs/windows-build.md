@@ -1,6 +1,6 @@
 # Windows x64 prototype delivery
 
-Pinned engine: Godot4.5.1 standard. `game/export_presets.cfg` exports a release Windows x64 executable with a separate PCK, excludes developer tests/README, and disables code signing and executable-resource modification. Version0.3.0 provides both a per-user NSIS installer and a portable ZIP. Target is Windows10/11 x64. The installed Windows executable has been exercised through Wine9 on Linux; clean Windows validation remains outstanding.
+Pinned engine: Godot4.5.1 standard. `game/export_presets.cfg` exports a release Windows x64 executable with a separate PCK, excludes developer tests/README, and disables code signing and executable-resource modification. Version0.4.0 provides both a per-user NSIS installer and a portable ZIP. Target is Windows10/11 x64. The installed Windows executable has been exercised through Wine9 on Linux; clean Windows validation remains outstanding.
 
 ## Reproduce from Linux
 
@@ -18,7 +18,7 @@ Verify the archive against that digest, then extract `templates/windows_release_
 bash tools/export_windows.sh
 ```
 
-Outputs: `build/windows/TKoK.exe`, `TKoK.pck`, player README and Godot notices; `build/TKoK-0.3.0-windows-x64.zip` and its SHA256 sidecar. Build output/dependencies are ignored by Git. The script packages an explicit file list so stale development files are not included. It fails on missing templates or the wrong engine version. Godot notices in `packaging/` come from the pinned upstream LICENSE.txt/COPYRIGHT.txt.
+Outputs: `build/windows/TKoK.exe`, `TKoK.pck`, player README and Godot notices; `build/TKoK-0.4.0-windows-x64.zip` and its SHA256 sidecar. Build output/dependencies are ignored by Git. The script packages an explicit file list so stale development files are not included. It fails on missing templates or the wrong engine version. Godot notices in `packaging/` come from the pinned upstream LICENSE.txt/COPYRIGHT.txt.
 
 Godot's [Windows exporter](https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_windows.html) bundles project data with an optimized executable; the [command-line export interface](https://docs.godotengine.org/en/4.5/tutorials/editor/command_line_tutorial.html) is used by this script. The pack remains separate rather than embedded. No raw Warcraft assets or Python/Node tools are packaged.
 
@@ -37,7 +37,7 @@ done
 bash tools/build_windows_installer.sh
 ```
 
-The build script exports a fresh package first, then compiles `packaging/windows-installer.nsi` with warnings treated as errors. It writes `build/TKoK-0.3.0-windows-x64-setup.exe` (~24MB) and its SHA256 sidecar. The ZIP is ~33MB. Both names and the installer's Windows version derive from `game/project.godot` via `tools/windows_version.py`. Build outputs stay ignored, not pushed to Git.
+The build script exports a fresh package first, then compiles `packaging/windows-installer.nsi` with warnings treated as errors. It writes `build/TKoK-0.4.0-windows-x64-setup.exe` (~24MB) and its SHA256 sidecar. The ZIP is ~33MB. Both names and the installer's Windows version derive from `game/project.godot` via `tools/windows_version.py`. Build outputs stay ignored, not pushed to Git.
 
 The installer uses [NSIS per-user execution](https://nsis.sourceforge.io/Reference/RequestExecutionLevel) and [current-user shell folders](https://nsis.sourceforge.io/Reference/SetShellVarContext). Default destination is `%LOCALAPPDATA%\Programs\TKoK`; the folder can be changed. It includes game/runtime/data/notices, Start menu shortcuts, an optional desktop shortcut, a Windows Apps uninstall entry and the uninstaller. No administrator account is required. Close TKoK before updating or removing it. Setup rejects older versions when a newer registered installation exists; it checks an existing executable for write access before replacement.
 
@@ -45,7 +45,7 @@ Saves remain in `%APPDATA%\TKoK\saves`. Installation, reinstall and uninstall ne
 
 ## Checks completed
 
-On2026-12-06, both EXEs identified as x64 PE; ZIP CRCs and the exact five-file list passed. NSIS3.09 compiled without warnings. The installed Windows EXE/PCK boots under Wine9, and the external Godot combat/save/difficulty/scene tests run against those packaged resources. The scene test also renders title/create/guide/combat/world previews and verifies selection, combat, pause, defeat/retry, save/continue and retained difficulty. Newer modes shown in the guide are explicitly unfinished. Wine emits Unicode NUL-conversion and screen-keep-on warnings; they did not fail the tests. This is a compatibility check, not execution on Microsoft's Windows kernel/drivers.
+On2026-12-07, both EXEs identified as x64 PE; ZIP CRCs and the exact five-file list passed. NSIS3.09 compiled without warnings. The installed Windows EXE/PCK boots under Wine9, and the external Godot combat/save/difficulty/scene/Broodmother tests run against those packaged resources. The scene test also renders title/create/guide/combat/world previews and verifies selection, combat, pause, defeat/retry, save/continue and retained difficulty. The separate Normal Broodmother scene also checks timed phases, egg/hatch behavior, a VX training win, pause/retry/abandon and unchanged campaign saves. Nightmare/UVX combat and advanced modes remain unfinished. Wine emits Unicode NUL-conversion and screen-keep-on warnings; they did not fail the tests. This is a compatibility check, not execution on Microsoft's Windows kernel/drivers.
 
 `tools/check_windows_installer.py` tests install, payload equality, Start menu links, uninstall registry entry, existing save/backup preservation, same-version reinstall, rejection of a simulated newer registered version, and removal while preserving an unrelated file. It requires an explicitly marked **disposable** Wine prefix. It disables host shortcut integration and replaces Wine's Desktop-to-host symlink with a local directory before uninstalling. It runs the uninstaller in place using `_?=` so it can wait; the test removes that in-use uninstaller executable itself. Normal uninstaller temporary-copy/self-removal remains a clean-Windows test item. Same-version reinstall covers replacement, not every future upgrade migration.
 
@@ -55,7 +55,7 @@ Local invocation after building:
 python3 tools/check_windows_installer.py \
   --wine .tools/wine/root/usr/lib/wine/wine64 \
   --prefix .tools/wine/test-prefix \
-  --installer build/TKoK-0.3.0-windows-x64-setup.exe --render
+  --installer build/TKoK-0.4.0-windows-x64-setup.exe --render
 ```
 
 The ignored local Wine runtime was extracted from Ubuntu `wine64`, `libwine` and `libz-mingw-w64` packages. Its relocated bootstrap needed the x64 zlib DLL beside the Wine DLLs, a direct wineserver64 link, and copying x86_64-windows DLLs into the disposable prefix's system32 before running wineboot --update. A normal Wine installation can use its own freshly initialized test prefix instead. Create `.tkok-installer-test` inside that prefix to opt into destructive test-data replacement; never mark a personal prefix. The test only uses the current Unix user's Wine profile and requires its app/save paths to stay inside the prefix.

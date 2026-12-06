@@ -12,6 +12,8 @@ Active alongside focused source work. The Godot4.5.1 prototype implements offlin
 
 Starting stats and explicit standalone combat rules are documented in [the prototype contract](combat-prototype.md). Next add build choices, collision/navigation and campaign encounter/progression content, while implementing Broodmother VX/UVX objectives, Champion, Empowered Heartcore and the other catalogued challenges. Validate the installed build on clean Windows. Exit with a runnable placeholder Windows combat prototype and passing source/adaptation comparisons. Full source closure is not a prerequisite for each independent feature.
 
+The Normal Broodmother rehearsal now implements timed phases, eggs/adds, hatching and practice VX qualification with a temporary training loadout. See [its contract and remaining work](broodmother-prototype.md). This does not close the campaign, complete boss mechanics, loot or mode gates.
+
 ## Phase 3 — Playable vertical slice
 
 Add the chosen source area, class/build, enemies, boss, equipment/loot, XP, and progression. Compare encounter behavior and gameplay feel with the original. Package a Windows installer and validate it on a separate clean Windows machine/VM without development tools. Maintain a runnable build and document incomplete fidelity rather than filling gaps with invented systems.

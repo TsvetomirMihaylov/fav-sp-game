@@ -34,13 +34,13 @@ static func preview(id: String) -> String:
 		(8.0 + enemy.damage_bonus) * enemy.enrage, (10.0 + enemy.damage_bonus) * enemy.enrage]
 
 const GUIDE := """PLAYABLE NOW
-Normal, Legendary, Heartcore and Nightmare change the practice Spider's health and attack damage. All four keep readable attack windups and camp retries. Campaign balance is still in development.
+Normal, Legendary, Heartcore and Nightmare change the practice Spider's health and attack damage. A separate Normal Broodmother practice fight uses a temporary training loadout. Campaign balance is still in development.
 
-BOSS OBJECTIVES — PLANNED WITH THE ENCOUNTERS
-VX: complete a boss's special objective for its challenge rewards. It is not a global damage multiplier. For Broodmother, preserve her eggs.
+BOSS OBJECTIVES — BROODMOTHER PRACTICE AVAILABLE
+VX: complete a boss's special objective for its challenge rewards. In Normal Broodmother practice, preserving every egg gives a VX practice result. Campaign loot, records and other bosses are still to come.
 Ultra VX (UVX): additional Nightmare boss objectives. Broodmother's help also asks you to preserve the hatchlings. The full phase and reward conditions will be implemented with the boss.
 
-ADDITIONAL MODES — NOT PLAYABLE YET
+ORIGINAL GAME MODES — NOT YET PORTED
 Champion: a selected boss challenge with a fixed-level hero and its own balance. Separate from Heartcore despite sharing some source rules.
 Empowered Heartcore: Heartcore with empowered levels 2–6 and additional damage, defense and reward rules. Separate from Ultra VX.
 Task VX: an ordered story-boss challenge on Heartcore with limited teleports and World Level progression.

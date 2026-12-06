@@ -17,6 +17,14 @@ before the Spider's attack lands. Escape: pause. F5: save outside combat.
 R near the campfire: refill resources and reset the practice fight.
 Defeat offers Retry from camp. No XP, loot or campaign progression yet.
 
+Broodmother practice is available from the title menu. This separate Normal
+encounter uses a temporary training Warrior and leaves your saved journey
+untouched. Preserve every egg to earn a VX practice result. Click targets,
+move with WASD/arrows, use Q for Shield Slam and R for one of three training
+potions. Escape pauses. Retry resets the encounter; leaving ends the attempt.
+Nightmare/UVX combat, colored adds, campaign loot and persistent boss records
+are still in development. This is not a finished port of the original fight.
+
 Saves and backups are in %APPDATA%\TKoK\saves, separate from this folder.
 Old shell/combat saves migrate to Normal; reading does not overwrite them.
 Saving during combat/death is blocked. Autosave waits until combat ends.
