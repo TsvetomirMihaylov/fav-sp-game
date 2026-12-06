@@ -2,9 +2,9 @@ extends RefCounted
 ## One repeatable practice encounter. State advances only when the game ticks.
 
 const Stats = preload("res://scripts/warrior_stats.gd")
+const Difficulty = preload("res://scripts/difficulty_rules.gd")
 const SPAWN := Vector2(890, 330)
 const CAMP := Vector2(230, 340)
-const SPIDER_HEALTH := 127.0
 const SPIDER_ARMOR := 13.0
 const SPIDER_SPEED := 275.0
 const SPIDER_RANGE := 100.0
@@ -19,7 +19,10 @@ var mana: float
 var slam_remaining := 0.0
 var attack_remaining := 0.0
 var hero_windup := 0.0
-var spider_health := SPIDER_HEALTH
+var spider_max_health := 127.0
+var spider_damage_bonus := 3.456
+var spider_enrage := 1.0
+var spider_health := 127.0
 var spider_position := SPAWN
 var spider_attack_remaining := 0.0
 var spider_windup := 0.0
@@ -28,13 +31,18 @@ var selected := false
 var auto_attack := false
 var events: Array[Dictionary] = []
 
-func _init(seed_value: int = -1) -> void:
+func _init(seed_value: int = -1, difficulty: String = "normal") -> void:
 	if seed_value < 0:
 		rng.randomize()
 	else:
 		rng.seed = seed_value
 	health = stats.max_health
 	mana = stats.max_mana
+	var enemy := Difficulty.spider(difficulty)
+	spider_max_health = enemy.max_health
+	spider_damage_bonus = enemy.damage_bonus
+	spider_enrage = enemy.enrage
+	spider_health = spider_max_health
 
 func restore(data: Dictionary) -> void:
 	health = data.health
@@ -97,7 +105,7 @@ func reset() -> void:
 	slam_remaining = 0
 	attack_remaining = 0
 	hero_windup = 0
-	spider_health = SPIDER_HEALTH
+	spider_health = spider_max_health
 	spider_position = SPAWN
 	spider_phase = "idle"
 	spider_attack_remaining = 0
@@ -125,7 +133,7 @@ func step(delta: float, position: Vector2) -> void:
 		spider_position = spider_position.move_toward(SPAWN, SPIDER_SPEED * delta)
 		if spider_position.distance_to(SPAWN) < 1:
 			spider_phase = "idle"
-			spider_health = SPIDER_HEALTH
+			spider_health = spider_max_health
 			spider_attack_remaining = 0
 		return
 	if hero_windup > 0:
@@ -172,7 +180,8 @@ func _hit_hero() -> void:
 		events.append({"text": "Dodge", "target": "hero"})
 		return
 	var blocked: bool = rng.randf() * 100.0 < stats.block_chance
-	var damage: int = Stats.physical_damage(rng.randi_range(8, 10) + 3.456, stats.armor, blocked)
+	var raw: float = (rng.randi_range(8, 10) + spider_damage_bonus) * spider_enrage
+	var damage: int = Stats.physical_damage(raw, stats.armor, blocked)
 	health = maxf(0, health - damage)
 	events.append({"text": "%s%d" % ["Block · " if blocked else "−", damage], "target": "hero"})
 	if health == 0:

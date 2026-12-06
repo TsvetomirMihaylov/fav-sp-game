@@ -1,0 +1,491 @@
+{
+  "map_sha256": "0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a",
+  "script_sha256": "3f379c87d5964dc204349f4ca170105c5bb9fa3c62fb5ea90272c0dd06b9e920",
+  "abilities_sha256": "b1c63d2ff6275e4b1ce2a1eb3ddbe6166d8cae4a44772b170191b5b7acfd3005",
+  "enrage_ability": {
+    "offset": 69008,
+    "base_id": "ACac",
+    "new_id": "A00L",
+    "modifications": [
+      {
+        "offset": 69098,
+        "id": "Cac1",
+        "type": 2,
+        "level": 1,
+        "column": 1,
+        "value": 0.09000000357627869,
+        "float32_le_hex": "ec51b83d"
+      },
+      {
+        "offset": 69122,
+        "id": "Cac1",
+        "type": 2,
+        "level": 2,
+        "column": 1,
+        "value": 0.15000000596046448,
+        "float32_le_hex": "9a99193e"
+      },
+      {
+        "offset": 69298,
+        "id": "atar",
+        "type": 3,
+        "level": 1,
+        "column": 0,
+        "value": "self"
+      },
+      {
+        "offset": 69323,
+        "id": "atar",
+        "type": 3,
+        "level": 2,
+        "column": 0,
+        "value": "self"
+      },
+      {
+        "offset": 69369,
+        "id": "alev",
+        "type": 0,
+        "level": 0,
+        "column": 0,
+        "value": 4
+      },
+      {
+        "offset": 69459,
+        "id": "Cac1",
+        "type": 2,
+        "level": 3,
+        "column": 1,
+        "value": 0.23000000417232513,
+        "float32_le_hex": "1f856b3e"
+      },
+      {
+        "offset": 69532,
+        "id": "atar",
+        "type": 3,
+        "level": 3,
+        "column": 0,
+        "value": "self"
+      },
+      {
+        "offset": 69557,
+        "id": "Cac1",
+        "type": 2,
+        "level": 4,
+        "column": 1,
+        "value": 0.27000001072883606,
+        "float32_le_hex": "713d8a3e"
+      },
+      {
+        "offset": 69605,
+        "id": "atar",
+        "type": 3,
+        "level": 4,
+        "column": 0,
+        "value": "self"
+      }
+    ]
+  },
+  "status": "Source setup/help; not complete encounter implementation or runtime validation.",
+  "profiles": {
+    "normal": {
+      "function": "A7O",
+      "start_line": 59077,
+      "end_line": 59088,
+      "normalized_sha256": "29033f49d7131077da768d209afb0bda8e6726b1a38fdf936b7f4539f2235e9c",
+      "literals": {
+        "BVD": 1.0,
+        "KV": 1.0,
+        "LV": 1.0,
+        "MV": 1.0,
+        "OV": 1.0,
+        "PV": 1.0
+      }
+    },
+    "legendary": {
+      "function": "A8O",
+      "start_line": 59089,
+      "end_line": 59100,
+      "normalized_sha256": "905d76e243bd073f2b2a9e3138fb0f3df2d154e68276a157c7f552d719ff50b1",
+      "literals": {
+        "BVD": 2.0,
+        "KV": 1.3,
+        "LV": 1.325,
+        "MV": 1.35,
+        "OV": 1.25,
+        "PV": 1.2
+      }
+    },
+    "heartcore": {
+      "function": "A9O",
+      "start_line": 59101,
+      "end_line": 59112,
+      "normalized_sha256": "10bf6cd4df4432e562df32c7418da59f7d03db588f1e2033ef0dc3e89da500eb",
+      "literals": {
+        "BVD": 3.0,
+        "KV": 1.4,
+        "LV": 1.425,
+        "MV": 1.435,
+        "OV": 1.4,
+        "PV": 1.4
+      }
+    },
+    "empowered_heartcore": {
+      "function": "BAO",
+      "start_line": 59113,
+      "end_line": 59130,
+      "normalized_sha256": "7612841c56fd563224ef790375e3834869dacc5d5fccab123d939862ab5103c0",
+      "literals": {
+        "BVD": 3.0,
+        "KV": 1.4,
+        "LV": 1.425,
+        "MV": 1.435,
+        "OV": 1.4,
+        "PV": 1.4,
+        "UV": true
+      }
+    },
+    "nightmare": {
+      "function": "BBO",
+      "start_line": 59131,
+      "end_line": 59142,
+      "normalized_sha256": "cce10227aeaa84475c90a17f54d397d3aa8ba0a5ea0517415afb6fad0e053187",
+      "literals": {
+        "BVD": 4.0,
+        "KV": 1.7,
+        "LV": 1.725,
+        "MV": 2.123,
+        "OV": 1.8,
+        "PV": 1.8
+      }
+    },
+    "champion": {
+      "function": "InitChampionMode",
+      "start_line": 59163,
+      "end_line": 59177,
+      "normalized_sha256": "22e0240e8878b4fb5b1fb5007cf6c71235db3317ff71cb5d8341f43c3c78370b",
+      "literals": {
+        "BVD": 3.0,
+        "KV": 1.7,
+        "LV": 1.725,
+        "MV": 2.123,
+        "OV": 0.0,
+        "PV": 0.0,
+        "bChampionMode": true
+      }
+    },
+    "victorious_general": {
+      "function": "SetupGeneralChallenge",
+      "start_line": 88831,
+      "end_line": 88862,
+      "normalized_sha256": "aabead60052717150115f93c66bdd4181a19de25e859237d4ad9c79ff840d3c0",
+      "literals": {
+        "bGeneralMode": true,
+        "BVD": 2.0,
+        "KV": 1.3,
+        "LV": 1.325,
+        "MV": 1.35,
+        "OV": 1.25,
+        "PV": 1.2
+      }
+    },
+    "hero_test": {
+      "function": "BCO",
+      "start_line": 59143,
+      "end_line": 59162,
+      "normalized_sha256": "e9976595e5062fa3af687417e165a4bfdb87df1cdd1dfc08e5275f16d12d8147",
+      "literals": {
+        "BVD": 1.0,
+        "KV": 1.0,
+        "LV": 1.0,
+        "MV": 1.0,
+        "OV": 1.0,
+        "PV": 1.0,
+        "RV": true
+      }
+    }
+  },
+  "references": [
+    {
+      "function": "ShowOptionsDialog",
+      "start_line": 58972,
+      "end_line": 59064,
+      "normalized_sha256": "d02a5934a7ae12da8aba515bcc815a231bde0eca80af0d18dfd9edcfb8814092"
+    },
+    {
+      "function": "ProcessGameOptions",
+      "start_line": 58901,
+      "end_line": 58971,
+      "normalized_sha256": "164cf2a495e01fc8685cec64a953deee62473f58e5c9ef35491905c3f052cd26"
+    },
+    {
+      "function": "FinishGameOptions",
+      "start_line": 58844,
+      "end_line": 58888,
+      "normalized_sha256": "4c16c18443502796b10341e7630c21d8785aab10ec0d547669eaa7c82148395a"
+    },
+    {
+      "function": "GetEmpHCMultiplier",
+      "start_line": 12119,
+      "end_line": 12133,
+      "normalized_sha256": "dfc6429bd4f1499c83738fa3a80c978d1878b19584f0061021804c250bc563eb"
+    },
+    {
+      "function": "SetEmpTowerMultiplier",
+      "start_line": 12171,
+      "end_line": 12189,
+      "normalized_sha256": "51f56915472696b5dae95618a40b0092e8124c78788c86b70e95e531108ffdbe"
+    },
+    {
+      "function": "SetPioneer",
+      "start_line": 88886,
+      "end_line": 88898,
+      "normalized_sha256": "7ff69617d51fd4a722ec9411aa2a7f2328a79989a6c9b7ca5fdc3cd3cfcc6057"
+    },
+    {
+      "function": "SetVXQuest",
+      "start_line": 88863,
+      "end_line": 88873,
+      "normalized_sha256": "ca5e1d9d88c6e629a5b956a388048e9a426d69c2fde5dc51f8e64d5026178b3a"
+    },
+    {
+      "function": "KHP",
+      "start_line": 88798,
+      "end_line": 88818,
+      "normalized_sha256": "6d19bc467b41c629248f148b58e45e3b45cf65b88d7fb9e005ee18376cd21361"
+    },
+    {
+      "function": "K8N",
+      "start_line": 48361,
+      "end_line": 48441,
+      "normalized_sha256": "ab78ee03a748d97b0b00411f91f57dc0443cc84689d9dc74c2af0e5bf0714e90"
+    },
+    {
+      "function": "A5O",
+      "start_line": 58789,
+      "end_line": 58791,
+      "normalized_sha256": "2ffc89468561c981cc4e6532126df28ad07c6b4d14cbf8b19f463a600e23f00d"
+    },
+    {
+      "function": "A6O",
+      "start_line": 58792,
+      "end_line": 58799,
+      "normalized_sha256": "3c49f9d8460bbb0c580d6899efae61f6a6f3fcf3fdf5552324a9af0a23053769"
+    },
+    {
+      "function": "GetPioneerMaxLvl",
+      "start_line": 12151,
+      "end_line": 12170,
+      "normalized_sha256": "27b32e6be260b7e909372326e8d336d211d78d079504b916988afa08f9bd6a93"
+    }
+  ],
+  "vx_help": [
+    {
+      "line": 39461,
+      "text": "Help: Broodmother VX"
+    },
+    {
+      "line": 39462,
+      "text": "Help: Narith VX"
+    },
+    {
+      "line": 39463,
+      "text": "Help: Sand Golem VX"
+    },
+    {
+      "line": 39464,
+      "text": "Help: Karrix VX"
+    },
+    {
+      "line": 39465,
+      "text": "Help: Avnos VX"
+    },
+    {
+      "line": 39466,
+      "text": "Help: Karnos VX"
+    },
+    {
+      "line": 39467,
+      "text": "Help: Karavnos VX"
+    },
+    {
+      "line": 39468,
+      "text": "Help: Muarki VX"
+    },
+    {
+      "line": 39469,
+      "text": "Help: Vjaier VX"
+    },
+    {
+      "line": 39470,
+      "text": "Help: Warlord Crueltis VX"
+    },
+    {
+      "line": 39471,
+      "text": "Help: Tal'Navi VX"
+    },
+    {
+      "line": 39472,
+      "text": "Help: M'Karsa VX"
+    },
+    {
+      "line": 39473,
+      "text": "Help: Ancient Hydra VX"
+    },
+    {
+      "line": 39474,
+      "text": "Help: Ortakna VX"
+    },
+    {
+      "line": 39475,
+      "text": "Broodmother can be killed with VX mode if you won't kill any of the eggs she spawns."
+    },
+    {
+      "line": 39476,
+      "text": "Narith can be killed with VX mode if you focus Narith and you won't kill any of the containers."
+    },
+    {
+      "line": 39477,
+      "text": "Sand Golem can be killed with VX mode if you kill him without killing any of the shardlings."
+    },
+    {
+      "line": 39478,
+      "text": "Karrix can be killed with VX mode if you kill 5 baby scorpions just right after you enter the room. I advise you to ignore Karrix before you kill them all. Else they will disappear."
+    },
+    {
+      "line": 39479,
+      "text": "Avnos can be killed with VX mode if you spawn the Fire Orb and kill Avnos after it. To spawn the Fire Orb, you need to kill 4 minions. To summon a minion, come close to the firey corner."
+    },
+    {
+      "line": 39480,
+      "text": "Karnos can be killed with VX mode if you make him stack Frostbite 50 times. Stacks will reset if Karnos won't get them for long, so take this into consideration."
+    },
+    {
+      "line": 39481,
+      "text": "Karavnos can be killed with VX mode if you all will get 35 stacks from Avnos or Karnos during Phase 1. Everyone needs to do this."
+    },
+    {
+      "line": 39482,
+      "text": "Muarki can be killed with VX mode if you won't kill Muarki's guardians after he will revive them."
+    },
+    {
+      "line": 39483,
+      "text": "Vjaier the Conjurer can be killed with VX mode if you won't catch Empowered stacks from his rays that connect him with the orbs. You must not take more than 10% of all the Empowered stacks."
+    },
+    {
+      "line": 39484,
+      "text": "Warlord Crueltis can be killed with VX mode if you let Darkness kill all the centaurs that Crueltis summons."
+    },
+    {
+      "line": 39485,
+      "text": "Tal'navi can be killed with VX mode if every Living Boulder survives during the fight."
+    },
+    {
+      "line": 39486,
+      "text": "M'Karsa can be killed with VX mode if you insert the Rune of the Ages in the Brazier of the Ages before M'Karsa destroys it."
+    },
+    {
+      "line": 39487,
+      "text": "Ancient Hydra can be killed with VX mode if you take the black tome first."
+    },
+    {
+      "line": 39488,
+      "text": "Ortakna is always VX mode. This boss is super hard. Actually, I won't even give you the advice to go and kill him. But well, choice is yours..."
+    },
+    {
+      "line": 39956,
+      "text": "Help: Crypt Fiend VX"
+    },
+    {
+      "line": 39957,
+      "text": "Help: Ghoul VX"
+    },
+    {
+      "line": 39958,
+      "text": "Crypt Fiend can be defeated in VX mode if you will deal a certain amount of damage to the spawnlings when they spawn. Instead of killing Crypt Fiend directly, you must kill all 4 of his spawnlings (which will then also kill the boss)."
+    },
+    {
+      "line": 39959,
+      "text": "Ghoul can be defeated in VX mode if you kill the four small ghouls at the start and then allow all players except one to fall to Ghoul's preying. (In parties of 6+ players, two are allowed to remain standing instead.)"
+    },
+    {
+      "line": 81252,
+      "text": "The Twins can be defeated in VX mode if you will take the glyph from the altar at the start of the fight."
+    },
+    {
+      "line": 81258,
+      "text": "Talus can be defeated in VX mode if you won't destroy the cannons."
+    },
+    {
+      "line": 81265,
+      "text": "[Nightmare Only] Broodmother can be killed in Ultra VX mode if you also won't kill any of the spiders spawned from the eggs."
+    },
+    {
+      "line": 81266,
+      "text": "Recommended Level for Ultra VX: 28+"
+    },
+    {
+      "line": 81271,
+      "text": "[Nightmare Only] Narith can be killed in Ultra VX mode if you will also wait for about 20 seconds before killing him after initiating VX mode."
+    },
+    {
+      "line": 81272,
+      "text": "Recommended Level for Ultra VX: 33+"
+    },
+    {
+      "line": 81280,
+      "text": "[Nightmare Only] Sand Golem can be killed in Ultra VX mode if you also allow him to consume 13 shardlings before killing him. You should also keep his tornadoes separated from each other."
+    },
+    {
+      "line": 81281,
+      "text": "Recommended Level for Ultra VX: 36+"
+    },
+    {
+      "line": 81289,
+      "text": "[Nightmare Only] Karrix can be killed in Ultra VX mode if you also keep all the sandstorms spawned from his tail at least 500 distance from each other and also allow him to spit 20 poison balls before each time he burrows."
+    },
+    {
+      "line": 81290,
+      "text": "Recommended Level for Ultra VX: 40+"
+    },
+    {
+      "line": 81298,
+      "text": "[Nightmare Only] Avnos can be killed in Ultra VX mode if you will allow his fire rope to spawn enemies from all 4 corners before killing him. To spawn enemies with the rope, you must allow it to touch at least 3 of the 4 corners as it travels."
+    },
+    {
+      "line": 81299,
+      "text": "Recommended Level for Ultra VX: 44+"
+    },
+    {
+      "line": 81307,
+      "text": "[Nightmare Only] Karnos can be killed in Ultra VX mode if you will allow him to obtain 100 stacks before killing him. You should also avoid having your Mana reduced to 0 at any point."
+    },
+    {
+      "line": 81308,
+      "text": "Recommended Level for Ultra VX: 44+"
+    },
+    {
+      "line": 81316,
+      "text": "[Nightmare Only] Karavnos can be killed in Ultra VX mode if everyone obtains 666 stacks during Phase 1. Note that you can obtain stacks in Nightmare mode only by switching targets every attack."
+    },
+    {
+      "line": 81317,
+      "text": "Recommended Level for Ultra VX: 50+"
+    },
+    {
+      "line": 81325,
+      "text": "[Nightmare Only] Muarki can be killed in Ultra VX mode if you also make sure that each of the guardians, along with Muarki himself, is targetting a different player. This means you'll need at least 5 players."
+    },
+    {
+      "line": 81326,
+      "text": "Recommended Level for Ultra VX: 52+"
+    },
+    {
+      "line": 81334,
+      "text": "[Nightmare Only] Vjaier the Conjurer can be killed in Ultra VX mode if you also wait for him to summon at least 9 portals in total before killing him."
+    },
+    {
+      "line": 81335,
+      "text": "Recommended Level for Ultra VX: 54"
+    }
+  ]
+}

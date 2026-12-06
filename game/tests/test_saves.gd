@@ -59,10 +59,24 @@ func _initialize() -> void:
 		"mode": "solo", "location": {"area_id": "prototype_camp", "x": 400, "y": 300}}
 	write_raw("journey.json", JSON.stringify(legacy))
 	var migrated: Dictionary = store.load_game()
-	check(migrated.ok and migrated.data.schema_version == 2, "version1 migrates")
+	check(migrated.ok and migrated.data.schema_version == 3 and migrated.data.difficulty == "normal", "version1 migrates to Normal")
 	check(migrated.data.hero.name == "Old Warrior" and migrated.data.location.x == 400, "migration preserves identity and position")
 	check(migrated.data.combat == SaveStore.fresh_combat(), "migration supplies fresh encounter only")
 	check(JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("journey.json"))).schema_version == 1, "reading does not rewrite legacy file")
+	var combat_save := state.duplicate(true)
+	combat_save.schema_version = 2
+	combat_save.erase("difficulty")
+	write_raw("journey.json", JSON.stringify(combat_save))
+	var upgraded: Dictionary = store.load_game()
+	check(upgraded.ok and upgraded.data.difficulty == "normal" and upgraded.data.combat == state.combat, "version2 preserves combat progress and adds Normal")
+	check(JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("journey.json"))).schema_version == 2, "reading does not rewrite version2")
+	for difficulty in [null, "ultra_vx", "champion", "", 1]:
+		var bad := state.duplicate(true)
+		bad.difficulty = difficulty
+		check(not store.save_game(bad).ok, "unsupported difficulty rejected without downgrading")
+	for difficulty in ["normal", "legendary", "heartcore", "nightmare"]:
+		state.difficulty = difficulty
+		check(store.save_game(state).ok and store.load_game().data.difficulty == difficulty, "difficulty survives save/load")
 	for key in ["health", "mana", "slam_remaining"]:
 		var bad := state.duplicate(true)
 		bad.combat[key] = INF

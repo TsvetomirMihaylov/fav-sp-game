@@ -1,8 +1,9 @@
 extends RefCounted
 ## Standalone state only. Never replay Warcraft's load-time derived-stat mutations.
 
-const VERSION := 2
+const VERSION := 3
 const Stats = preload("res://scripts/warrior_stats.gd")
+const Difficulty = preload("res://scripts/difficulty_rules.gd")
 const AREA := "prototype_camp"
 const BOUNDS := Rect2(80, 160, 1040, 440)
 var directory: String
@@ -10,11 +11,12 @@ var directory: String
 func _init(save_directory: String = "user://saves") -> void:
 	directory = save_directory
 
-static func new_character(hero_name: String) -> Dictionary:
+static func new_character(hero_name: String, difficulty: String = "normal") -> Dictionary:
 	return {
 		"schema_version": VERSION,
 		"hero": {"name": hero_name.strip_edges(), "class_id": "warrior"},
 		"mode": "solo",
+		"difficulty": difficulty,
 		"location": {"area_id": AREA, "x": 270.0, "y": 380.0},
 		"combat": fresh_combat(),
 	}
@@ -25,10 +27,12 @@ static func fresh_combat() -> Dictionary:
 		"slam_remaining": 0.0, "spider_defeated": false}
 
 static func migrate(data: Variant) -> Variant:
-	if data is Dictionary and _number(data.get("schema_version")) and data.schema_version == 1:
+	if data is Dictionary and _number(data.get("schema_version")) and (data.schema_version == 1 or data.schema_version == 2):
 		var upgraded: Dictionary = data.duplicate(true)
 		upgraded.schema_version = VERSION
-		upgraded.combat = fresh_combat()
+		upgraded.difficulty = "normal"
+		if data.schema_version == 1:
+			upgraded.combat = fresh_combat()
 		return upgraded
 	return data
 
@@ -45,6 +49,8 @@ static func validate(data: Variant) -> String:
 		return "Choose a character name of 1–32 characters."
 	if hero.get("class_id") != "warrior" or data.get("mode") != "solo":
 		return "This character is not supported by this build."
+	if not Difficulty.valid(data.get("difficulty")):
+		return "This journey's difficulty is not supported by this build."
 	if place.get("area_id") != AREA or not _number(place.get("x")) or not _number(place.get("y")):
 		return "Saved location is invalid."
 	if not BOUNDS.has_point(Vector2(place.x, place.y)):

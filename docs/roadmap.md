@@ -8,9 +8,9 @@ Source foundation established; targeted research continues alongside Phase 2. Ta
 
 ## Phase 2 — Combat prototype
 
-Active alongside focused source work. The Godot4.5.1 prototype implements offline Warrior creation, bounded movement, direct combat, targeting/auto-attack, Shield Slam, a telegraphed Spider fight, retreat/reset, defeat/retry, rest, pause and schema2 local saves with version1 migration. Linux combat/save/scene checks pass. Windows x64 cross-export and portable ZIP packaging are reproducible; Windows execution and installation remain unvalidated.
+Active alongside focused source work. The Godot4.5.1 prototype implements offline Warrior creation, bounded movement, direct combat, targeting/auto-attack, Shield Slam, a telegraphed Spider fight, retreat/reset, defeat/retry, rest, pause and schema3 local saves with version1/2 migration and persistent base difficulty. Normal, Legendary, Heartcore and Nightmare are playable in the practice encounter; the full mode catalog is in [difficulties](difficulties.md). Linux combat/save/scene checks pass. Windows x64 installer/ZIP packaging is reproducible. Windows gameplay and installer lifecycle pass under Wine; clean Windows validation is pending.
 
-Starting stats and explicit standalone combat rules are documented in [the prototype contract](combat-prototype.md). Next add build choices, collision/navigation and campaign encounter/progression content, while validating the exported build on Windows and preparing the installer. Exit with a runnable placeholder Windows combat prototype and passing source/adaptation comparisons. Full source closure is not a prerequisite for each independent feature.
+Starting stats and explicit standalone combat rules are documented in [the prototype contract](combat-prototype.md). Next add build choices, collision/navigation and campaign encounter/progression content, while implementing Broodmother VX/UVX objectives, Champion, Empowered Heartcore and the other catalogued challenges. Validate the installed build on clean Windows. Exit with a runnable placeholder Windows combat prototype and passing source/adaptation comparisons. Full source closure is not a prerequisite for each independent feature.
 
 ## Phase 3 — Playable vertical slice
 

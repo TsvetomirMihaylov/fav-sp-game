@@ -2,6 +2,7 @@ extends Node2D
 
 const SaveStore = preload("res://scripts/save_store.gd")
 const CombatSession = preload("res://scripts/combat_session.gd")
+const Difficulty = preload("res://scripts/difficulty_rules.gd")
 const SPEED := 300.0 # H003 source movement speed; scale/feel not runtime-matched.
 var store := SaveStore.new()
 var state: Dictionary = {}
@@ -16,6 +17,8 @@ var menu_items: VBoxContainer
 var status: Label
 var identity: Label
 var name_input: LineEdit
+var difficulty_input: OptionButton
+var difficulty_preview: Label
 var combat: RefCounted
 var combat_hud: Label
 var actions: HBoxContainer
@@ -97,6 +100,9 @@ func _clear_menu() -> void:
 	for child in menu_items.get_children():
 		menu_items.remove_child(child)
 		child.queue_free()
+	menu.position = Vector2(390, 145)
+	menu.custom_minimum_size = Vector2(420, 0)
+	menu.size = Vector2(420, 0)
 	menu.show()
 
 func _show_title() -> void:
@@ -110,6 +116,7 @@ func _show_title() -> void:
 	var loaded := store.load_game()
 	_button("Continue", _continue_game, not loaded.ok)
 	_button("New Warrior", _create_menu)
+	_button("Difficulties & challenges", _challenge_guide)
 	_button("Quit", func(): get_tree().quit())
 	status.text = "Practice against a Spider. The campaign, loot and progression are still in development."
 	if not loaded.ok and loaded.get("kind") != "missing":
@@ -124,6 +131,16 @@ func _create_menu() -> void:
 	name_input.max_length = 32
 	name_input.custom_minimum_size.y = 42
 	menu_items.add_child(name_input)
+	difficulty_input = OptionButton.new()
+	difficulty_input.custom_minimum_size.y = 42
+	for label in Difficulty.LABELS:
+		difficulty_input.add_item(label)
+	menu_items.add_child(difficulty_input)
+	difficulty_preview = _label(Difficulty.preview("normal"), 16)
+	difficulty_preview.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	difficulty_preview.custom_minimum_size = Vector2(364, 65)
+	menu_items.add_child(difficulty_preview)
+	difficulty_input.item_selected.connect(func(index: int): difficulty_preview.text = Difficulty.preview(Difficulty.IDS[index]))
 	if FileAccess.file_exists(store.directory.path_join("journey.json")) or FileAccess.file_exists(store.directory.path_join("journey.backup.json")):
 		menu_items.add_child(_label("Starting replaces your current journey.", 16))
 	_button("Begin journey", _begin_game)
@@ -131,7 +148,7 @@ func _create_menu() -> void:
 	name_input.grab_focus()
 
 func _begin_game() -> void:
-	var candidate := SaveStore.new_character(name_input.text)
+	var candidate := SaveStore.new_character(name_input.text, Difficulty.IDS[difficulty_input.selected])
 	var saved := store.save_game(candidate)
 	if not saved.ok:
 		status.text = saved.error
@@ -149,7 +166,7 @@ func _continue_game() -> void:
 
 func _enter_game(data: Dictionary) -> void:
 	state = data.duplicate(true)
-	combat = CombatSession.new()
+	combat = CombatSession.new(-1, state.difficulty)
 	combat.restore(state.combat)
 	floating.clear()
 	accumulator = 0
@@ -159,12 +176,27 @@ func _enter_game(data: Dictionary) -> void:
 	paused = false
 	autosave_elapsed = 0
 	menu.hide()
-	identity.text = "%s  ·  Warrior  ·  Solo · Practice grounds" % state.hero.name
+	identity.text = "%s  ·  Warrior  ·  Solo · %s · Practice grounds" % [state.hero.name, Difficulty.title(state.difficulty)]
 	status.text = "Click Spider to attack · WASD / ground click to move · Q Slam · R Rest · Esc Pause · F5 Save"
 	combat_hud.show()
 	actions.show()
 	_update_hud()
 	queue_redraw()
+
+func _challenge_guide() -> void:
+	_clear_menu()
+	menu.position = Vector2(210, 135)
+	menu.custom_minimum_size.x = 780
+	menu_items.add_child(_label("Difficulties & challenges", 28))
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(724, 370)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	menu_items.add_child(scroll)
+	var guide := _label(Difficulty.GUIDE, 17)
+	guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	guide.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(guide)
+	_button("Back", _show_title)
 
 func _pause_game() -> void:
 	paused = true
@@ -378,7 +410,7 @@ func _draw_spider() -> void:
 	draw_circle(p, 19, Color("786655"))
 	draw_circle(p + Vector2(-7, -5), 3, Color("f3b774"))
 	draw_circle(p + Vector2(7, -5), 3, Color("f3b774"))
-	_draw_bar(p + Vector2(-35, -39), 70, combat.spider_health / CombatSession.SPIDER_HEALTH, Color("ca8060"))
+	_draw_bar(p + Vector2(-35, -39), 70, combat.spider_health / combat.spider_max_health, Color("ca8060"))
 	draw_string(ThemeDB.fallback_font, p + Vector2(-55, -49), "Spider · %d HP" % combat.spider_health, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("e4dfcd"))
 
 func draw_ellipse_shadow(center: Vector2) -> void:

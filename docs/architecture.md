@@ -6,7 +6,7 @@ The user clarified on 2026-12-03 that the game must install on another Windows c
 
 Store player saves separately from installed binaries so ordinary updates and reinstalls can preserve progress. The two game modes remain modes of the same installed game. The core single-player campaign should launch offline; any source dependence on platform/server APIs needs an explicit offline replacement or a documented unresolved requirement.
 
-The initial combat prototype now has repeatable Windows x64 export and portable ZIP packaging; see [Windows builds](windows-build.md). Installer packaging is still pending. Validate the package on a clean Windows machine or VM: install, launch, play, save/load, update, and uninstall. A Linux-only run or successful export alone does not satisfy this release gate. Godot is pinned below. Signing and installer tooling remain unconfigured; cross-export is established but Windows runtime validation is pending.
+The initial combat prototype now has repeatable Windows x64 export and portable ZIP packaging; see [Windows builds](windows-build.md). A per-user NSIS installer now includes shortcuts/uninstall and preserves separate user saves. Validate the package on a clean Windows machine or VM: install, launch, play, save/load, update, and uninstall. A Linux-only run or successful export alone does not satisfy this release gate. Godot is pinned below. NSIS packaging and Wine runtime/lifecycle checks are established; signing and clean Windows validation remain pending.
 
 ## Standalone scope
 

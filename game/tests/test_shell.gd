@@ -16,8 +16,14 @@ func _run() -> void:
 	game.set_process(false) # Tests own simulation time, including rendered runs.
 	check(game.menu.visible and not game.playing, "boots to offline title")
 	await capture("title")
+	game._challenge_guide()
+	await process_frame
+	await capture("challenges")
+	game._show_title()
 	game._create_menu()
 	game.name_input.text = "Mira"
+	await process_frame
+	await capture("create")
 	game._begin_game()
 	check(game.playing and not game.menu.visible, "create character enters world")
 	game.destination = Vector2(700, 400)
@@ -73,6 +79,16 @@ func _run() -> void:
 	check(game.paused and game.menu.visible and game.combat.health == 0, "defeat opens retry menu")
 	game._retry()
 	check(not game.paused and not game.menu.visible and game.combat.health == 238 and game.actor == Vector2(270, 380), "retry returns a living hero to camp")
+	game._save_and_title()
+	game._create_menu()
+	game.name_input.text = "Nightmare Warrior"
+	game.difficulty_input.select(3)
+	game._begin_game()
+	check(game.state.difficulty == "nightmare" and game.combat.spider_max_health == 493, "difficulty selector changes encounter")
+	game._save_and_title()
+	game._continue_game()
+	game._retry()
+	check(game.state.difficulty == "nightmare" and game.combat.spider_health == 493, "continue and retry keep difficulty")
 	game.queue_free()
 	await process_frame
 	for file in DirAccess.get_files_at(folder):
