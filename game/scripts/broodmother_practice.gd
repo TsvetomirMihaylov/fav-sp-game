@@ -13,6 +13,7 @@ var phase_label: Label
 var hero_label: Label
 var objective_label: Label
 var message_label: Label
+var status_label: Label
 var pause_button: Button
 var slam_button: Button
 var potion_button: Button
@@ -29,8 +30,9 @@ func _ready() -> void:
 	_label(ui, "Temporary training Warrior · no campaign loot, progress or save changes", Vector2(36, 60), Vector2(1100, 30), 17)
 	phase_label = _label(ui, "", Vector2(365, 94), Vector2(550, 28), 16)
 	hero_label = _label(ui, "", Vector2(36, 132), Vector2(300, 115), 20)
-	objective_label = _label(ui, "", Vector2(36, 268), Vector2(290, 130), 18)
-	_label(ui, "WASD / arrows: move\nClick a target: approach & attack\nGround click: move / stop attack\nQ: Shield Slam\nR: training potion (3 per attempt)\nEsc: pause\n\nGold circles: eggs\nRed spiders: phase adds\nPurple spiders: hatchlings\nOrange: attack / web warning\nGreen: acid — move away", Vector2(873, 128), Vector2(292, 320), 17)
+	objective_label = _label(ui, "", Vector2(36, 268), Vector2(290, 85), 18)
+	status_label = _label(ui, "", Vector2(36, 355), Vector2(290, 50), 17)
+	_label(ui, "WASD / arrows: move\nClick a target: approach & attack\nGround click: move / stop attack\nQ: Shield Slam\nR: training potion (3 per attempt)\nEsc: pause\n\nGold circles: eggs\nRed / purple spiders: adds\nOrange cone: dodge sideways\nWhite missile: web / root\nGreen missile: following acid", Vector2(873, 128), Vector2(292, 320), 17)
 	_label(ui, "35s combat / 35s eggs / 5s return\n\nPreserving eggs keeps VX eligible.\nKilling hatchlings is allowed on Normal.\nNightmare / UVX combat comes later.", Vector2(36, 411), Vector2(295, 170), 16)
 	slam_button = _button(ui, "Q · Shield Slam", Vector2(870, 470), _slam)
 	potion_button = _button(ui, "R · Potion", Vector2(870, 517), _potion)
@@ -130,6 +132,12 @@ func _update_ui() -> void:
 		phase_label.text = "Attempt complete" if session.phase.result != "failed" else "Attempt failed"
 	hero_label.text = "HP %d / %d\nMana %d / %d\nBroodmother %d / %d" % [session.health, Session.HERO_HP, session.mana, Session.HERO_MANA, session.boss_health, Session.BOSS_HP]
 	objective_label.text = session.phase.objective_text() + "\nEgg waves: %d\nEnemies: %d" % [session.phase.egg_phases, session.entities.size()]
+	var effects: PackedStringArray = []
+	if session.spells.remaining("acid") > 0:
+		effects.append("Acid poison: %.1fs" % session.spells.remaining("acid"))
+	if session.spells.rooted():
+		effects.append("Web / rooted: %.1fs" % session.spells.remaining("web"))
+	status_label.text = "\n".join(effects) if not effects.is_empty() else "No harmful effects"
 	message_label.text = "Paused — Resume or Esc to continue." if paused else session.message
 	pause_button.text = "Resume" if paused else "Pause"
 	slam_button.text = "Q · Slam · %.1fs" % session.slam_cooldown if session.slam_cooldown > 0 else "Q · Shield Slam · 10 mana"
@@ -151,11 +159,13 @@ func _draw() -> void:
 	draw_rect(arena, Color("897451"), false, 3)
 	for point in Phase.EGG_POINTS:
 		draw_circle(to_screen(point), 13, Color("363c33"))
-	for hazard in session.hazards:
-		var p := to_screen(hazard.position)
-		var color := Color("a8bf52") if hazard.kind == "acid" else Color("e7b76b")
-		draw_circle(p, 150 * VIEW_SCALE, Color(color, .16 if hazard.windup > 0 else .5))
-		draw_arc(p, 150 * VIEW_SCALE, 0, TAU, 40, color, 2)
+	_draw_web_warning(arena)
+	for missile in session.spells.missiles:
+		var p := to_screen(missile.position)
+		var color := Color("a8df52") if missile.kind == "acid" else Color("f3eee1")
+		draw_circle(p, 6, color)
+		var trail := (p - to_screen(session.hero)).normalized() * 18
+		draw_line(p, p + trail, Color(color, .6), 3)
 	if session.phase.phase != 2 and session.boss_health > 0:
 		_spider(session.boss, 35, Color("a1845d"), session.target == 0)
 		if session.boss_windup > 0:
@@ -174,10 +184,30 @@ func _draw() -> void:
 	var hero_point := to_screen(session.hero)
 	draw_circle(hero_point, 10, Color("81b3c2"))
 	draw_arc(hero_point, 13, 0, TAU, 25, Color("f4ede0"), 2)
-	if session.root_remaining > 0:
+	if session.spells.remaining("acid") > 0:
+		draw_arc(hero_point, 16, 0, TAU, 25, Color("a8df52"), 2)
+	if session.spells.rooted():
 		draw_line(hero_point - Vector2(12, 12), hero_point + Vector2(12, 12), Color.WHITE, 2)
 		draw_line(hero_point - Vector2(12, -12), hero_point + Vector2(12, -12), Color.WHITE, 2)
 	_bar(session.hero, session.health / Session.HERO_HP, 40, 22)
+
+func _draw_web_warning(arena: Rect2) -> void:
+	var cast: Dictionary = session.spells.web_cast
+	if cast.is_empty() or cast.radial:
+		return
+	var origin: Vector2 = cast.origin
+	var angle: float = cast.direction.angle()
+	var polygon := PackedVector2Array([to_screen(origin)])
+	for i in range(25):
+		var a := angle - Session.Spells.WEB_HALF_ANGLE + i / 24.0 * Session.Spells.WEB_HALF_ANGLE * 2
+		polygon.append(to_screen(origin + Vector2.from_angle(a) * Session.Spells.WEB_RANGE))
+	# Clip the range wedge to the arena so it never covers the controls/HUD.
+	var boundary := PackedVector2Array([arena.position, Vector2(arena.end.x, arena.position.y), arena.end, Vector2(arena.position.x, arena.end.y)])
+	for piece in Geometry2D.intersect_polygons(polygon, boundary):
+		draw_colored_polygon(piece, Color(1, .6, .2, .22))
+		var outline := piece.duplicate()
+		outline.append(piece[0])
+		draw_polyline(outline, Color("edb369"), 2)
 
 func _spider(position_in_world: Vector2, radius: float, color: Color, selected: bool) -> void:
 	var p := to_screen(position_in_world)

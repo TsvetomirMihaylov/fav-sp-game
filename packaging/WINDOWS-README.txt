@@ -21,7 +21,10 @@ Broodmother practice is available from the title menu. This separate Normal
 encounter uses a temporary training Warrior and leaves your saved journey
 untouched. Preserve every egg to earn a VX practice result. Click targets,
 move with WASD/arrows, use Q for Shield Slam and R for one of three training
-potions. Escape pauses. Retry resets the encounter; leaving ends the attempt.
+potions. Move sideways out of the orange web cone before it fires. Once
+selected, web follows you and roots for five seconds. Acid follows you and
+poisons for seven seconds. Watch the effect timers; potions still work while
+rooted but do not cleanse effects. Escape pauses. Retry resets the encounter; leaving ends the attempt.
 Nightmare/UVX combat, colored adds, campaign loot and persistent boss records
 are still in development. This is not a finished port of the original fight.
 

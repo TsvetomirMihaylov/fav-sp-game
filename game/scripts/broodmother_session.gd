@@ -3,6 +3,7 @@ extends RefCounted
 
 const Phase = preload("res://scripts/broodmother_phase.gd")
 const Stats = preload("res://scripts/warrior_stats.gd")
+const Spells = preload("res://scripts/broodmother_spells.gd")
 const HERO_HP := 2600.0
 const HERO_MANA := 400.0
 const HERO_ARMOR := 35.0
@@ -25,11 +26,10 @@ var attack_windup := 0.0
 var slam_cooldown := 0.0
 var potion_cooldown := 0.0
 var potions := 3
-var root_remaining := 0.0
+var spells := Spells.new()
 var target := -1 # -1 none, 0 boss, positive entity ID.
 var auto_attack := false
 var entities: Array[Dictionary] = []
-var hazards: Array[Dictionary] = []
 var next_id := 1
 var message := "Click Broodmother to engage. Preserve eggs for VX."
 
@@ -54,11 +54,10 @@ func reset() -> void:
 	slam_cooldown = 0
 	potion_cooldown = 0
 	potions = 3
-	root_remaining = 0
+	spells.clear()
 	target = -1
 	auto_attack = false
 	entities.clear()
-	hazards.clear()
 	next_id = 1
 	message = "Click Broodmother to engage. Preserve eggs for VX."
 
@@ -136,7 +135,6 @@ func drink_potion() -> void:
 func step(delta: float, movement: Vector2 = Vector2.ZERO) -> void:
 	if not phase.result.is_empty() or delta <= 0:
 		return
-	root_remaining = maxf(0, root_remaining - delta)
 	if movement != Vector2.ZERO:
 		cancel_attack()
 		destination = bounded(hero + movement.normalized() * HERO_SPEED * delta)
@@ -146,7 +144,7 @@ func step(delta: float, movement: Vector2 = Vector2.ZERO) -> void:
 			destination = hero.move_toward(point, hero.distance_to(point) - (reach() - 10))
 		else:
 			destination = hero
-	if root_remaining == 0:
+	if not spells.rooted():
 		hero = bounded(hero.move_toward(destination, HERO_SPEED * delta))
 	if not phase.active:
 		return
@@ -160,6 +158,7 @@ func step(delta: float, movement: Vector2 = Vector2.ZERO) -> void:
 				boss_windup = 0
 				attack_windup = 0
 				if event.phase == 2:
+					spells.web_cast.clear()
 					message = "Egg phase — Broodmother is invulnerable."
 					if target == 0:
 						auto_attack = false
@@ -177,12 +176,15 @@ func step(delta: float, movement: Vector2 = Vector2.ZERO) -> void:
 				if rng.randf() < .5:
 					_spawn("add", Phase.ADD_POINTS[(slot + rng.randi_range(1, 3)) % 4], 165, 13)
 			"acid":
-				hazards.append({"kind": "acid", "position": hero, "windup": 1.2, "life": 5.0, "tick": 0.0})
+				spells.launch_acid(boss)
 			"web", "return_web":
-				hazards.append({"kind": "web", "position": hero, "windup": 1.0, "life": 0.0, "tick": 0.0,
-					"damage": 3.84 if event.type == "return_web" else 19.2})
+				spells.begin_web(boss, hero, event.type == "return_web")
+				boss_windup = 0
 	phase.events.clear()
-	_step_hazards(delta)
+	health -= spells.step(delta, hero, phase.phase)
+	if not spells.notice.is_empty():
+		message = spells.notice
+		spells.notice = ""
 	if health <= 0:
 		finish("You were defeated.")
 		return
@@ -217,7 +219,7 @@ func _step_attacks(delta: float) -> void:
 		attack_cooldown = 2.0
 	if not phase.active:
 		return
-	if phase.phase != 2:
+	if phase.phase != 2 and not spells.casting_web():
 		if boss_windup > 0:
 			boss_windup = maxf(0, boss_windup - delta)
 			if boss_windup == 0 and hero.distance_to(boss) <= 265:
@@ -243,22 +245,6 @@ func _step_attacks(delta: float) -> void:
 		elif unit.cooldown == 0:
 			unit.windup = .5
 			unit.cooldown = 1.8 if unit.kind == "add" else 1.7
-
-func _step_hazards(delta: float) -> void:
-	for hazard in hazards:
-		if hazard.windup > 0:
-			hazard.windup = maxf(0, hazard.windup - delta)
-			if hazard.windup == 0 and hazard.kind == "web" and hero.distance_to(hazard.position) <= 150:
-				root_remaining = 1.0
-				health -= hazard.damage
-		else:
-			hazard.life -= delta
-			hazard.tick -= delta
-			if hazard.kind == "acid" and hazard.tick <= 0:
-				hazard.tick += 1.0
-				if hero.distance_to(hazard.position) <= 150:
-					health -= 18.4
-	hazards = hazards.filter(func(h): return h.windup > 0 or h.life > 0)
 
 func strike(id: int, raw_damage: float) -> void:
 	if not phase.active or raw_damage <= 0:
@@ -296,8 +282,7 @@ func finish(reason: String) -> void:
 
 func _clear_combat() -> void:
 	entities.clear()
-	hazards.clear()
-	root_remaining = 0
+	spells.clear()
 	boss_windup = 0
 	attack_windup = 0
 	auto_attack = false

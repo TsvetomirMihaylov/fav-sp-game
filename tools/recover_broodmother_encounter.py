@@ -9,7 +9,9 @@ import re
 from recover_slice_units import MAP_SHA256, SCRIPT_SHA256, select_row
 
 FUNCTIONS = ["WKR", "V0R", "CWV", "CXV", "CYV", "VMR", "VNR", "VOR", "VVR",
-             "V8R", "V9R", "WGR", "WIR", "WAR"]
+             "V8R", "V9R", "WGR", "WIR", "WAR",
+             "I9N", "OLM", "OMM", "KGN", "WQT", "XIL", "D3U", "D4U",
+             "CRV", "CSV", "CTV", "CUV", "CVV", "E6O", "FFO", "BMN"]
 RECTS = ["MAA", "MBA", "MCA", "MDA", "MEA", "MFA", "MGA", "MHA", "MIA", "MJA",
          "MLA", "MMA", "MNA", "MOA", "MPA"]
 
