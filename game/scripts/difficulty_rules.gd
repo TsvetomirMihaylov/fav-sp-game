@@ -33,21 +33,17 @@ static func preview(id: String) -> String:
 	return "Spider: %d HP · %.1f–%.1f attack before armor.\nYour Warrior's stats stay the same." % [enemy.max_health,
 		(8.0 + enemy.damage_bonus) * enemy.enrage, (10.0 + enemy.damage_bonus) * enemy.enrage]
 
-const GUIDE := """PLAYABLE NOW
-Normal, Legendary, Heartcore and Nightmare change the practice Spider's health and attack damage. A separate Normal Broodmother practice fight uses a temporary training loadout. Campaign balance is still in development.
+const GUIDE := """CURRENT CAMPAIGN BUILD
+Create a level-one Warrior on Normal. Ordinary victories grant saved XP and gold. Level-ups grant four attribute points; press C to develop your character outside combat. The opening route, quests, equipment and campaign bosses are still being built.
 
-BOSS OBJECTIVES — BROODMOTHER PRACTICE AVAILABLE
-VX: complete a boss's special objective for its challenge rewards. In Normal Broodmother practice, preserving every egg gives a VX practice result. Campaign loot, records and other bosses are still to come.
-Ultra VX (UVX): additional Nightmare boss objectives. Broodmother's help also asks you to preserve the hatchlings. The full phase and reward conditions will be implemented with the boss.
+DEVELOPMENT ORDER
+Complete each boss on Normal, then Legendary, then Heartcore before moving to the next boss. Broodmother comes first. UVX and Champion follow after that boss-by-boss campaign work.
 
-ORIGINAL GAME MODES — NOT YET PORTED
-Champion: a selected boss challenge with a fixed-level hero and its own balance. Separate from Heartcore despite sharing some source rules.
-Empowered Heartcore: Heartcore with empowered levels 2–6 and additional damage, defense and reward rules. Separate from Ultra VX.
-Task VX: an ordered story-boss challenge on Heartcore with limited teleports and World Level progression.
-Empowered Tower: a Nightmare variant for the Ommog Tower, with advanced hero requirements.
-Pioneer: a World Level 0 challenge with boss-specific hero-level limits.
-Victorious General: a fresh-character challenge ending at The Twins in VX, with its own balance.
-Practice: unlimited retries and encounter training; separate reward records are planned. This prototype already allows camp retries and local saves.
-Hero Test: a character/build testing mode, to be added with equipment and build selection.
+BOSS OBJECTIVES AND LATER MODES
+VX: boss-specific objectives and corresponding rewards.
+UVX: additional Nightmare boss conditions; not an Empowered Heartcore synonym.
+Champion: selected bosses, prescribed hero levels/builds and distinct balance.
+Empowered Heartcore: empowered levels and their own damage/reward rules.
+Task VX, Pioneer, Empowered Tower and Victorious General remain planned after their campaign dependencies.
 
-Single-player saves will preserve challenge runs. Warcraft host selection, lobby timers and save codes will not return."""
+This is fully single-player. Warcraft lobby requirements and loading codes are removed. A separate practice mode is not part of the current game plan."""

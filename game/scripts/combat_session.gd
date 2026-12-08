@@ -1,5 +1,5 @@
 extends RefCounted
-## One repeatable practice encounter. State advances only when the game ticks.
+## First ordinary encounter. Rewards are committed by the campaign controller.
 
 const Stats = preload("res://scripts/warrior_stats.gd")
 const Difficulty = preload("res://scripts/difficulty_rules.gd")
@@ -163,6 +163,8 @@ func step(delta: float, position: Vector2) -> void:
 			spider_phase = "attacking"
 
 func _hit_spider(raw: float, ability: String) -> void:
+	if spider_health <= 0:
+		return
 	var critical: bool = rng.randf() * 100.0 < stats.crit_chance
 	var damage: int = Stats.physical_damage(raw, SPIDER_ARMOR, false, stats.crit_power if critical else 0.0)
 	spider_health = maxf(0, spider_health - damage)
@@ -173,7 +175,7 @@ func _hit_spider(raw: float, ability: String) -> void:
 		spider_phase = "dead"
 		spider_windup = 0
 		cancel_attack()
-		events.append({"text": "Spider defeated · Rest at camp to fight again", "target": "world"})
+		events.append({"kind": "spider_killed", "text": "Spider defeated", "target": "world"})
 
 func _hit_hero() -> void:
 	if rng.randf() * 100.0 < stats.dodge_chance:

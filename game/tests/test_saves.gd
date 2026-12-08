@@ -59,7 +59,7 @@ func _initialize() -> void:
 		"mode": "solo", "location": {"area_id": "prototype_camp", "x": 400, "y": 300}}
 	write_raw("journey.json", JSON.stringify(legacy))
 	var migrated: Dictionary = store.load_game()
-	check(migrated.ok and migrated.data.schema_version == 3 and migrated.data.difficulty == "normal", "version1 migrates to Normal")
+	check(migrated.ok and migrated.data.schema_version == 4 and migrated.data.difficulty == "normal", "version1 migrates to Normal")
 	check(migrated.data.hero.name == "Old Warrior" and migrated.data.location.x == 400, "migration preserves identity and position")
 	check(migrated.data.combat == SaveStore.fresh_combat(), "migration supplies fresh encounter only")
 	check(JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("journey.json"))).schema_version == 1, "reading does not rewrite legacy file")

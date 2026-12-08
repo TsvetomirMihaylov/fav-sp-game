@@ -11,11 +11,11 @@ One shared engine is intended to support:
 
 ## Current state
 
-The [Godot combat prototype](game/README.md) now supports a Warrior-versus-Spider practice fight: targeting, basic attacks, Shield Slam, attack telegraphs, retreat, defeat/retry, camp rest, pause and local saves. Starting stats rebuild from recovered inputs with [explicit standalone rules](docs/combat-prototype.md). Normal, Legendary, Heartcore and Nightmare are selectable, with persistent difficulty and schema3 migration for old saves. An in-game guide and [source catalog](docs/difficulties.md) retain the full challenge-mode scope.
+The [Godot game](game/README.md) now starts a level-one Warrior on Normal, with ordinary combat, persistent XP/gold, level growth, attribute allocation, pause and local saves. See [the campaign contract](docs/campaign.md) for what is implemented and the explicit standalone rules. The opening route, quests, equipment and campaign boss integration are still unfinished.
 
-A separate [Normal Broodmother practice encounter](docs/broodmother-prototype.md) now adds the35/35/5 phase loop, eight eggs, add waves, hatching, telegraphed attacks and per-attempt VX qualification. Acid now follows its target and poisons over time; web uses a visible frontal cone, homing missiles and a five-second root. It uses a temporary training Warrior; campaign rewards and full Nightmare/UVX combat are still unfinished.
+The user requested regular gameplay rather than separate practice modes. The public Broodmother practice entry is removed; its phases, eggs, spells and objective tracking remain internal building blocks. Development now completes **each boss on Normal, Legendary and Heartcore before moving to the next boss**, then UVX and Champion. The [full mode plan](docs/difficulties.md) retains the remaining required modes.
 
-A [repeatable Windows x64 build](docs/windows-build.md) produces an installer and portable ZIP in `build/`. The Windows executable, gameplay and installer lifecycle have been exercised through Wine on Linux; clean Windows10/11 validation remains outstanding. The campaign, boss objectives (VX/UVX), Champion and other advanced modes, loot, progression and companions remain unfinished. Source research supports feature development rather than blocking on Warcraft-specific behavior.
+A [repeatable Windows x64 build](docs/windows-build.md) produces an installer and portable ZIP in `build/`. Gameplay and installer lifecycle are checked under Wine; clean Windows10/11 validation remains outstanding.
 
 The user supplied the target map, and its embedded metadata confirms **English Version 8e — 2026/09/01**. All 1,610 enumerated archive entries were extracted and their hashes rechecked. The analysis pipeline decodes legacy objects and SLK/text tables and indexes the 191,441-line JASS script.
 

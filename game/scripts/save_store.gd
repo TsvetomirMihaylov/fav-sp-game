@@ -1,7 +1,8 @@
 extends RefCounted
 ## Standalone state only. Never replay Warcraft's load-time derived-stat mutations.
 
-const VERSION := 3
+const VERSION := 4
+const Progression = preload("res://scripts/progression.gd")
 const Stats = preload("res://scripts/warrior_stats.gd")
 const Difficulty = preload("res://scripts/difficulty_rules.gd")
 const AREA := "prototype_camp"
@@ -19,6 +20,7 @@ static func new_character(hero_name: String, difficulty: String = "normal") -> D
 		"difficulty": difficulty,
 		"location": {"area_id": AREA, "x": 270.0, "y": 380.0},
 		"combat": fresh_combat(),
+		"progression": Progression.fresh(),
 	}
 
 static func fresh_combat() -> Dictionary:
@@ -27,12 +29,14 @@ static func fresh_combat() -> Dictionary:
 		"slam_remaining": 0.0, "spider_defeated": false}
 
 static func migrate(data: Variant) -> Variant:
-	if data is Dictionary and _number(data.get("schema_version")) and (data.schema_version == 1 or data.schema_version == 2):
+	if data is Dictionary and _number(data.get("schema_version")) and (data.schema_version == 1 or data.schema_version == 2 or data.schema_version == 3):
 		var upgraded: Dictionary = data.duplicate(true)
 		upgraded.schema_version = VERSION
-		upgraded.difficulty = "normal"
+		if data.schema_version < 3:
+			upgraded.difficulty = "normal"
 		if data.schema_version == 1:
 			upgraded.combat = fresh_combat()
+		upgraded.progression = Progression.fresh()
 		return upgraded
 	return data
 
@@ -58,7 +62,9 @@ static func validate(data: Variant) -> String:
 	if not data.get("combat") is Dictionary:
 		return "Combat state is missing."
 	var combat: Dictionary = data.combat
-	var stats := Stats.starting()
+	if not Progression.valid(data.get("progression")):
+		return "Saved character progression is invalid."
+	var stats := Stats.starting(Progression.level(int(data.progression.xp)), data.progression.allocated)
 	for key in ["health", "mana", "slam_remaining"]:
 		if not _number(combat.get(key)) or combat[key] < 0:
 			return "Saved resources are invalid."
@@ -92,6 +98,11 @@ func _read(path: String) -> Dictionary:
 	var problem := validate(data)
 	if not problem.is_empty():
 		return {"ok": false, "kind": "invalid", "error": problem}
+	# JSON numbers arrive as floats. Canonical progression counters stay integers.
+	for key in ["xp", "gold", "spider_kills"]:
+		data.progression[key] = int(data.progression[key])
+	for i in range(9):
+		data.progression.allocated[i] = int(data.progression.allocated[i])
 	return {"ok": true, "data": data, "recovered": false}
 
 func load_game() -> Dictionary:

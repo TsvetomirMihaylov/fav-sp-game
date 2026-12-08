@@ -23,7 +23,7 @@ No blanket removal of defenses, immunities, status interactions, death penalties
 
 Begin a runnable prototype now using recovered content and explicit adaptations. Resolve only the source dependencies needed by the next gameplay feature. Exact native event timing, save-code compatibility and Warcraft lobby execution are no longer blockers. Original-runtime comparison remains useful for challenge and feel, but is not a prerequisite for unrelated work such as movement, menus or local persistence.
 
-The first shell has advanced to a Warrior-versus-Spider practice fight; see [combat decisions](combat-prototype.md). A separate [Normal Broodmother rehearsal](broodmother-prototype.md) now adds phases, eggs and VX practice qualification. Neither prototype is a complete campaign/progression system. Equipment and progression will extend the same canonical state rather than porting the old load-time stat replay.
+The first shell has advanced to a Warrior-versus-Spider practice fight; see [combat decisions](combat-prototype.md). The [internal Broodmother fixture](broodmother-prototype.md) retains phases, eggs and objective tracking. User direction2026-12-07 removes the public practice mode; [regular campaign growth](campaign.md) now takes priority, with each boss completed on Normal, Legendary and Heartcore before advancing. Neither prototype is a complete campaign/progression system. Equipment and progression will extend the same canonical state rather than porting the old load-time stat replay.
 
 ## Persistence contract
 

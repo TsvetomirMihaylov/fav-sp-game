@@ -3,7 +3,7 @@ extends SceneTree
 const Phase = preload("res://scripts/broodmother_phase.gd")
 const Session = preload("res://scripts/broodmother_session.gd")
 const Spells = preload("res://scripts/broodmother_spells.gd")
-const MainScene = preload("res://main.tscn")
+const EncounterHarness = preload("res://scripts/broodmother_practice.gd")
 const SaveStore = preload("res://scripts/save_store.gd")
 var failures := 0
 
@@ -184,15 +184,13 @@ func spell_checks() -> void:
 
 func scene_checks() -> void:
 	var folder := OS.get_cache_dir().path_join("tkok-broodmother-tests-%s" % Time.get_ticks_usec())
-	var game := MainScene.instantiate()
-	game.store = SaveStore.new(folder)
-	check(game.store.save_game(SaveStore.new_character("Untouched journey", "heartcore")).ok, "save isolation fixture")
+	var store := SaveStore.new(folder)
+	check(store.save_game(SaveStore.new_character("Untouched journey", "heartcore")).ok, "save isolation fixture")
 	var original := FileAccess.get_file_as_bytes(folder.path_join("journey.json"))
-	root.add_child(game)
+	# The encounter harness is a developer-only test fixture, absent from the title.
+	var practice := EncounterHarness.new()
+	root.add_child(practice)
 	await process_frame
-	game._open_broodmother()
-	await process_frame
-	var practice = game.get_child(game.get_child_count() - 1)
 	practice.set_process(false)
 	practice.paused = false # Rendered tests may start unfocused; test the toggle from a known state.
 	practice.session.rng.seed = 123
@@ -245,11 +243,9 @@ func scene_checks() -> void:
 	check(practice.paused, "focus loss pauses rehearsal")
 	practice._leave()
 	await process_frame
-	check(game.ui.visible and game.menu.visible and not game.playing, "return restores title")
+	check(not is_instance_valid(practice), "leaving frees the encounter harness")
 	check(FileAccess.get_file_as_bytes(folder.path_join("journey.json")) == original, "rehearsal leaves saved journey byte-identical")
 	check(not FileAccess.file_exists(folder.path_join("journey.backup.json")), "rehearsal does not rotate backup")
-	game.queue_free()
-	await process_frame
 	for file in DirAccess.get_files_at(folder):
 		DirAccess.remove_absolute(folder.path_join(file))
 	DirAccess.remove_absolute(folder)

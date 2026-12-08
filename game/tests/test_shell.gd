@@ -15,6 +15,7 @@ func _run() -> void:
 	await process_frame
 	game.set_process(false) # Tests own simulation time, including rendered runs.
 	check(game.menu.visible and not game.playing, "boots to offline title")
+	check(not game.menu_items.get_children().any(func(node): return node is Button and node.text.to_lower().contains("practice")), "title has no practice entry")
 	await capture("title")
 	game._challenge_guide()
 	await process_frame
@@ -61,7 +62,7 @@ func _run() -> void:
 		if game.combat.spider_health <= 0:
 			break
 		game._process(1.0 / 60.0)
-	check(game.combat.spider_health <= 0 and game.combat.health > 0, "player can complete practice fight")
+	check(game.combat.spider_health <= 0 and game.combat.health > 0, "player can defeat the opening enemy")
 	game._save_and_title()
 	game._continue_game()
 	check(game.combat.spider_health == 0 and game.combat.health < game.combat.stats.max_health, "victory and resource damage survive save/load")
@@ -80,15 +81,11 @@ func _run() -> void:
 	game._retry()
 	check(not game.paused and not game.menu.visible and game.combat.health == 238 and game.actor == Vector2(270, 380), "retry returns a living hero to camp")
 	game._save_and_title()
-	game._create_menu()
-	game.name_input.text = "Nightmare Warrior"
-	game.difficulty_input.select(3)
-	game._begin_game()
-	check(game.state.difficulty == "nightmare" and game.combat.spider_max_health == 493, "difficulty selector changes encounter")
-	game._save_and_title()
+	var old := SaveStore.new_character("Nightmare Warrior", "nightmare")
+	check(game.store.save_game(old).ok, "legacy difficulty fixture")
 	game._continue_game()
-	game._retry()
-	check(game.state.difficulty == "nightmare" and game.combat.spider_health == 493, "continue and retry keep difficulty")
+	check(not game.playing and game.status.text.contains("preserved"), "unsupported campaign difficulty is explicit and preserved")
+	check(game.store.load_game().data.difficulty == "nightmare", "unsupported save is never silently downgraded")
 	game.queue_free()
 	await process_frame
 	for file in DirAccess.get_files_at(folder):

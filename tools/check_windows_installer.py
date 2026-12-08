@@ -88,9 +88,9 @@ def main():
     print("PASS: install, payload, Start menu, uninstall registration, existing saves", flush=True)
     (installed / "keep-me.txt").write_text("unrelated file")
     run(installed / "TKoK.exe", "--headless", "--quit-after", "5")
-    for test in ("test_combat.gd", "test_saves.gd", "test_difficulties.gd", "test_shell.gd", "test_broodmother.gd"):
+    for test in ("test_combat.gd", "test_saves.gd", "test_difficulties.gd", "test_shell.gd", "test_broodmother.gd", "test_progression.gd"):
         script = "Z:" + str(ROOT / "game/tests" / test)
-        flags = [] if args.render and test in ("test_shell.gd", "test_broodmother.gd") else ["--headless"]
+        flags = [] if args.render and test in ("test_shell.gd", "test_broodmother.gd", "test_progression.gd") else ["--headless"]
         output = run(installed / "TKoK.exe", *flags, "--script", script)
         assert "PASS:" in output, output
         print(f"PASS: installed Windows executable / {test}", flush=True)

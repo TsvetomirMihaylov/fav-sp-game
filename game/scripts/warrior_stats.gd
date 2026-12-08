@@ -1,13 +1,18 @@
 extends RefCounted
-## Starting build only. Source inputs and port choices: docs/combat-prototype.md.
+## Canonical Warrior levels1–8. Sources and standalone rules: docs/campaign.md.
 
-static func starting() -> Dictionary:
-	var sub := [11, 11, 11, 1, 2, 1, 1, 2, 1]
+static func starting(level: int = 1, allocated: Array = []) -> Dictionary:
+	assert(level >= 1 and level <= 8)
+	var sub := [10 + level, 9 + 2 * level, 9 + 2 * level, 1, 2, 1, 1, 2, 1]
+	if not allocated.is_empty():
+		for i in range(9):
+			sub[i] += int(allocated[i])
 	var weights := [Vector3(.15, 0, 0), Vector3(.15, 0, 0), Vector3(.2, 0, 0),
 		Vector3(0, .15, 0), Vector3(0, .3, 0), Vector3(0, 0, .05),
 		Vector3(0, 0, .15), Vector3(.2, .2, .2), Vector3(.3, 0, .15)]
 	var fraction := Vector3.ZERO
-	var attributes := Vector3(4, 2, 1)
+	# S7O grants one to each native-attribute accumulator per level up to50.
+	var attributes := Vector3(4, 2, 1) + Vector3.ONE * (level - 1)
 	for i in range(sub.size()):
 		fraction += weights[i] * sub[i]
 		var whole := Vector3(int(fraction.x + .001), int(fraction.y + .001), int(fraction.z + .001))
@@ -18,7 +23,7 @@ static func starting() -> Dictionary:
 		"max_health": 175.0 + attributes.x * 3.0 + sub[1] * 3.0,
 		"max_mana": 105.0 + attributes.z + sub[7],
 		"attack_power": attributes.x * .8 + attributes.y * .4 + sub[0] * .775 + sub[3] * .5,
-		"armor": 1.0 + attributes.y * .22 + (sub[2] + sub[8]) * .35 + 1.0,
+		"armor": 1.0 + attributes.y * .22 + (sub[2] + sub[8]) * .35 + level,
 		"block_chance": 2.25 + attributes.x * .025 + sub[2] * .125,
 		"dodge_chance": 1.25 + attributes.y * .015 + sub[4] * .1,
 		"crit_chance": 3.675 + attributes.y * .022 + sub[5] * .09,

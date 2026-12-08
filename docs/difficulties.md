@@ -2,7 +2,7 @@
 
 The user explicitly requested all difficulties and modifiers on 2026-12-06 and confirmed that implementation may be deferred, provided it remains a written commitment. **VX, UVX, Champion and Empowered Heartcore already exist in TKoK. Their existence is established, including by the user's experience.** In this document, pending or unfinished always means not yet implemented in our standalone game. These are required future features, not speculative modes or optional stretch goals.
 
-Version0.4.0 retains the **four base difficulties in the Spider practice encounter** and adds a [Normal Broodmother rehearsal](broodmother-prototype.md) with per-attempt VX qualification. The in-game guide retains the remaining required modes. A catalog, guide entry or selection control does not complete a mode's implementation.
+**Updated user direction, 2026-12-07:** regular gameplay first. Complete each boss on Normal, Legendary and Heartcore before moving to the next boss. UVX and Champion follow that work. A separate practice mode is not wanted. Version0.5.0 removes the public arena entry and exposes Normal character progression only; existing other-difficulty saves remain preserved. The older four-difficulty Spider scaling and Broodmother objective code remain internal foundations, not completed campaigns. See [the campaign contract](campaign.md).
 
 ## Source catalog and implementation status
 
@@ -14,19 +14,19 @@ python3 tools/recover_difficulties.py extracted/0965a1268c7559693ea6e5a4fe069d03
 
 | Mode or modifier | Meaning and source | Standalone status |
 | --- | --- | --- |
-| Normal | BVD1, A7O | Playable practice scaling |
-| Legendary | BVD2, A8O | Playable practice scaling |
-| Heartcore | BVD3, A9O | Playable practice scaling; campaign death/revival rules still pending |
-| Nightmare | BVD4, BBO | Playable practice scaling; boss mechanics still pending |
+| Normal | BVD1, A7O | Ordinary combat and saved character growth; full opening route/boss pending |
+| Legendary | BVD2, A8O | Internal scaling fixture; campaign pending |
+| Heartcore | BVD3, A9O | Internal scaling fixture; campaign pending; campaign death/revival rules still pending |
+| Nightmare | BVD4, BBO | Internal scaling fixture; campaign pending; boss mechanics still pending |
 | Champion | BVD3 + bChampionMode, InitChampionMode; selected boss and fixed hero level | Pending boss/build systems; not just a Heartcore multiplier |
 | Empowered Heartcore | BVD3 + UV, BAO; levels2–6 in ShowOptionsDialog | Pending explicit outgoing/incoming damage, reward and World Level rules |
-| VX | Boss-specific optional objectives and rewards | Normal Broodmother practice predicate implemented; campaign loot/records and other encounters pending |
+| VX | Boss-specific optional objectives and rewards | Internal Normal Broodmother predicate implemented; campaign loot/records and other encounters pending |
 | Ultra VX / UVX | Additional Nightmare encounter objectives | Pending phase/kill/arena conditions and reward dispatch |
 | Task VX | bVXQuestGuide; Heartcore story bosses in order, restricted teleports, World Level quest | Pending campaign quest/travel/progression |
 | Empowered Tower | bEmpTower on Nightmare; FinishGameOptions also sets UV/VV | Pending Ommog encounters and World Level eligibility |
 | Pioneer | bPioneer; World Level0 and boss-progress hero-level limits | Pending progression/achievement system |
 | Victorious General | SetupGeneralChallenge: BVD2+bGeneralMode, fresh characters through The Twins VX, separate balance | Pending campaign/challenge-run system |
-| Practice | A9D; unlimited revives, reduced teleport gates, original reward/save restrictions | Prototype has unlimited camp retry; separate campaign reward records pending |
+| Practice | A9D; unlimited revives, reduced teleport gates, original reward/save restrictions | Removed from requested player-facing scope; developer fixtures only |
 | Hero Test | BCO: BVD1+RV; testing/hero setup, no extra options | Pending build/equipment sandbox |
 
 `UV` is **Empowered Heartcore**, not Ultra VX. VX is also an unrelated numeric constant elsewhere in the script; do not identify modes by symbol names alone. Champion and Empowered Heartcore are distinct despite sharing BVD3. The source interface exposes Task VX only in non-Champion Heartcore; empowered levels2–6 only with UV; Empowered Tower only in Nightmare; Pioneer only without UV and without Champion. The ordering of option finalization matters (Tower sets UV afterward). Do not advertise all arbitrary combinations as valid.
@@ -59,12 +59,12 @@ Implementation can follow the core combat, boss and progression dependencies. Ev
 - [ ] **Pioneer.** Implement World Level0 eligibility, progress-dependent hero-level caps, encounter qualification and achievement records.
 - [ ] **Empowered Tower.** Implement Nightmare/Tower eligibility, contextual encounter multipliers, relevant mechanics and rewards once Ommog and advanced progression exist.
 - [ ] **Victorious General.** Implement fresh-character run setup, distinct balance, progression restrictions, The Twins VX completion and achievement/reward accounting.
-- [ ] **Practice and Hero Test.** Add encounter/build preparation, practice retry rules and separate reward/record handling. Ensure neither mode can unintentionally grant campaign/challenge completion.
+- **Practice removed from requested scope (2026-12-07).** Keep internal encounter/build fixtures for regression testing; do not expose them as normal gameplay. Hero Test is deferred behind the requested campaign and modes.
 - [ ] **Cross-mode validation.** Verify allowed combinations from source and play evidence, solo and companion adaptations, save/load without lost objectives or free resets, migration, and Windows execution. Preserve mechanics that create challenge while removing Warcraft lobby/loading-code constraints.
 
-Sequence: core encounter/progression foundation → Broodmother VX/UVX → Champion and Empowered Heartcore → remaining campaign-dependent challenges and expansion to other bosses. Dependencies may change the order, never silently remove a mode from scope.
+Required order: regular opening progression → Broodmother Normal → Broodmother Legendary → Broodmother Heartcore → next boss on those same three difficulties → repeat through the campaign → UVX → Champion. Other requested modes follow their dependencies. Do not advance to the next boss or prioritize isolated UVX/Champion work before the current boss has ordinary campaign support on all three difficulties.
 
-## Playable Spider scaling
+## Source Spider scaling retained
 
 `game/scripts/difficulty_rules.gd` applies K8N's early-zone ordinary-unit path with explicit single-hero inputs BSD=BTD=1. Each L8M/WZN health setter truncates separately: `int(int(75*MV) * (1.3+LAN) * .985 + 5*6.25)`. Normal has no initial scaling setter, equivalently75. The ordinary attack bonus is `(1.3+LAN)*.7*1.6 + 5*.4 + LBN`.
 
@@ -79,10 +79,10 @@ Initializers are59077–59176; K8N is48317–48440. K8N grants abilityA00L at ra
 
 Hero stats, armor13, speed275, windup.5s, interval1.4s and practice rest/retry remain unchanged. Source bonus attack-speed accumulators are still not mapped into native cadence; boss spell scaling (BMN), advanced-zone scaling (K0N), rewards and special-mode mechanics must not be inferred from this Spider formula. Nightmare is intentionally dangerous for this fixed level1 build; this is a selectable combat test, not a balanced full campaign start.
 
-Schema3 stores a stable difficulty ID. Version1 and2 migrate to Normal, preserving identity/location and existing version2 combat resources/victory. Reading never rewrites an old file. Unsupported mode IDs are rejected, not silently mapped to Normal. Continue, camp retry, rest and leash reset rebuild the same enemy profile; a new journey is required to select a different base difficulty in this milestone.
+Schema3 introduced a stable difficulty ID; schema4 preserves it while adding character growth. Only Normal is currently exposed for campaign play; other legacy journeys are preserved until supported. Version1 and2 migrate to Normal, preserving identity/location and existing version2 combat resources/victory. Reading never rewrites an old file. Unsupported mode IDs are rejected, not silently mapped to Normal. Continue, camp retry, rest and leash reset rebuild the same enemy profile; a new journey is required to select a different base difficulty in this milestone.
 
 ## VX / UVX implementation order
 
-The Normal Broodmother rehearsal now has phases, eggs and per-attempt VX state, with no rewards and no campaign-save changes. Next complete encounter effects, campaign integration and reward records; the objective layer alone does not complete VX/UVX. The source help says preserve eggs for VX and hatchlings too for Nightmare Ultra VX. The actual source reward condition is more specific: HLE records ordinary egg deaths; scripted hatching uses suppressed cleanup; Nightmare HME is evaluated at death as `HOE>1 and HLE`; phase2 increments HOE, and a relevant add leaving the arena can set it to-1. See [reward dispatch](rewards-v8e.md). Do not substitute help prose for that full state machine or promise UVX rewards merely for selecting Nightmare.
+The internal Normal Broodmother fixture has phases, eggs and per-attempt VX state, with no rewards and no campaign-save changes. Next complete Normal character/quest/equipment progression, campaign integration and reward records; the objective layer alone does not complete VX/UVX. The source help says preserve eggs for VX and hatchlings too for Nightmare Ultra VX. The actual source reward condition is more specific: HLE records ordinary egg deaths; scripted hatching uses suppressed cleanup; Nightmare HME is evaluated at death as `HOE>1 and HLE`; phase2 increments HOE, and a relevant add leaving the arena can set it to-1. See [reward dispatch](rewards-v8e.md). Do not substitute help prose for that full state machine or promise UVX rewards merely for selecting Nightmare.
 
-Next extend the current Normal objective HUD to full Nightmare mechanics, persist completed records separately from transient encounter attempts, and apply source-defined reward eligibility. Then add Champion boss selection/fixed builds, Empowered Heartcore levels, and campaign-dependent modes. Keep both pure solo and companion play offline; redesign human-count-dependent objectives explicitly rather than deleting the challenge.
+Next integrate the Normal objective HUD into regular campaign progression, persist completed records separately from transient encounter attempts, and apply source-defined reward eligibility. Complete that boss on Legendary and Heartcore before moving on. Nightmare/UVX mechanics and Champion fixed builds follow the requested campaign sequence. Keep both pure solo and companion play offline; redesign human-count-dependent objectives explicitly rather than deleting the challenge.

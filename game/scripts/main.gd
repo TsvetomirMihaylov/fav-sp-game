@@ -3,7 +3,8 @@ extends Node2D
 const SaveStore = preload("res://scripts/save_store.gd")
 const CombatSession = preload("res://scripts/combat_session.gd")
 const Difficulty = preload("res://scripts/difficulty_rules.gd")
-const BroodmotherPractice = preload("res://scripts/broodmother_practice.gd")
+const Progression = preload("res://scripts/progression.gd")
+const Stats = preload("res://scripts/warrior_stats.gd")
 const SPEED := 300.0 # H003 source movement speed; scale/feel not runtime-matched.
 var store := SaveStore.new()
 var state: Dictionary = {}
@@ -18,8 +19,6 @@ var menu_items: VBoxContainer
 var status: Label
 var identity: Label
 var name_input: LineEdit
-var difficulty_input: OptionButton
-var difficulty_preview: Label
 var combat: RefCounted
 var combat_hud: Label
 var actions: HBoxContainer
@@ -45,7 +44,7 @@ func _build_ui() -> void:
 	identity = _label("Offline adventure", 17)
 	identity.position = Vector2(42, 65)
 	ui.add_child(identity)
-	var build_label := _label("COMBAT PROTOTYPE · WARRIOR", 13)
+	var build_label := _label("EARLY CAMPAIGN · WARRIOR", 13)
 	build_label.position = Vector2(810, 36)
 	ui.add_child(build_label)
 	status = _label("", 17)
@@ -55,13 +54,13 @@ func _build_ui() -> void:
 	combat_hud.position = Vector2(42, 635)
 	ui.add_child(combat_hud)
 	actions = HBoxContainer.new()
-	actions.position = Vector2(690, 638)
+	actions.position = Vector2(660, 638)
 	actions.add_theme_constant_override("separation", 10)
 	ui.add_child(actions)
-	for entry in [["Q · Shield Slam", _cast_slam], ["R · Rest", _rest]]:
+	for entry in [["Q · Shield Slam", _cast_slam], ["R · Rest", _rest], ["C · Character", _character_menu]]:
 		var button := Button.new()
 		button.text = entry[0]
-		button.custom_minimum_size = Vector2(205, 38)
+		button.custom_minimum_size = Vector2(160, 38)
 		button.focus_mode = Control.FOCUS_NONE
 		button.pressed.connect(entry[1])
 		actions.add_child(button)
@@ -117,22 +116,12 @@ func _show_title() -> void:
 	var loaded := store.load_game()
 	_button("Continue", _continue_game, not loaded.ok)
 	_button("New Warrior", _create_menu)
-	_button("Broodmother practice", _open_broodmother)
 	_button("Difficulties & challenges", _challenge_guide)
 	_button("Quit", func(): get_tree().quit())
-	status.text = "Spider and Broodmother practice available. Campaign loot and progression are still in development."
+	status.text = "Begin on Normal. Earn XP and gold, develop your Warrior, and save your journey."
 	if not loaded.ok and loaded.get("kind") != "missing":
 		status.text = loaded.error
 	queue_redraw()
-
-func _open_broodmother() -> void:
-	playing = false
-	ui.hide()
-	var practice := BroodmotherPractice.new()
-	practice.finished.connect(func():
-		ui.show()
-		_show_title())
-	add_child(practice)
 
 func _create_menu() -> void:
 	_clear_menu()
@@ -142,16 +131,7 @@ func _create_menu() -> void:
 	name_input.max_length = 32
 	name_input.custom_minimum_size.y = 42
 	menu_items.add_child(name_input)
-	difficulty_input = OptionButton.new()
-	difficulty_input.custom_minimum_size.y = 42
-	for label in Difficulty.LABELS:
-		difficulty_input.add_item(label)
-	menu_items.add_child(difficulty_input)
-	difficulty_preview = _label(Difficulty.preview("normal"), 16)
-	difficulty_preview.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	difficulty_preview.custom_minimum_size = Vector2(364, 65)
-	menu_items.add_child(difficulty_preview)
-	difficulty_input.item_selected.connect(func(index: int): difficulty_preview.text = Difficulty.preview(Difficulty.IDS[index]))
+	menu_items.add_child(_label("Normal · Level 1 · Solo", 18))
 	if FileAccess.file_exists(store.directory.path_join("journey.json")) or FileAccess.file_exists(store.directory.path_join("journey.backup.json")):
 		menu_items.add_child(_label("Starting replaces your current journey.", 16))
 	_button("Begin journey", _begin_game)
@@ -159,7 +139,7 @@ func _create_menu() -> void:
 	name_input.grab_focus()
 
 func _begin_game() -> void:
-	var candidate := SaveStore.new_character(name_input.text, Difficulty.IDS[difficulty_input.selected])
+	var candidate := SaveStore.new_character(name_input.text, "normal")
 	var saved := store.save_game(candidate)
 	if not saved.ok:
 		status.text = saved.error
@@ -171,6 +151,9 @@ func _continue_game() -> void:
 	if not loaded.ok:
 		status.text = loaded.error
 		return
+	if loaded.data.difficulty != "normal":
+		status.text = "This older journey uses %s. Its save is preserved; campaign support is still to come." % Difficulty.title(loaded.data.difficulty)
+		return
 	_enter_game(loaded.data)
 	if loaded.recovered:
 		status.text = "Recovered your previous save."
@@ -178,6 +161,7 @@ func _continue_game() -> void:
 func _enter_game(data: Dictionary) -> void:
 	state = data.duplicate(true)
 	combat = CombatSession.new(-1, state.difficulty)
+	combat.stats = Stats.starting(Progression.level(int(state.progression.xp)), state.progression.allocated)
 	combat.restore(state.combat)
 	floating.clear()
 	accumulator = 0
@@ -187,8 +171,7 @@ func _enter_game(data: Dictionary) -> void:
 	paused = false
 	autosave_elapsed = 0
 	menu.hide()
-	identity.text = "%s  ·  Warrior  ·  Solo · %s · Practice grounds" % [state.hero.name, Difficulty.title(state.difficulty)]
-	status.text = "Click Spider to attack · WASD / ground click to move · Q Slam · R Rest · Esc Pause · F5 Save"
+	status.text = "Click Spider to attack · WASD / ground click to move · Q Slam · R Rest · C Character · Esc Pause · F5 Save"
 	combat_hud.show()
 	actions.show()
 	_update_hud()
@@ -250,6 +233,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_resume_game()
 			else:
 				_pause_game()
+		elif event.keycode == KEY_C and combat.health > 0:
+			_character_menu()
 		elif event.keycode == KEY_F5:
 			_save_game()
 		elif not paused and event.keycode == KEY_Q:
@@ -317,12 +302,17 @@ func _rest() -> void:
 	if not playing or paused:
 		return
 	var error: String = combat.rest(actor)
-	status.text = error if not error.is_empty() else "Rested. Health and mana restored; the Spider is ready again."
+	status.text = error if not error.is_empty() else "Rested. Health and mana restored; enemies have returned to the area."
+	if error.is_empty():
+		_save_game()
 	_update_hud()
 	queue_redraw()
 
 func _drain_events() -> void:
 	for event in combat.events:
+		if event.get("kind") == "spider_killed":
+			_reward_spider()
+			continue
 		if event.target == "world":
 			status.text = event.text
 		else:
@@ -331,8 +321,75 @@ func _drain_events() -> void:
 	combat.events.clear()
 
 func _update_hud() -> void:
+	var level := Progression.level(int(state.progression.xp))
+	identity.text = "%s · Warrior Lv %d · Normal · Gold %d · XP %d%s" % [state.hero.name, level, state.progression.gold, state.progression.xp, " / %d" % Progression.XP_FLOORS[level] if level < Progression.MAX_LEVEL else " (current level cap)"]
 	combat_hud.text = "HP %d / %d    Mana %d / %d    AP %.2f    Armor %.2f" % [combat.health, combat.stats.max_health, combat.mana, combat.stats.max_mana, combat.stats.attack_power, combat.stats.armor]
 	slam_button.text = "Q · Shield Slam · %.1fs" % combat.slam_remaining if combat.slam_remaining > 0 else "Q · Shield Slam · 10 mana"
+
+func _reward_spider() -> void:
+	var old_level := Progression.level(int(state.progression.xp))
+	var reward := Progression.apply_spider_kill(state.progression, combat.rng.randf_range(.8, 1.2))
+	var level := Progression.level(int(state.progression.xp))
+	if level > old_level:
+		combat.stats = Stats.starting(level, state.progression.allocated)
+		combat.health = combat.stats.max_health
+		combat.mana = combat.stats.max_mana
+	var earned := "Spider defeated · +%d XP · +%d gold" % [reward.xp, reward.gold]
+	if level > old_level:
+		earned += " · Level %d! Press C to assign attributes." % level
+	if _save_game():
+		status.text = earned
+
+func _character_menu() -> void:
+	if not playing or combat.health <= 0:
+		return
+	paused = true
+	destination = actor
+	actions.hide()
+	_clear_menu()
+	menu.position = Vector2(320, 130)
+	menu.custom_minimum_size.x = 560
+	var level := Progression.level(int(state.progression.xp))
+	menu_items.add_child(_label("%s · Level %d Warrior" % [state.hero.name, level], 24))
+	menu_items.add_child(_label("Unspent attributes: %d" % Progression.unspent(state.progression), 19))
+	menu_items.add_child(_label("STR %d   AGI %d   INT %d\nHealth %d   Mana %d   Armor %.2f\nAttack power %.2f   Gold %d" % [combat.stats.strength, combat.stats.agility, combat.stats.intellect, combat.stats.max_health, combat.stats.max_mana, combat.stats.armor, combat.stats.attack_power, state.progression.gold], 17))
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	menu_items.add_child(grid)
+	for index in range(9):
+		var button := Button.new()
+		button.text = "%s (%d) +" % [Progression.STAT_NAMES[index], state.progression.allocated[index]]
+		button.tooltip_text = Progression.STAT_HELP[index]
+		button.custom_minimum_size = Vector2(160, 40)
+		button.disabled = Progression.unspent(state.progression) == 0 or not combat.can_save()
+		button.pressed.connect(func(): _allocate_stat(index))
+		grid.add_child(button)
+	menu_items.add_child(_label("Four attribute points per level. Assign outside combat.", 16))
+	_button("Return to game", _resume_game)
+
+func _allocate_stat(index: int) -> void:
+	if index < 0 or index >= 9 or not combat.can_save() or Progression.unspent(state.progression) <= 0:
+		return
+	var candidate := state.duplicate(true)
+	candidate.progression.allocated[index] += 1
+	var next_stats := Stats.starting(Progression.level(int(candidate.progression.xp)), candidate.progression.allocated)
+	candidate.combat = combat.snapshot()
+	candidate.combat.health = minf(next_stats.max_health, combat.health + next_stats.max_health - combat.stats.max_health)
+	candidate.combat.mana = minf(next_stats.max_mana, combat.mana + next_stats.max_mana - combat.stats.max_mana)
+	candidate.location.x = actor.x
+	candidate.location.y = actor.y
+	var saved := store.save_game(candidate)
+	if not saved.ok:
+		status.text = saved.error
+		return
+	state = candidate
+	combat.stats = next_stats
+	combat.restore(state.combat)
+	status.text = "Attribute assigned and journey saved."
+	_update_hud()
+	_character_menu()
 
 func _defeat_menu() -> void:
 	paused = true
@@ -340,7 +397,7 @@ func _defeat_menu() -> void:
 	actions.hide()
 	_clear_menu()
 	menu_items.add_child(_label("Defeated", 30))
-	menu_items.add_child(_label("Practice encounter · no progress lost", 16))
+	menu_items.add_child(_label("Your earned XP, gold and attributes are retained.", 16))
 	_button("Retry from camp", _retry)
 	_button("Return to title", _show_title)
 
@@ -351,7 +408,8 @@ func _retry() -> void:
 	accumulator = 0
 	floating.clear()
 	_resume_game()
-	status.text = "Ready for another attempt. Click the Spider to attack."
+	if _save_game():
+		status.text = "Returned to camp. Your character progress is retained."
 	_update_hud()
 
 func _bounded(point: Vector2) -> Vector2:

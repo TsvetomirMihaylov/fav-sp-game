@@ -1,0 +1,37 @@
+# Campaign foundation — 0.5.0
+
+The user redirected development on 2026-12-07: build regular gameplay, not a separate practice mode. Finish **each boss on Normal, Legendary and Heartcore before moving to the next boss**. UVX and Champion follow that campaign work. The separate Broodmother menu entry is removed. Its encounter code remains a developer fixture for later campaign integration; its temporary Warrior is never a campaign character.
+
+## What the player can do now
+
+Create a level-one Warrior on Normal, fight the opening ordinary Spider, earn XP and gold, rest at camp and assign earned attributes with C. Victories autosave the reward and defeated enemy together. Continue restores resources, growth and the encounter. Each level grants four attribute points. The current implemented growth range ends at level eight; gold and kill counts still increase at that cap. Gold has no spending interface yet.
+
+This is the first persistent character-growth foundation, **not the complete opening campaign or a finished Broodmother progression loop**. The map is still placeholder staging terrain with one ordinary enemy. Quests, gear, shops, the full approach route and campaign boss entry/rewards remain next work. No artificial training build or victory reward is presented as campaign progress.
+
+## Source inputs and explicit standalone choices
+
+- The first eight level floors are `0,30,115,228,369,538,735,961`, from the recovered EMA table in `data/source/v8e/progression.json`. We deliberately adopt this early table for standalone progression. EMA is a save-data lookup, **not a measured Warcraft native XP curve**. Later levels are not implemented by extrapolating it.
+- Spider uses recovered base XP3/gold2, level5. TWP supplies variation in [.8,1.2], the upper-clamped level factor `1+.18*min(3,5-hero_level)`, and truncation after adding .4999. Normal/solo uses OV1 and no party, account, event or bonus multipliers. At level1 and variation1, the award is5XP/2gold; at level8,1XP/2gold before the current XP cap. See `docs/progression-v8e.md` and `docs/slice-units-v8e.md`.
+- Warrior automatic substats are `base + level*growth` for levels1–8, using recovered CWL inputs. Each additional level adds one to the three attribute accumulators, one armor and four allocatable points. Canonical recomputation combines these inputs with allocated substats once; it does not replay native callbacks or saved derived bonuses. The existing explicit armor/attribute conversion choices remain in effect.
+- Level2 with no allocated points yields STR12/AGI4/INT2,250HP and8.78armor. Level1 remains238HP. There is no imported2600HP training loadout or blanket enemy nerf.
+- Standalone level-up refills to the newly computed HP/mana maxima. Allocating a point preserves missing HP/mana while raising maxima; spending is blocked during combat and committed only after a successful save. These are explicit local resource rules, not claims about native event order.
+- Rest currently restores resources and repopulates the single ordinary encounter. Recovery at camp retains earned XP, gold and allocated points. This is a temporary Normal death/recovery rule; it must not be copied into Heartcore or challenge modes. Final source-informed death penalties remain required before those difficulties are exposed.
+
+## Persistence and failure behavior
+
+Schema4 adds `progression: {xp,gold,spider_kills,allocated[9]}`. Level, remaining points and derived stats are rebuilt rather than stored. Validation rejects fractional/negative/nonfinite counters, XP above the implemented cap, wrong allocation lengths and overspending. Valid JSON counts are normalized to integers after validation.
+
+Versions1–3 migrate by adding fresh progression. Prior identity/location/resources/defeated-enemy state and existing version3 difficulty are preserved; earlier practice kills do not produce retroactive XP. Reading does not rewrite files. New characters use Normal. Older non-Normal saves remain intact and Continue explicitly reports that their campaign difficulty is not available yet; it never silently changes their difficulty.
+
+A kill event is produced once, and its XP/gold plus the dead enemy are saved together. Reopening the save cannot reward the same corpse. Rest starts a new encounter. Failed reward saves remain visible, preserve the old disk save and leave the earned in-memory state available to retry saving. Failed attribute saves spend nothing. Existing temporary-write verification, previous valid backup, future-schema protection and save-on-close behavior remain.
+
+User-supplied [item and mechanics references](community-references.md) now support source cross-checking for quests, equipment and boss progression.
+
+## Next implementation order
+
+1. Complete the real opening quests, equipment/build progression, travel and encounter state needed for Broodmother on Normal. Connect the existing boss mechanics to that earned character and implement source-defined rewards/records. Check an actual character can complete the route and boss; do not substitute a training loadout for balance validation.
+2. Complete that same boss and supporting progression on Legendary, then Heartcore, including death/revival and reward consequences.
+3. Repeat for the next boss in the original progression order. Recover names/order from source as the next route is implemented; do not invent a boss list.
+4. After the ordinary boss-by-boss campaign work, implement UVX, then Champion. Keep other requested modes in the later plan. A public practice mode is not required by the user.
+
+`test_progression.gd` checks boundaries, source fixtures, actual combat to level2, persistent rewards, duplicate prevention, attribute spend/rebuild, save failures, legacy migration and invalid data. The ordinary combat/save/difficulty tests remain; the Broodmother fixture tests preserve work for campaign integration.

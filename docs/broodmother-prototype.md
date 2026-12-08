@@ -1,6 +1,6 @@
-# Broodmother practice encounter — version0.4.1
+# Internal Broodmother encounter fixture — mechanics through0.4.1
 
-This milestone adds a playable **Normal-only training encounter**, launched from the title menu. It advances the boss implementation without requiring a campaign character that the game cannot yet build. The separate temporary Warrior, training potions and the added web windup are explicitly provisional. This is not a complete or runtime-matched port of Broodmother, and does not complete the required VX/UVX mode plan.
+**As of0.5.0 this fixture has no public title entry.** The user requested regular gameplay instead of practice mode. Its mechanics are retained for integration into the real campaign; see [campaign priorities](campaign.md). The earlier milestone added a **Normal-only training encounter** for development. It advances the boss implementation without requiring a campaign character that the game cannot yet build. The separate temporary Warrior, training potions and the added web windup are explicitly provisional. This is not a complete or runtime-matched port of Broodmother, and does not complete the required VX/UVX mode plan.
 
 ## Playable behavior
 
