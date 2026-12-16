@@ -11,7 +11,7 @@ One shared engine is intended to support:
 
 ## Current state
 
-The [Godot game](game/README.md) now starts a level-one Warrior on Normal, with ordinary combat, persistent XP/gold, level growth, attribute allocation, pause and local saves. See [the campaign contract](docs/campaign.md) for what is implemented and the explicit standalone rules. The opening route, quests, equipment and campaign boss integration are still unfinished.
+The [Godot game](game/README.md) now starts a level-one Warrior on Normal, with ordinary combat, persistent XP/gold, level growth, attribute allocation, pause and local saves. See [the campaign contract](docs/campaign.md) for what is implemented and the explicit standalone rules. Four opening quests now connect Tol'Calm, Vormur Forest and Vormur Temple, with a Gnoll Fighter, restored portal travel and a persistent journal. See [opening quest evidence and limits](docs/opening-quests-v8e.md). Equipment, the full route and campaign boss integration remain unfinished.
 
 The user requested regular gameplay rather than separate practice modes. The public Broodmother practice entry is removed; its phases, eggs, spells and objective tracking remain internal building blocks. Development now completes **each boss on Normal, Legendary and Heartcore before moving to the next boss**, then UVX and Champion. The [full mode plan](docs/difficulties.md) retains the remaining required modes.
 
@@ -19,7 +19,7 @@ A [repeatable Windows x64 build](docs/windows-build.md) produces an installer an
 
 The user supplied the target map, and its embedded metadata confirms **English Version 8e — 2026/09/01**. All 1,610 enumerated archive entries were extracted and their hashes rechecked. The analysis pipeline decodes legacy objects and SLK/text tables and indexes the 191,441-line JASS script.
 
-The [first mechanical findings](docs/mechanics-v8e.md) cover difficulty scaling, damage processing, Shield Slam, progression discrepancies, and Broodmother's phase schedule. These are source findings, not original-runtime validation. The first gameplay slice remains Warrior plus Broodmother; the current area is a placeholder practice encounter.
+The [first mechanical findings](docs/mechanics-v8e.md) cover difficulty scaling, damage processing, Shield Slam, progression discrepancies, and Broodmother's phase schedule. These are source findings, not original-runtime validation. The first gameplay slice remains Warrior plus Broodmother; the route uses compact placeholder terrain.
 
 Further analysis resolves [Warrior talents, attack power, block, and buff scheduling](docs/warrior-v8e.md), inventories [320 damage callback registration sites](docs/damage-hooks-v8e.md), and adds 73 source-calculated arithmetic fixtures. The [reward study](docs/rewards-v8e.md) now includes four extracted named items and their drop conditions. The [progression study](docs/progression-v8e.md) traces XP, saved-level lookups, and hero-level refreshes. The [unit and growth study](docs/slice-units-v8e.md) recovers Warrior starting substats and growth, plus an ordinary Spider and its regional spawn/scaling path. The [native damage study](docs/native-damage-v8e.md) traces attack interception, deferred health restoration, native-call selection, and local Warrior callback registration order. Forty-two tests now pass. The numerical studies are development tools, not the Windows game.
 

@@ -61,7 +61,10 @@ func _run() -> void:
 	root.add_child(game)
 	await process_frame
 	game.set_process(false)
-	game._enter_game(Store.new_character("Campaign Warrior"))
+	var fixture := Store.new_character("Campaign Warrior")
+	fixture.location.area_id = "prototype_camp"
+	fixture.combat = Store.fresh_combat()
+	game._enter_game(fixture)
 	game.combat.rng.seed = 123
 	# Earn the first level through actual combat, using the player's Q/basic attacks.
 	for encounter in range(10):

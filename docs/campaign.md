@@ -1,12 +1,14 @@
-# Campaign foundation — 0.5.0
+# Campaign foundation — 0.6.0
+
+The [opening quest milestone](opening-quests-v8e.md) adds four playable quests, safe Tol'Calm and Vormur Temple areas, forest combat, a restored portal and a persistent journal. Schema5 preserves old progression and adds quest/area state. The original 0.5.0 foundation below describes the earlier growth rules; the single-area limitation is superseded by this milestone.
 
 The user redirected development on 2026-12-07: build regular gameplay, not a separate practice mode. Finish **each boss on Normal, Legendary and Heartcore before moving to the next boss**. UVX and Champion follow that campaign work. The separate Broodmother menu entry is removed. Its encounter code remains a developer fixture for later campaign integration; its temporary Warrior is never a campaign character.
 
 ## What the player can do now
 
-Create a level-one Warrior on Normal, fight the opening ordinary Spider, earn XP and gold, rest at camp and assign earned attributes with C. Victories autosave the reward and defeated enemy together. Continue restores resources, growth and the encounter. Each level grants four attribute points. The current implemented growth range ends at level eight; gold and kill counts still increase at that cap. Gold has no spending interface yet.
+Create a level-one Warrior in Tol'Calm on Normal. Speak with the Royal Guard and Elder, accept the Temple journey and deliveries, fight the forest Gnoll Fighter to earn levels, reach Vormur Temple, restore its portal and report back for rewards. J opens the journal; C assigns earned attributes. The existing Spider encounter remains at the cave approach.
 
-This is the first persistent character-growth foundation, **not the complete opening campaign or a finished Broodmother progression loop**. The map is still placeholder staging terrain with one ordinary enemy. Quests, gear, shops, the full approach route and campaign boss entry/rewards remain next work. No artificial training build or victory reward is presented as campaign progress.
+This is an opening quest milestone, **not the complete campaign or a finished Broodmother progression loop**. Areas use compact placeholder terrain. Equipment, talents, shops, remaining opening quests and the full cave/boss route are still unfinished. Growth currently ends at level eight; gold has no spending interface yet.
 
 ## Source inputs and explicit standalone choices
 
@@ -15,7 +17,7 @@ This is the first persistent character-growth foundation, **not the complete ope
 - Warrior automatic substats are `base + level*growth` for levels1–8, using recovered CWL inputs. Each additional level adds one to the three attribute accumulators, one armor and four allocatable points. Canonical recomputation combines these inputs with allocated substats once; it does not replay native callbacks or saved derived bonuses. The existing explicit armor/attribute conversion choices remain in effect.
 - Level2 with no allocated points yields STR12/AGI4/INT2,250HP and8.78armor. Level1 remains238HP. There is no imported2600HP training loadout or blanket enemy nerf.
 - Standalone level-up refills to the newly computed HP/mana maxima. Allocating a point preserves missing HP/mana while raising maxima; spending is blocked during combat and committed only after a successful save. These are explicit local resource rules, not claims about native event order.
-- Rest currently restores resources and repopulates the single ordinary encounter. Recovery at camp retains earned XP, gold and allocated points. This is a temporary Normal death/recovery rule; it must not be copied into Heartcore or challenge modes. Final source-informed death penalties remain required before those difficulties are exposed.
+- Rest currently restores resources and repopulates the current area's ordinary encounter. Recovery at camp retains earned XP, gold and allocated points. This is a temporary Normal death/recovery rule; it must not be copied into Heartcore or challenge modes. Final source-informed death penalties remain required before those difficulties are exposed.
 
 ## Persistence and failure behavior
 

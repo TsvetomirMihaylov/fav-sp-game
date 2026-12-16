@@ -26,6 +26,10 @@ func _run() -> void:
 	await process_frame
 	await capture("create")
 	game._begin_game()
+	var fixture: Dictionary = game.state.duplicate(true)
+	fixture.location.area_id = "prototype_camp"
+	fixture.combat = SaveStore.fresh_combat()
+	game._enter_game(fixture)
 	check(game.playing and not game.menu.visible, "create character enters world")
 	game.destination = Vector2(700, 400)
 	for i in range(30):

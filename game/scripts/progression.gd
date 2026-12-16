@@ -34,16 +34,26 @@ static func unspent(data: Dictionary) -> int:
 
 static func spider_reward(hero_level: int, variation: float) -> Dictionary:
 	# U6P base XP3/gold2; TWP level adjustment and positive rounding.
-	var factor := 1.0 + .18 * mini(3, 5 - hero_level)
-	return {"xp": maxi(0, int(3.0 * variation * factor + .4999)),
-		"gold": maxi(0, int(2.0 * variation + .4999))}
+	return ordinary_reward("spider", hero_level, variation)
+
+static func ordinary_reward(enemy: String, hero_level: int, variation: float) -> Dictionary:
+	var enemy_level := 1 if enemy == "gnoll" else 5
+	var base_xp := 2.0 if enemy == "gnoll" else 3.0
+	var base_gold := 1.0 if enemy == "gnoll" else 2.0
+	var factor := 1.0 + .18 * mini(3, enemy_level - hero_level)
+	return {"xp": maxi(0, int(base_xp * variation * factor + .4999)),
+		"gold": maxi(0, int(base_gold * variation + .4999))}
 
 static func apply_spider_kill(data: Dictionary, variation: float) -> Dictionary:
-	var reward := spider_reward(level(int(data.xp)), variation)
+	return apply_kill(data, "spider", variation)
+
+static func apply_kill(data: Dictionary, enemy: String, variation: float) -> Dictionary:
+	var reward := ordinary_reward(enemy, level(int(data.xp)), variation)
 	reward.xp = mini(reward.xp, XP_FLOORS[MAX_LEVEL - 1] - int(data.xp))
 	data.xp += reward.xp
 	data.gold = mini(MAX_GOLD, int(data.gold) + reward.gold)
-	data.spider_kills = mini(MAX_GOLD, int(data.spider_kills) + 1)
+	if enemy == "spider":
+		data.spider_kills = mini(MAX_GOLD, int(data.spider_kills) + 1)
 	return reward
 
 static func valid(data: Variant) -> bool:

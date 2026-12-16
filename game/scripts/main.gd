@@ -1,5 +1,6 @@
 extends Node2D
 
+const Campaign = preload("res://scripts/campaign.gd")
 const SaveStore = preload("res://scripts/save_store.gd")
 const CombatSession = preload("res://scripts/combat_session.gd")
 const Difficulty = preload("res://scripts/difficulty_rules.gd")
@@ -25,6 +26,9 @@ var actions: HBoxContainer
 var slam_button: Button
 var accumulator := 0.0
 var floating: Array[Dictionary] = []
+var pending_object := ""
+var active_object := ""
+var area_label: Label
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
@@ -50,17 +54,20 @@ func _build_ui() -> void:
 	status = _label("", 17)
 	status.position = Vector2(42, 687)
 	ui.add_child(status)
+	area_label = _label("", 17)
+	area_label.position = Vector2(56, 122)
+	ui.add_child(area_label)
 	combat_hud = _label("", 17)
 	combat_hud.position = Vector2(42, 635)
 	ui.add_child(combat_hud)
 	actions = HBoxContainer.new()
-	actions.position = Vector2(660, 638)
+	actions.position = Vector2(610, 638)
 	actions.add_theme_constant_override("separation", 10)
 	ui.add_child(actions)
-	for entry in [["Q · Shield Slam", _cast_slam], ["R · Rest", _rest], ["C · Character", _character_menu]]:
+	for entry in [["Q · Shield Slam", _cast_slam], ["R · Rest", _rest], ["C · Character", _character_menu], ["J · Journal", _journal_menu]]:
 		var button := Button.new()
 		button.text = entry[0]
-		button.custom_minimum_size = Vector2(160, 38)
+		button.custom_minimum_size = Vector2(132, 38)
 		button.focus_mode = Control.FOCUS_NONE
 		button.pressed.connect(entry[1])
 		actions.add_child(button)
@@ -110,6 +117,7 @@ func _show_title() -> void:
 	paused = false
 	identity.text = "Offline adventure"
 	combat_hud.hide()
+	area_label.hide()
 	actions.hide()
 	_clear_menu()
 	menu_items.add_child(_label("Your journey", 30))
@@ -160,10 +168,12 @@ func _continue_game() -> void:
 
 func _enter_game(data: Dictionary) -> void:
 	state = data.duplicate(true)
-	combat = CombatSession.new(-1, state.difficulty)
+	combat = CombatSession.new(-1, state.difficulty, Campaign.enemy(state.location.area_id))
 	combat.stats = Stats.starting(Progression.level(int(state.progression.xp)), state.progression.allocated)
 	combat.restore(state.combat)
 	floating.clear()
+	pending_object = ""
+	active_object = ""
 	accumulator = 0
 	actor = Vector2(state.location.x, state.location.y)
 	destination = actor
@@ -171,7 +181,9 @@ func _enter_game(data: Dictionary) -> void:
 	paused = false
 	autosave_elapsed = 0
 	menu.hide()
-	status.text = "Click Spider to attack · WASD / ground click to move · Q Slam · R Rest · C Character · Esc Pause · F5 Save"
+	status.text = "Click people or exits to interact · E Interact · J Journal · C Character · Q Slam · R Rest · Esc Pause"
+	area_label.text = Campaign.area_name(state.location.area_id)
+	area_label.show()
 	combat_hud.show()
 	actions.show()
 	_update_hud()
@@ -214,6 +226,7 @@ func _save_game() -> bool:
 	state.location.x = actor.x
 	state.location.y = actor.y
 	state.combat = combat.snapshot()
+	_sync_encounter(state)
 	var result := store.save_game(state)
 	status.text = "Journey saved." if result.ok else result.error
 	return result.ok
@@ -235,6 +248,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				_pause_game()
 		elif event.keycode == KEY_C and combat.health > 0:
 			_character_menu()
+		elif event.keycode == KEY_J and combat.health > 0:
+			_journal_menu()
+		elif not paused and event.keycode == KEY_E:
+			_interact_nearest()
 		elif event.keycode == KEY_F5:
 			_save_game()
 		elif not paused and event.keycode == KEY_Q:
@@ -247,6 +264,13 @@ func _unhandled_input(event: InputEvent) -> void:
 func _command_click(point: Vector2) -> void:
 	if combat.health <= 0:
 		return
+	pending_object = ""
+	for entry in Campaign.objects(state.location.area_id):
+		if point.distance_to(entry[2]) <= 35:
+			combat.cancel_attack()
+			pending_object = entry[0]
+			destination = entry[2]
+			return
 	if point.distance_to(combat.spider_position) <= 35 and combat.spider_health > 0:
 		combat.select_spider()
 	else:
@@ -268,6 +292,7 @@ func _tick(delta: float) -> void:
 		float(Input.is_physical_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT)) - float(Input.is_physical_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT)),
 		float(Input.is_physical_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN)) - float(Input.is_physical_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)))
 	if direction != Vector2.ZERO:
+		pending_object = ""
 		combat.cancel_attack()
 		actor = _bounded(actor + direction.normalized() * SPEED * delta)
 		destination = actor
@@ -278,6 +303,10 @@ func _tick(delta: float) -> void:
 		actor = actor.move_toward(destination, SPEED * delta)
 	combat.step(delta, actor)
 	_drain_events()
+	if not pending_object.is_empty() and actor.distance_to(destination) <= 80:
+		var object := pending_object
+		pending_object = ""
+		_interact(object)
 	for entry in floating:
 		entry.life -= delta
 	floating = floating.filter(func(entry): return entry.life > 0)
@@ -310,7 +339,7 @@ func _rest() -> void:
 
 func _drain_events() -> void:
 	for event in combat.events:
-		if event.get("kind") == "spider_killed":
+		if event.get("kind") == "enemy_killed":
 			_reward_spider()
 			continue
 		if event.target == "world":
@@ -328,17 +357,125 @@ func _update_hud() -> void:
 
 func _reward_spider() -> void:
 	var old_level := Progression.level(int(state.progression.xp))
-	var reward := Progression.apply_spider_kill(state.progression, combat.rng.randf_range(.8, 1.2))
+	var reward := Progression.apply_kill(state.progression, combat.enemy_id, combat.rng.randf_range(.8, 1.2))
 	var level := Progression.level(int(state.progression.xp))
 	if level > old_level:
 		combat.stats = Stats.starting(level, state.progression.allocated)
 		combat.health = combat.stats.max_health
 		combat.mana = combat.stats.max_mana
-	var earned := "Spider defeated · +%d XP · +%d gold" % [reward.xp, reward.gold]
+	var earned := "%s defeated · +%d XP · +%d gold" % [combat.enemy_name, reward.xp, reward.gold]
 	if level > old_level:
 		earned += " · Level %d! Press C to assign attributes." % level
 	if _save_game():
 		status.text = earned
+
+func _sync_encounter(data: Dictionary) -> void:
+	if data.location.area_id in Campaign.ENCOUNTERS:
+		data.campaign.defeated[data.location.area_id] = data.combat.spider_defeated
+
+func _candidate() -> Dictionary:
+	var candidate := state.duplicate(true)
+	candidate.location.x = actor.x
+	candidate.location.y = actor.y
+	candidate.combat = combat.snapshot()
+	_sync_encounter(candidate)
+	return candidate
+
+func _interact_nearest() -> void:
+	var nearest := ""
+	var distance := 81.0
+	for entry in Campaign.objects(state.location.area_id):
+		if actor.distance_to(entry[2]) < distance:
+			distance = actor.distance_to(entry[2])
+			nearest = entry[0]
+	if nearest.is_empty():
+		status.text = "Move closer to a person or road exit, then press E."
+	else:
+		_interact(nearest)
+
+func _interact(object: String) -> void:
+	if not playing or combat.health <= 0:
+		return
+	if not combat.can_save():
+		status.text = "Finish the fight or escape before talking or traveling."
+		return
+	for entry in Campaign.objects(state.location.area_id):
+		if entry[0] != object or actor.distance_to(entry[2]) > 80:
+			continue
+		active_object = object
+		paused = true
+		destination = actor
+		actions.hide()
+		_clear_menu()
+		menu_items.add_child(_label(entry[1], 26))
+		var description := _label(Campaign.description(state, object), 18)
+		description.custom_minimum_size.x = 364
+		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		menu_items.add_child(description)
+		for option in Campaign.options(state, object):
+			_button(option[1], func(): _campaign_action(option[0]))
+		_button("Return to game", _resume_game)
+		return
+
+func _campaign_action(action: String) -> void:
+	if not playing or not combat.can_save():
+		return
+	var allowed := false
+	for entry in Campaign.objects(state.location.area_id):
+		if entry[0] == active_object and actor.distance_to(entry[2]) <= 80:
+			allowed = Campaign.options(state, active_object).any(func(option): return option[0] == action)
+	if not allowed:
+		return
+	var candidate := _candidate()
+	var message := ""
+	var object := active_object
+	var traveling := action.begins_with("travel_")
+	if traveling:
+		var next_area := action.trim_prefix("travel_")
+		candidate.location = {"area_id": next_area, "x": 270.0, "y": 380.0}
+		candidate.combat.spider_defeated = candidate.campaign.defeated.get(next_area, true)
+		message = "Arrived: " + Campaign.area_name(next_area)
+		if next_area == "vormur_temple" and candidate.campaign.quests.temple in [1, 2]:
+			candidate.campaign.quests.temple = 2
+			var arrival := Campaign.claim(candidate, "temple")
+			message += " · " + (arrival.text if arrival.ok else arrival.error)
+	else:
+		var result := Campaign.apply(candidate, action)
+		if not result.ok:
+			status.text = result.error
+			return
+		message = result.text
+	var next_level := Progression.level(int(candidate.progression.xp))
+	if next_level > Progression.level(int(state.progression.xp)):
+		var next_stats := Stats.starting(next_level, candidate.progression.allocated)
+		candidate.combat.health = next_stats.max_health
+		candidate.combat.mana = next_stats.max_mana
+		message += " · Level %d! Press C to assign attributes." % next_level
+	var saved := store.save_game(candidate)
+	if not saved.ok:
+		status.text = saved.error
+		return
+	_enter_game(candidate)
+	status.text = message
+	if not traveling:
+		_interact(object)
+
+func _journal_menu() -> void:
+	if not playing or combat.health <= 0:
+		return
+	paused = true
+	destination = actor
+	pending_object = ""
+	actions.hide()
+	_clear_menu()
+	menu.position = Vector2(285, 155)
+	menu.custom_minimum_size.x = 630
+	menu_items.add_child(_label("Quest journal", 28))
+	var journal := _label(Campaign.journal(state), 18)
+	journal.custom_minimum_size.x = 574
+	journal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	menu_items.add_child(journal)
+	_button("Return to game", _resume_game)
 
 func _character_menu() -> void:
 	if not playing or combat.health <= 0:
@@ -376,6 +513,7 @@ func _allocate_stat(index: int) -> void:
 	candidate.progression.allocated[index] += 1
 	var next_stats := Stats.starting(Progression.level(int(candidate.progression.xp)), candidate.progression.allocated)
 	candidate.combat = combat.snapshot()
+	_sync_encounter(candidate)
 	candidate.combat.health = minf(next_stats.max_health, combat.health + next_stats.max_health - combat.stats.max_health)
 	candidate.combat.mana = minf(next_stats.max_mana, combat.mana + next_stats.max_mana - combat.stats.max_mana)
 	candidate.location.x = actor.x
@@ -442,7 +580,13 @@ func _draw() -> void:
 	draw_circle(Vector2(230, 340), 17, Color("b0753f"))
 	draw_circle(Vector2(230, 340), 9, Color("e2b767"))
 	if playing:
-		_draw_spider()
+		for entry in Campaign.objects(state.location.area_id):
+			var point: Vector2 = entry[2]
+			draw_circle(point, 19, Color("627e83") if entry[0] in ["home", "forest", "temple", "cave"] else Color("aa9560"))
+			draw_arc(point, 23, 0, TAU, 24, Color("d9c58f"), 2)
+			draw_string(ThemeDB.fallback_font, point + Vector2(-72, -31), entry[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("e4dfcd"))
+		if combat.enemy_id != "none":
+			_draw_spider()
 		if actor.distance_to(destination) > 5:
 			draw_arc(destination, 10, 0, TAU, 24, Color("bba46f"), 2)
 		draw_ellipse_shadow(actor + Vector2(0, 16))
@@ -472,7 +616,10 @@ func _draw_spider() -> void:
 	if combat.spider_windup > 0:
 		draw_circle(p, CombatSession.SPIDER_RANGE, Color(1, .45, .15, .12))
 		draw_arc(p, CombatSession.SPIDER_RANGE, 0, TAU, 48, Color("d58c4d"), 2)
-	for side in [-1, 1]:
+	if combat.enemy_id == "gnoll":
+		draw_circle(p, 20, Color("ad805c"))
+		draw_line(p + Vector2(15, 4), p + Vector2(35, -22), Color("a0a9a5"), 7)
+	for side in ([-1, 1] if combat.enemy_id == "spider" else []):
 		for leg in range(4):
 			var joint := p + Vector2(side * 28, (leg - 1.5) * 12)
 			draw_polyline(PackedVector2Array([p, joint, joint + Vector2(side * 7, 12)]), Color("967b65"), 3, true)
@@ -480,7 +627,7 @@ func _draw_spider() -> void:
 	draw_circle(p + Vector2(-7, -5), 3, Color("f3b774"))
 	draw_circle(p + Vector2(7, -5), 3, Color("f3b774"))
 	_draw_bar(p + Vector2(-35, -39), 70, combat.spider_health / combat.spider_max_health, Color("ca8060"))
-	draw_string(ThemeDB.fallback_font, p + Vector2(-55, -49), "Spider · %d HP" % combat.spider_health, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("e4dfcd"))
+	draw_string(ThemeDB.fallback_font, p + Vector2(-55, -49), "%s · %d HP" % [combat.enemy_name, combat.spider_health], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("e4dfcd"))
 
 func draw_ellipse_shadow(center: Vector2) -> void:
 	draw_set_transform(center, 0, Vector2(1.0, 0.45))

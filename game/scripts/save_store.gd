@@ -1,11 +1,12 @@
 extends RefCounted
 ## Standalone state only. Never replay Warcraft's load-time derived-stat mutations.
 
-const VERSION := 4
+const VERSION := 5
+const Campaign = preload("res://scripts/campaign.gd")
 const Progression = preload("res://scripts/progression.gd")
 const Stats = preload("res://scripts/warrior_stats.gd")
 const Difficulty = preload("res://scripts/difficulty_rules.gd")
-const AREA := "prototype_camp"
+const AREA := "tol_calm"
 const BOUNDS := Rect2(80, 160, 1040, 440)
 var directory: String
 
@@ -19,7 +20,9 @@ static func new_character(hero_name: String, difficulty: String = "normal") -> D
 		"mode": "solo",
 		"difficulty": difficulty,
 		"location": {"area_id": AREA, "x": 270.0, "y": 380.0},
-		"combat": fresh_combat(),
+		"combat": {"health": Stats.starting().max_health, "mana": Stats.starting().max_mana,
+			"slam_remaining": 0.0, "spider_defeated": true},
+		"campaign": Campaign.fresh(),
 		"progression": Progression.fresh(),
 	}
 
@@ -29,14 +32,18 @@ static func fresh_combat() -> Dictionary:
 		"slam_remaining": 0.0, "spider_defeated": false}
 
 static func migrate(data: Variant) -> Variant:
-	if data is Dictionary and _number(data.get("schema_version")) and (data.schema_version == 1 or data.schema_version == 2 or data.schema_version == 3):
+	if data is Dictionary and _number(data.get("schema_version")) and (data.schema_version == 1 or data.schema_version == 2 or data.schema_version == 3 or data.schema_version == 4):
 		var upgraded: Dictionary = data.duplicate(true)
 		upgraded.schema_version = VERSION
 		if data.schema_version < 3:
 			upgraded.difficulty = "normal"
 		if data.schema_version == 1:
 			upgraded.combat = fresh_combat()
-		upgraded.progression = Progression.fresh()
+		if data.schema_version < 4:
+			upgraded.progression = Progression.fresh()
+		upgraded.campaign = Campaign.fresh()
+		if upgraded.get("combat") is Dictionary and upgraded.combat.get("spider_defeated") is bool:
+			upgraded.campaign.defeated.prototype_camp = upgraded.combat.spider_defeated
 		return upgraded
 	return data
 
@@ -55,7 +62,7 @@ static func validate(data: Variant) -> String:
 		return "This character is not supported by this build."
 	if not Difficulty.valid(data.get("difficulty")):
 		return "This journey's difficulty is not supported by this build."
-	if place.get("area_id") != AREA or not _number(place.get("x")) or not _number(place.get("y")):
+	if not place.get("area_id") in Campaign.AREAS or not _number(place.get("x")) or not _number(place.get("y")):
 		return "Saved location is invalid."
 	if not BOUNDS.has_point(Vector2(place.x, place.y)):
 		return "Saved position is outside the area."
@@ -64,6 +71,13 @@ static func validate(data: Variant) -> String:
 	var combat: Dictionary = data.combat
 	if not Progression.valid(data.get("progression")):
 		return "Saved character progression is invalid."
+	if not Campaign.valid(data.get("campaign")):
+		return "Saved quest or area state is invalid."
+	if place.area_id in Campaign.ENCOUNTERS:
+		if data.campaign.defeated[place.area_id] != combat.get("spider_defeated"):
+			return "Saved encounter state does not match the area."
+	elif combat.get("spider_defeated") != true:
+		return "A safe area cannot contain an active enemy."
 	var stats := Stats.starting(Progression.level(int(data.progression.xp)), data.progression.allocated)
 	for key in ["health", "mana", "slam_remaining"]:
 		if not _number(combat.get(key)) or combat[key] < 0:
@@ -103,6 +117,8 @@ func _read(path: String) -> Dictionary:
 		data.progression[key] = int(data.progression[key])
 	for i in range(9):
 		data.progression.allocated[i] = int(data.progression.allocated[i])
+	for id in Campaign.QUESTS:
+		data.campaign.quests[id] = int(data.campaign.quests[id])
 	return {"ok": true, "data": data, "recovered": false}
 
 func load_game() -> Dictionary:

@@ -19,13 +19,16 @@ static func title(id: String) -> String:
 	return LABELS[index] if index >= 0 else "Unknown difficulty"
 
 static func spider(id: String) -> Dictionary:
+	return ordinary(id, 75.0, 5)
+
+static func ordinary(id: String, base_health: float, enemy_level: int) -> Dictionary:
 	assert(valid(id), "Unsupported difficulty")
 	var index := IDS.find(id)
 	# One solo hero. Preserve L8M/WZN integer health at both source setters.
 	var scale: float = 1.3 + SCALE_ADDITIONS[index]
-	var scaled_base := int(75.0 * HEALTH_MULTIPLIERS[index])
-	return {"max_health": float(int(scaled_base * scale * .985 + 5.0 * 6.25)),
-		"damage_bonus": scale * .7 * 1.6 + 5.0 * .4 + DAMAGE_ADDITIONS[index],
+	var scaled_base := int(base_health * HEALTH_MULTIPLIERS[index])
+	return {"max_health": float(int(scaled_base * scale * .985 + enemy_level * 6.25)),
+		"damage_bonus": scale * .7 * 1.6 + enemy_level * .4 + DAMAGE_ADDITIONS[index],
 		"enrage": ENRAGE[index]}
 
 static func preview(id: String) -> String:
@@ -34,7 +37,7 @@ static func preview(id: String) -> String:
 		(8.0 + enemy.damage_bonus) * enemy.enrage, (10.0 + enemy.damage_bonus) * enemy.enrage]
 
 const GUIDE := """CURRENT CAMPAIGN BUILD
-Create a level-one Warrior on Normal. Ordinary victories grant saved XP and gold. Level-ups grant four attribute points; press C to develop your character outside combat. The opening route, quests, equipment and campaign bosses are still being built.
+Create a level-one Warrior on Normal. Ordinary victories grant saved XP and gold. Level-ups grant four attribute points; press C to develop your character outside combat. Four opening quests connect Tol'Calm and Vormur Temple. Press J for your journal. Equipment, the full route and campaign bosses are still being built.
 
 DEVELOPMENT ORDER
 Complete each boss on Normal, then Legendary, then Heartcore before moving to the next boss. Broodmother comes first. UVX and Champion follow after that boss-by-boss campaign work.

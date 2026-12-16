@@ -1,0 +1,309 @@
+{
+  "map_sha256": "0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a",
+  "source_sha256": {
+    "war3map.j": "3f379c87d5964dc204349f4ca170105c5bb9fa3c62fb5ea90272c0dd06b9e920",
+    "Units/UnitBalance.slk": "ff1a626cc8b9d04352b6f12ef77dfe336ff436561f972cd56763c82b122fc027",
+    "Units/UnitWeapons.slk": "da98eaf6c53576cbba7095ce141de52ed0283011b92199f1d01b7d7efd9d0971",
+    "Units/UnitData.slk": "75ceee093e007d23583eed51da844c3d7ddf94ec8502191ab0bf392f698f0353",
+    "Units/UnitAbilities.slk": "978675f729a8cc87a2d59a30da5604557202adc4293a95d68ff34b9371cb4ad3"
+  },
+  "status": "Source declarations; standalone route geometry and quest UI are adaptations.",
+  "quests": [
+    {
+      "source_id": 1,
+      "name": "Village Elder",
+      "level": 1,
+      "giver": "P4C",
+      "accept_callback": "BVO",
+      "declaration_line": 59369,
+      "base_xp": 37,
+      "base_gold": 30,
+      "claim_factor": 0.4
+    },
+    {
+      "source_id": 2,
+      "name": "Vormur Temple",
+      "level": 2,
+      "giver": "R3C",
+      "accept_callback": "BWO",
+      "declaration_line": 59375,
+      "base_xp": 40,
+      "base_gold": 39,
+      "claim_factor": 0.4
+    },
+    {
+      "source_id": 3,
+      "name": "Restoring the Portal",
+      "level": 2,
+      "giver": "QXC",
+      "accept_callback": "BXO",
+      "declaration_line": 59380,
+      "base_xp": 40,
+      "base_gold": 39,
+      "claim_factor": 1
+    },
+    {
+      "source_id": 6,
+      "name": "First Class Mail",
+      "level": 2,
+      "giver": "RCC",
+      "accept_callback": "B0O",
+      "declaration_line": 59398,
+      "base_xp": 40,
+      "base_gold": 39,
+      "claim_factor": 1
+    }
+  ],
+  "functions": {
+    "BLO": {
+      "line": 59288,
+      "end_line": 59311
+    },
+    "DQO": {
+      "line": 59720,
+      "end_line": 59756
+    },
+    "DRO": {
+      "line": 59757,
+      "end_line": 59816
+    },
+    "GetLevelScale": {
+      "line": 12087,
+      "end_line": 12118
+    },
+    "BVO": {
+      "line": 90393,
+      "end_line": 90396
+    },
+    "BWO": {
+      "line": 90401,
+      "end_line": 90411
+    },
+    "BXO": {
+      "line": 90397,
+      "end_line": 90400
+    },
+    "B0O": {
+      "line": 90422,
+      "end_line": 90425
+    },
+    "VBQ": {
+      "line": 113350,
+      "end_line": 113378
+    },
+    "VEQ": {
+      "line": 113382,
+      "end_line": 113401
+    },
+    "VHQ": {
+      "line": 113405,
+      "end_line": 113436
+    },
+    "VJQ": {
+      "line": 113437,
+      "end_line": 113453
+    }
+  },
+  "gnoll_fighter": {
+    "UnitBalance": {
+      "source": "Units/UnitBalance.slk",
+      "row": 857,
+      "line_start": 23961,
+      "line_end": 23992,
+      "fields": {
+        "unitBalanceID": "n005",
+        "level": 1,
+        "type": "undead",
+        "goldcost": 105,
+        "goldRep": 105,
+        "fused": 1,
+        "bountydice": 1,
+        "bountysides": 3,
+        "bountyplus": 3,
+        "stockMax": 1,
+        "stockRegen": 60,
+        "stockStart": 440,
+        "HP": 40,
+        "regenHP": 0.5,
+        "regenType": "always",
+        "manaN": 50,
+        "mana0": 50,
+        "regenMana": 1,
+        "def": 11,
+        "defUp": 2,
+        "defType": "large",
+        "spd": 275,
+        "bldtm": 20,
+        "reptm": 20,
+        "sight": 1400,
+        "nsight": 800,
+        "Primary": "_",
+        "upgrades": "_",
+        "tilesets": "L,F,W",
+        "preventPlace": "_",
+        "requirePlace": "_",
+        "collision": 24
+      },
+      "field_lines": {
+        "unitBalanceID": 23961,
+        "level": 23962,
+        "type": 23963,
+        "goldcost": 23964,
+        "goldRep": 23965,
+        "fused": 23966,
+        "bountydice": 23967,
+        "bountysides": 23968,
+        "bountyplus": 23969,
+        "stockMax": 23970,
+        "stockRegen": 23971,
+        "stockStart": 23972,
+        "HP": 23973,
+        "regenHP": 23974,
+        "regenType": 23975,
+        "manaN": 23976,
+        "mana0": 23977,
+        "regenMana": 23978,
+        "def": 23979,
+        "defUp": 23980,
+        "defType": 23981,
+        "spd": 23982,
+        "bldtm": 23983,
+        "reptm": 23984,
+        "sight": 23985,
+        "nsight": 23986,
+        "Primary": 23987,
+        "upgrades": 23988,
+        "tilesets": 23989,
+        "preventPlace": 23990,
+        "requirePlace": 23991,
+        "collision": 23992
+      }
+    },
+    "UnitWeapons": {
+      "source": "Units/UnitWeapons.slk",
+      "row": 857,
+      "line_start": 23758,
+      "line_end": 23786,
+      "fields": {
+        "unitWeapID": "n005",
+        "weapsOn": 1,
+        "acquire": 600,
+        "castpt": 0.5,
+        "castbsw": 0.51,
+        "launchZ": 60,
+        "impactZ": 60,
+        "weapType1": "MetalMediumBash",
+        "targs1": "enemies",
+        "showUI1": 1,
+        "rangeN1": 100,
+        "RngBuff1": 250,
+        "atkType1": "normal",
+        "weapTp1": "normal",
+        "cool1": 1.45,
+        "dice1": 1,
+        "sides1": 2,
+        "dmgplus1": 3,
+        "dmgpt1": 0.3,
+        "backSw1": 0.3,
+        "splashTargs1": "_",
+        "targCount1": 1,
+        "weapType2": "_",
+        "targs2": "_",
+        "showUI2": 1,
+        "atkType2": "normal",
+        "weapTp2": "_",
+        "splashTargs2": "_",
+        "targCount2": 1
+      },
+      "field_lines": {
+        "unitWeapID": 23758,
+        "weapsOn": 23759,
+        "acquire": 23760,
+        "castpt": 23761,
+        "castbsw": 23762,
+        "launchZ": 23763,
+        "impactZ": 23764,
+        "weapType1": 23765,
+        "targs1": 23766,
+        "showUI1": 23767,
+        "rangeN1": 23768,
+        "RngBuff1": 23769,
+        "atkType1": 23770,
+        "weapTp1": 23771,
+        "cool1": 23772,
+        "dice1": 23773,
+        "sides1": 23774,
+        "dmgplus1": 23775,
+        "dmgpt1": 23776,
+        "backSw1": 23777,
+        "splashTargs1": 23778,
+        "targCount1": 23779,
+        "weapType2": 23780,
+        "targs2": 23781,
+        "showUI2": 23782,
+        "atkType2": 23783,
+        "weapTp2": 23784,
+        "splashTargs2": 23785,
+        "targCount2": 23786
+      }
+    },
+    "UnitData": {
+      "source": "Units/UnitData.slk",
+      "row": 857,
+      "line_start": 12514,
+      "line_end": 12529,
+      "fields": {
+        "unitID": "n005",
+        "race": "creeps",
+        "prio": 1,
+        "deathType": 3,
+        "death": 3,
+        "canSleep": 1,
+        "cargoSize": 1,
+        "movetp": "foot",
+        "turnRate": 0.5,
+        "propWin": 60,
+        "formation": 2,
+        "targType": "ground",
+        "pathTex": "_",
+        "points": 100,
+        "buffType": "_",
+        "canFlee": 1
+      },
+      "field_lines": {
+        "unitID": 12514,
+        "race": 12515,
+        "prio": 12516,
+        "deathType": 12517,
+        "death": 12518,
+        "canSleep": 12519,
+        "cargoSize": 12520,
+        "movetp": 12521,
+        "turnRate": 12522,
+        "propWin": 12523,
+        "formation": 12524,
+        "targType": 12525,
+        "pathTex": 12526,
+        "points": 12527,
+        "buffType": 12528,
+        "canFlee": 12529
+      }
+    },
+    "UnitAbilities": {
+      "source": "Units/UnitAbilities.slk",
+      "row": 857,
+      "line_start": 2749,
+      "line_end": 2751,
+      "fields": {
+        "unitAbilID": "n005",
+        "auto": "_",
+        "abilList": "_"
+      },
+      "field_lines": {
+        "unitAbilID": 2749,
+        "auto": 2750,
+        "abilList": 2751
+      }
+    }
+  }
+}
