@@ -1,0 +1,1491 @@
+{
+  "map_sha256": "0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a",
+  "script_sha256": "3f379c87d5964dc204349f4ca170105c5bb9fa3c62fb5ea90272c0dd06b9e920",
+  "scope": "BUO literal quest declarations and GetBossName index, not exhaustive gameplay or route order",
+  "quests": [
+    {
+      "source_id": 1,
+      "name": "Village Elder",
+      "level": 1,
+      "giver_symbol": "P4C",
+      "required_flag": true,
+      "declaration_line": 59369,
+      "accept_callback": "BVO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "BVO": {
+          "line": 90393,
+          "end_line": 90396
+        }
+      }
+    },
+    {
+      "source_id": 2,
+      "name": "Vormur Temple",
+      "level": 2,
+      "giver_symbol": "R3C",
+      "required_flag": true,
+      "declaration_line": 59375,
+      "accept_callback": "BWO",
+      "initial_offer": false,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [
+        {
+          "function": "VBQ",
+          "line": 113362
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "BWO": {
+          "line": 90401,
+          "end_line": 90411
+        }
+      }
+    },
+    {
+      "source_id": 3,
+      "name": "Restoring the Portal",
+      "level": 2,
+      "giver_symbol": "QXC",
+      "required_flag": true,
+      "declaration_line": 59380,
+      "accept_callback": "BXO",
+      "initial_offer": false,
+      "reward_callback": null,
+      "granted_item_rawcode": "I01L",
+      "offer_call_sites": [
+        {
+          "function": "BWO",
+          "line": 90408
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "BXO": {
+          "line": 90397,
+          "end_line": 90400
+        }
+      }
+    },
+    {
+      "source_id": 4,
+      "name": "The Gnoll Threat",
+      "level": 3,
+      "giver_symbol": "SSC",
+      "required_flag": false,
+      "declaration_line": 59385,
+      "accept_callback": "BYO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "BYO": {
+          "line": 90412,
+          "end_line": 90415
+        }
+      }
+    },
+    {
+      "source_id": 5,
+      "name": "Save My Baby!",
+      "level": 3,
+      "giver_symbol": "QJC",
+      "required_flag": false,
+      "declaration_line": 59393,
+      "accept_callback": "BZO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "BZO": {
+          "line": 90416,
+          "end_line": 90421
+        }
+      }
+    },
+    {
+      "source_id": 6,
+      "name": "First Class Mail",
+      "level": 2,
+      "giver_symbol": "RCC",
+      "required_flag": false,
+      "declaration_line": 59398,
+      "accept_callback": "B0O",
+      "initial_offer": false,
+      "reward_callback": null,
+      "granted_item_rawcode": "I01O",
+      "offer_call_sites": [
+        {
+          "function": "BWO",
+          "line": 90409
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "B0O": {
+          "line": 90422,
+          "end_line": 90425
+        }
+      }
+    },
+    {
+      "source_id": 7,
+      "name": "Wanted: Razzick",
+      "level": 4,
+      "giver_symbol": "QPC",
+      "required_flag": false,
+      "declaration_line": 59403,
+      "accept_callback": "B1O",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "B1O": {
+          "line": 90426,
+          "end_line": 90436
+        }
+      }
+    },
+    {
+      "source_id": 8,
+      "name": "Medicinal Purposes",
+      "level": 3,
+      "giver_symbol": "TFC",
+      "required_flag": false,
+      "declaration_line": 59408,
+      "accept_callback": "B2O",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "B2O": {
+          "line": 90437,
+          "end_line": 90446
+        }
+      }
+    },
+    {
+      "source_id": 9,
+      "name": "Knock Knock",
+      "level": 2,
+      "giver_symbol": "R8C",
+      "required_flag": false,
+      "declaration_line": 59413,
+      "accept_callback": "B3O",
+      "initial_offer": false,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [
+        {
+          "function": "BWO",
+          "line": 90410
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "B3O": {
+          "line": 90447,
+          "end_line": 90451
+        }
+      }
+    },
+    {
+      "source_id": 10,
+      "name": "My Expensive Equipment!",
+      "level": 6,
+      "giver_symbol": "QLC",
+      "required_flag": false,
+      "declaration_line": 59417,
+      "accept_callback": "B4O",
+      "initial_offer": false,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [
+        {
+          "function": "B7O",
+          "line": 90469
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "B4O": {
+          "line": 90452,
+          "end_line": 90456
+        }
+      }
+    },
+    {
+      "source_id": 11,
+      "name": "Eggtastic",
+      "level": 6,
+      "giver_symbol": "QHC",
+      "required_flag": false,
+      "declaration_line": 59421,
+      "accept_callback": "B5O",
+      "initial_offer": false,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [
+        {
+          "function": "B7O",
+          "line": 90471
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "B5O": {
+          "line": 90457,
+          "end_line": 90465
+        }
+      }
+    },
+    {
+      "source_id": 12,
+      "name": "Proving Your Worth",
+      "level": 8,
+      "giver_symbol": "PZC",
+      "required_flag": true,
+      "declaration_line": 59425,
+      "accept_callback": "B7O",
+      "initial_offer": false,
+      "reward_callback": "B6O",
+      "granted_item_rawcode": "I01P",
+      "offer_call_sites": [
+        {
+          "function": "VHQ",
+          "line": 113418
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "B7O": {
+          "line": 90466,
+          "end_line": 90478
+        },
+        "B6O": {
+          "line": 63683,
+          "end_line": 63685
+        }
+      }
+    },
+    {
+      "source_id": 13,
+      "name": "Tol'Calm Cave Infestation",
+      "level": 7,
+      "giver_symbol": "QGC",
+      "required_flag": false,
+      "declaration_line": 59431,
+      "accept_callback": "B8O",
+      "initial_offer": false,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [
+        {
+          "function": "B7O",
+          "line": 90473
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "B8O": {
+          "line": 90479,
+          "end_line": 90482
+        }
+      }
+    },
+    {
+      "source_id": 14,
+      "name": "Radiation Poisoning",
+      "level": 6,
+      "giver_symbol": "QMC",
+      "required_flag": false,
+      "declaration_line": 59439,
+      "accept_callback": "B9O",
+      "initial_offer": false,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [
+        {
+          "function": "B7O",
+          "line": 90474
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "B9O": {
+          "line": 90483,
+          "end_line": 90488
+        }
+      }
+    },
+    {
+      "source_id": 15,
+      "name": "Wanted: Krix",
+      "level": 6,
+      "giver_symbol": "STC",
+      "required_flag": false,
+      "declaration_line": 59443,
+      "accept_callback": "CAO",
+      "initial_offer": false,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [
+        {
+          "function": "B7O",
+          "line": 90476
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CAO": {
+          "line": 90489,
+          "end_line": 90498
+        }
+      }
+    },
+    {
+      "source_id": 16,
+      "name": "Vormur Gardens",
+      "level": 7,
+      "giver_symbol": "PYC",
+      "required_flag": true,
+      "declaration_line": 59447,
+      "accept_callback": "CBO",
+      "initial_offer": false,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [
+        {
+          "function": "WAR",
+          "line": 132092
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CBO": {
+          "line": 90499,
+          "end_line": 90503
+        }
+      }
+    },
+    {
+      "source_id": 17,
+      "name": "Spirits Gone Wild",
+      "level": 10,
+      "giver_symbol": "O7C",
+      "required_flag": false,
+      "declaration_line": 59452,
+      "accept_callback": "CCO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CCO": {
+          "line": 90504,
+          "end_line": 90507
+        }
+      }
+    },
+    {
+      "source_id": 18,
+      "name": "The Vormur Corruption",
+      "level": 12,
+      "giver_symbol": "O9C",
+      "required_flag": true,
+      "declaration_line": 59460,
+      "accept_callback": "CDO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CDO": {
+          "line": 90508,
+          "end_line": 90515
+        }
+      }
+    },
+    {
+      "source_id": 19,
+      "name": "Books of Value",
+      "level": 12,
+      "giver_symbol": "PDC",
+      "required_flag": false,
+      "declaration_line": 59465,
+      "accept_callback": "CEO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CEO": {
+          "line": 90516,
+          "end_line": 90523
+        }
+      }
+    },
+    {
+      "source_id": 20,
+      "name": "Unexplained Evil",
+      "level": 12,
+      "giver_symbol": "O8C",
+      "required_flag": false,
+      "declaration_line": 59470,
+      "accept_callback": "CFO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CFO": {
+          "line": 90524,
+          "end_line": 90527
+        }
+      }
+    },
+    {
+      "source_id": 21,
+      "name": "The Betrayal",
+      "level": 13,
+      "giver_symbol": "PEC",
+      "required_flag": true,
+      "declaration_line": 59476,
+      "accept_callback": "CGO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CGO": {
+          "line": 90528,
+          "end_line": 90535
+        }
+      }
+    },
+    {
+      "source_id": 22,
+      "name": "Beyond Our Gates",
+      "level": 13,
+      "giver_symbol": "RZC",
+      "required_flag": true,
+      "declaration_line": 59481,
+      "accept_callback": "CHO",
+      "initial_offer": false,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [
+        {
+          "function": "AAS",
+          "line": 133876
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CHO": {
+          "line": 90536,
+          "end_line": 90541
+        }
+      }
+    },
+    {
+      "source_id": 23,
+      "name": "Naga? Here?!",
+      "level": 15,
+      "giver_symbol": "UHC",
+      "required_flag": false,
+      "declaration_line": 59486,
+      "accept_callback": "CIO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CIO": {
+          "line": 90542,
+          "end_line": 90550
+        }
+      }
+    },
+    {
+      "source_id": 24,
+      "name": "Infected Scorpions",
+      "level": 15,
+      "giver_symbol": "UFC",
+      "required_flag": false,
+      "declaration_line": 59491,
+      "accept_callback": "CJO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CJO": {
+          "line": 90551,
+          "end_line": 90554
+        }
+      }
+    },
+    {
+      "source_id": 25,
+      "name": "Infected Coyotes",
+      "level": 15,
+      "giver_symbol": "OQC",
+      "required_flag": false,
+      "declaration_line": 59496,
+      "accept_callback": "CKO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CKO": {
+          "line": 90555,
+          "end_line": 90558
+        }
+      }
+    },
+    {
+      "source_id": 26,
+      "name": "It's Centaur Season",
+      "level": 16,
+      "giver_symbol": "T8C",
+      "required_flag": false,
+      "declaration_line": 59501,
+      "accept_callback": "CLO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CLO": {
+          "line": 90559,
+          "end_line": 90562
+        }
+      }
+    },
+    {
+      "source_id": 27,
+      "name": "Missing Caravan",
+      "level": 15,
+      "giver_symbol": "UGC",
+      "required_flag": true,
+      "declaration_line": 59508,
+      "accept_callback": "CMO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CMO": {
+          "line": 90563,
+          "end_line": 90575
+        }
+      }
+    },
+    {
+      "source_id": 28,
+      "name": "Desert Oasis",
+      "level": 15,
+      "giver_symbol": "T0C",
+      "required_flag": false,
+      "declaration_line": 59514,
+      "accept_callback": "CNO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CNO": {
+          "line": 90639,
+          "end_line": 90644
+        }
+      }
+    },
+    {
+      "source_id": 29,
+      "name": "Centaur Lords",
+      "level": 16,
+      "giver_symbol": "OPC",
+      "required_flag": true,
+      "declaration_line": 59519,
+      "accept_callback": "COO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "COO": {
+          "line": 90576,
+          "end_line": 90638
+        }
+      }
+    },
+    {
+      "source_id": 30,
+      "name": "They're Coming Right At Us!",
+      "level": 16,
+      "giver_symbol": "T1C",
+      "required_flag": true,
+      "declaration_line": 59524,
+      "accept_callback": "CPO",
+      "initial_offer": false,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [
+        {
+          "function": "WJQ",
+          "line": 114319
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CPO": {
+          "line": 90645,
+          "end_line": 90649
+        }
+      }
+    },
+    {
+      "source_id": 31,
+      "name": "The Investigation",
+      "level": 6,
+      "giver_symbol": "OJC",
+      "required_flag": false,
+      "declaration_line": 59528,
+      "accept_callback": "CQO",
+      "initial_offer": false,
+      "reward_callback": null,
+      "granted_item_rawcode": "I05F",
+      "offer_call_sites": [
+        {
+          "function": "T5P",
+          "line": 95070
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CQO": {
+          "line": 90650,
+          "end_line": 90654
+        }
+      }
+    },
+    {
+      "source_id": 32,
+      "name": "Detoxification",
+      "level": 7,
+      "giver_symbol": "OGC",
+      "required_flag": false,
+      "declaration_line": 59533,
+      "accept_callback": "CRO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CRO": {
+          "line": 90655,
+          "end_line": 90659
+        }
+      }
+    },
+    {
+      "source_id": 33,
+      "name": "Put Them To Rest",
+      "level": 11,
+      "giver_symbol": "N6C",
+      "required_flag": false,
+      "declaration_line": 59538,
+      "accept_callback": "CSO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": "I05K",
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CSO": {
+          "line": 90660,
+          "end_line": 90664
+        }
+      }
+    },
+    {
+      "source_id": 34,
+      "name": "Save the Fallen",
+      "level": 10,
+      "giver_symbol": "O6C",
+      "required_flag": false,
+      "declaration_line": 59544,
+      "accept_callback": "CTO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": "I05L",
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CTO": {
+          "line": 90665,
+          "end_line": 90668
+        }
+      }
+    },
+    {
+      "source_id": 35,
+      "name": "The Valley of Trials",
+      "level": 18,
+      "giver_symbol": "VJC",
+      "required_flag": true,
+      "declaration_line": 59550,
+      "accept_callback": "CUO",
+      "initial_offer": false,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [
+        {
+          "function": "WUQ",
+          "line": 114406
+        },
+        {
+          "function": "XRQ",
+          "line": 114995
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CUO": {
+          "line": 90669,
+          "end_line": 90672
+        }
+      }
+    },
+    {
+      "source_id": 36,
+      "name": "Temple of Sanctity",
+      "level": 18,
+      "giver_symbol": "N2C",
+      "required_flag": true,
+      "declaration_line": 59554,
+      "accept_callback": "CVO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CVO": {
+          "line": 90673,
+          "end_line": 90676
+        }
+      }
+    },
+    {
+      "source_id": 37,
+      "name": "Corruption of the Tomb",
+      "level": 21,
+      "giver_symbol": "NHC",
+      "required_flag": true,
+      "declaration_line": 59559,
+      "accept_callback": "CWO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": "I01E",
+      "offer_call_sites": [
+        {
+          "function": "USP",
+          "line": 95349
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CWO": {
+          "line": 90677,
+          "end_line": 90680
+        }
+      }
+    },
+    {
+      "source_id": 38,
+      "name": "Our Beloved Father",
+      "level": 27,
+      "giver_symbol": "M0C",
+      "required_flag": true,
+      "declaration_line": 59565,
+      "accept_callback": "CXO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CXO": {
+          "line": 90681,
+          "end_line": 90684
+        }
+      }
+    },
+    {
+      "source_id": 39,
+      "name": "Shamanistic Magic",
+      "level": 26,
+      "giver_symbol": "MYC",
+      "required_flag": false,
+      "declaration_line": 59570,
+      "accept_callback": "CZO",
+      "initial_offer": true,
+      "reward_callback": "CYO",
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "CZO": {
+          "line": 90685,
+          "end_line": 90696
+        },
+        "CYO": {
+          "line": 63700,
+          "end_line": 63702
+        }
+      }
+    },
+    {
+      "source_id": 40,
+      "name": "Avnos: The Lord of Fire",
+      "level": 25,
+      "giver_symbol": "SEC",
+      "required_flag": true,
+      "declaration_line": 59576,
+      "accept_callback": "C0O",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "C0O": {
+          "line": 90697,
+          "end_line": 90700
+        }
+      }
+    },
+    {
+      "source_id": 41,
+      "name": "Karnos: The Lord of Frost",
+      "level": 25,
+      "giver_symbol": "SGC",
+      "required_flag": true,
+      "declaration_line": 59581,
+      "accept_callback": "C1O",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "C1O": {
+          "line": 90701,
+          "end_line": 90704
+        }
+      }
+    },
+    {
+      "source_id": 42,
+      "name": "And The Next Problem Is...",
+      "level": 27,
+      "giver_symbol": "TZC",
+      "required_flag": true,
+      "declaration_line": 59586,
+      "accept_callback": "C2O",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "C2O": {
+          "line": 90705,
+          "end_line": 90724
+        }
+      }
+    },
+    {
+      "source_id": 43,
+      "name": "Revenge",
+      "level": 28,
+      "giver_symbol": "VKC",
+      "required_flag": true,
+      "declaration_line": 59591,
+      "accept_callback": "C3O",
+      "initial_offer": false,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [
+        {
+          "function": "O1S",
+          "line": 143442
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "C3O": {
+          "line": 90725,
+          "end_line": 90729
+        }
+      }
+    },
+    {
+      "source_id": 44,
+      "name": "Blood From a Stone",
+      "level": 30,
+      "giver_symbol": "MTC",
+      "required_flag": true,
+      "declaration_line": 59595,
+      "accept_callback": "C4O",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": "I02L",
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "C4O": {
+          "line": 90730,
+          "end_line": 90734
+        }
+      }
+    },
+    {
+      "source_id": 45,
+      "name": "Defeating the Guardians",
+      "level": 30,
+      "giver_symbol": "MVC",
+      "required_flag": true,
+      "declaration_line": 59602,
+      "accept_callback": "C6O",
+      "initial_offer": false,
+      "reward_callback": "C5O",
+      "granted_item_rawcode": "I0C1",
+      "offer_call_sites": [
+        {
+          "function": "DXR",
+          "line": 119480
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "C6O": {
+          "line": 90735,
+          "end_line": 90739
+        },
+        "C5O": {
+          "line": 63703,
+          "end_line": 63705
+        }
+      }
+    },
+    {
+      "source_id": 46,
+      "name": "Savage Killers",
+      "level": 30,
+      "giver_symbol": "MSC",
+      "required_flag": false,
+      "declaration_line": 59609,
+      "accept_callback": "C8O",
+      "initial_offer": false,
+      "reward_callback": "C7O",
+      "granted_item_rawcode": null,
+      "offer_call_sites": [
+        {
+          "function": "DXR",
+          "line": 119497
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "C8O": {
+          "line": 90740,
+          "end_line": 90743
+        },
+        "C7O": {
+          "line": 63706,
+          "end_line": 63708
+        }
+      }
+    },
+    {
+      "source_id": 47,
+      "name": "Traversing The Depths",
+      "level": 31,
+      "giver_symbol": "MUC",
+      "required_flag": true,
+      "declaration_line": 59616,
+      "accept_callback": "C9O",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "C9O": {
+          "line": 90744,
+          "end_line": 90747
+        }
+      }
+    },
+    {
+      "source_id": 48,
+      "name": "The Twins",
+      "level": 39,
+      "giver_symbol": "MAC",
+      "required_flag": true,
+      "declaration_line": 59621,
+      "accept_callback": "DAO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "DAO": {
+          "line": 90748,
+          "end_line": 90754
+        }
+      }
+    },
+    {
+      "source_id": 49,
+      "name": "Treasure Hunt",
+      "level": 31,
+      "giver_symbol": "L0C",
+      "required_flag": false,
+      "declaration_line": 59627,
+      "accept_callback": "DCO",
+      "initial_offer": true,
+      "reward_callback": "DBO",
+      "granted_item_rawcode": "I0DJ",
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "DCO": {
+          "line": 90776,
+          "end_line": 90778
+        },
+        "DBO": {
+          "line": 63715,
+          "end_line": 63726
+        }
+      }
+    },
+    {
+      "source_id": 50,
+      "name": "Training Grounds",
+      "level": 3,
+      "giver_symbol": "LVC",
+      "required_flag": false,
+      "declaration_line": 59637,
+      "accept_callback": "DEO",
+      "initial_offer": false,
+      "reward_callback": "DDO",
+      "granted_item_rawcode": null,
+      "offer_call_sites": [
+        {
+          "function": "VHQ",
+          "line": 113421
+        }
+      ],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "DEO": {
+          "line": 90779,
+          "end_line": 90782
+        },
+        "DDO": {
+          "line": 63712,
+          "end_line": 63714
+        }
+      }
+    },
+    {
+      "source_id": 51,
+      "name": "Burning Road",
+      "level": 31,
+      "giver_symbol": "LUC",
+      "required_flag": true,
+      "declaration_line": 59643,
+      "accept_callback": "qInit_WayTooHot",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {}
+    },
+    {
+      "source_id": 52,
+      "name": "西方和东方",
+      "level": 34,
+      "giver_symbol": "MJC",
+      "required_flag": true,
+      "declaration_line": 59648,
+      "accept_callback": "qInit_",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {}
+    },
+    {
+      "source_id": 53,
+      "name": "Dragons, Merchants, and Eggs",
+      "level": 33,
+      "giver_symbol": "L3C",
+      "required_flag": false,
+      "declaration_line": 59652,
+      "accept_callback": "DFO",
+      "initial_offer": false,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "DFO": {
+          "line": 90788,
+          "end_line": 90792
+        }
+      }
+    },
+    {
+      "source_id": 54,
+      "name": "The Lost Soul",
+      "level": 34,
+      "giver_symbol": "QRC",
+      "required_flag": true,
+      "declaration_line": 59656,
+      "accept_callback": "DGO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "DGO": {
+          "line": 90755,
+          "end_line": 90758
+        }
+      }
+    },
+    {
+      "source_id": 55,
+      "name": "The Restless Soul",
+      "level": 35,
+      "giver_symbol": "PPC",
+      "required_flag": true,
+      "declaration_line": 59661,
+      "accept_callback": "DHO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "DHO": {
+          "line": 90759,
+          "end_line": 90762
+        }
+      }
+    },
+    {
+      "source_id": 56,
+      "name": "Meat Wagon",
+      "level": 33,
+      "giver_symbol": "PJC",
+      "required_flag": true,
+      "declaration_line": 59667,
+      "accept_callback": "DIO",
+      "initial_offer": true,
+      "reward_callback": "DJO",
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "DIO": {
+          "line": 90763,
+          "end_line": 90775
+        },
+        "DJO": {
+          "line": 63727,
+          "end_line": 63730
+        }
+      }
+    },
+    {
+      "source_id": 57,
+      "name": "Opening The Path",
+      "level": 37,
+      "giver_symbol": "XUC",
+      "required_flag": true,
+      "declaration_line": 59674,
+      "accept_callback": "DKO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "DKO": {
+          "line": 90793,
+          "end_line": 90797
+        }
+      }
+    },
+    {
+      "source_id": 58,
+      "name": "With Magic",
+      "level": 45,
+      "giver_symbol": "XVC",
+      "required_flag": true,
+      "declaration_line": 59681,
+      "accept_callback": "DLO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "DLO": {
+          "line": 90798,
+          "end_line": 90801
+        }
+      }
+    },
+    {
+      "source_id": 59,
+      "name": "The East Road",
+      "level": 42,
+      "giver_symbol": "XWC",
+      "required_flag": true,
+      "declaration_line": 59687,
+      "accept_callback": "DMO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "DMO": {
+          "line": 90802,
+          "end_line": 90822
+        }
+      }
+    },
+    {
+      "source_id": 60,
+      "name": "A Simple Task",
+      "level": 45,
+      "giver_symbol": "XXC",
+      "required_flag": false,
+      "declaration_line": 59693,
+      "accept_callback": "DNO",
+      "initial_offer": true,
+      "reward_callback": null,
+      "granted_item_rawcode": null,
+      "offer_call_sites": [],
+      "dependencies_status": "not inferred from declarations",
+      "callbacks": {
+        "DNO": {
+          "line": 90823,
+          "end_line": 90827
+        }
+      }
+    }
+  ],
+  "bosses": [
+    {
+      "source_id": 0,
+      "name": "Broodmother",
+      "dispatch_line": 11860,
+      "name_line": 39719,
+      "route_order": null,
+      "classification": "unreviewed"
+    },
+    {
+      "source_id": 1,
+      "name": "Narith",
+      "dispatch_line": 11862,
+      "name_line": 39726,
+      "route_order": null,
+      "classification": "unreviewed"
+    },
+    {
+      "source_id": 2,
+      "name": "Sand Golem",
+      "dispatch_line": 11864,
+      "name_line": 39750,
+      "route_order": null,
+      "classification": "unreviewed"
+    },
+    {
+      "source_id": 3,
+      "name": "Lord Naztar",
+      "dispatch_line": 11866,
+      "name_line": 40038,
+      "route_order": null,
+      "classification": "unreviewed"
+    },
+    {
+      "source_id": 4,
+      "name": "Karrix",
+      "dispatch_line": 11868,
+      "name_line": 39766,
+      "route_order": null,
+      "classification": "unreviewed"
+    },
+    {
+      "source_id": 5,
+      "name": "Avnos",
+      "dispatch_line": 11870,
+      "name_line": 39774,
+      "route_order": null,
+      "classification": "unreviewed"
+    },
+    {
+      "source_id": 6,
+      "name": "Karnos",
+      "dispatch_line": 11872,
+      "name_line": 39782,
+      "route_order": null,
+      "classification": "unreviewed"
+    },
+    {
+      "source_id": 7,
+      "name": "Karavnos",
+      "dispatch_line": 11874,
+      "name_line": 39790,
+      "route_order": null,
+      "classification": "unreviewed"
+    },
+    {
+      "source_id": 8,
+      "name": "Muarki",
+      "dispatch_line": 11876,
+      "name_line": 39809,
+      "route_order": null,
+      "classification": "unreviewed"
+    },
+    {
+      "source_id": 9,
+      "name": "Vjaier",
+      "dispatch_line": 11878,
+      "name_line": 39831,
+      "route_order": null,
+      "classification": "unreviewed"
+    },
+    {
+      "source_id": 10,
+      "name": "Crueltis",
+      "dispatch_line": 11880,
+      "name_line": 39849,
+      "route_order": null,
+      "classification": "unreviewed"
+    },
+    {
+      "source_id": 11,
+      "name": "Tal'navi",
+      "dispatch_line": 11882,
+      "name_line": 39874,
+      "route_order": null,
+      "classification": "unreviewed"
+    },
+    {
+      "source_id": 12,
+      "name": "M'Karsa",
+      "dispatch_line": 11884,
+      "name_line": 39888,
+      "route_order": null,
+      "classification": "unreviewed"
+    },
+    {
+      "source_id": 13,
+      "name": "Ancient Hydra",
+      "dispatch_line": 11886,
+      "name_line": 39899,
+      "route_order": null,
+      "classification": "unreviewed"
+    },
+    {
+      "source_id": 14,
+      "name": "Ortakna",
+      "dispatch_line": 11888,
+      "name_line": 39918,
+      "route_order": null,
+      "classification": "unreviewed"
+    },
+    {
+      "source_id": 15,
+      "name": "Crypt Fiend",
+      "dispatch_line": 11890,
+      "name_line": 40067,
+      "route_order": null,
+      "classification": "unreviewed"
+    },
+    {
+      "source_id": 16,
+      "name": "Ghoul",
+      "dispatch_line": 11892,
+      "name_line": 40111,
+      "route_order": null,
+      "classification": "unreviewed"
+    },
+    {
+      "source_id": 17,
+      "name": "Zanatath",
+      "dispatch_line": 11894,
+      "name_line": 11894,
+      "route_order": null,
+      "classification": "unreviewed"
+    },
+    {
+      "source_id": 18,
+      "name": "The Twins",
+      "dispatch_line": 11896,
+      "name_line": 11896,
+      "route_order": null,
+      "classification": "unreviewed"
+    },
+    {
+      "source_id": 19,
+      "name": "Talus",
+      "dispatch_line": 11898,
+      "name_line": 11898,
+      "route_order": null,
+      "classification": "unreviewed"
+    }
+  ]
+}

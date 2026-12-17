@@ -86,7 +86,7 @@ Produce reviewed machine-readable catalogs (stable IDs and provenance) for: sele
 
 Trace source quest activation, completion/reward callbacks, travel/key gates, story progress counters and boss-death dispatch. Cross-check community references and user recollection; do not use Pioneer level caps as ordinary recommended levels or boss ID order as travel order.
 
-Create `docs/content-coverage.md` plus appropriate `data/source/v8e` catalogs. Each row has classification, dependencies, N/L/HC applicability, solo adaptation needs, evidence state, implementation/test status and task owner (Codex/user QA). Identify content absent from GetBossName, including towers, side encounters and post-story activities.
+Initial inventory and opening graph now exist in [content-coverage.md](content-coverage.md); the remaining P01 checklist there is active. Create/extend the ledger plus appropriate `data/source/v8e` catalogs. Each row has classification, dependencies, N/L/HC applicability, solo adaptation needs, evidence state, implementation/test status and task owner (Codex/user QA). Identify content absent from GetBossName, including towers, side encounters and post-story activities.
 
 Exit: first-boss progression prerequisites and legal pre-boss gear/skills are known or explicitly adapted; later route order is source-backed; all discovered content is tracked. If a necessary early named encounter conflicts with the user's Broodmother-first instruction, show that dependency and resolve its treatment with the user rather than quietly changing the order.
 
@@ -308,7 +308,7 @@ QA reports should include build version, Windows version, character/difficulty, 
 |---|---|---|
 |Planning audit and user scope decisions|complete|This plan; Warrior first, pure solo first, user memory/QA available|
 |P00 baseline stabilization|complete|Verified0.7 milestone, action-bar fix, current docs and installer|
-|P01 dependency/coverage inventory|active|Detailed opening graph and whole-game coverage catalog|
+|P01 dependency/coverage inventory|active|[Coverage ledger](content-coverage.md):60 quest declarations/20 boss IDs cataloged; opening graph recorded; build inputs and later dependencies pending|
 |P02 shared contracts|not started|Canonical combat/character/encounter interface|
 |P03 pre-boss build/economy|not started|Earned skills, inventory, lawful gear and consumables|
 |P04 opening route/run persistence|not started|Complete route and coherent run rules|
