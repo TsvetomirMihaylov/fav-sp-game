@@ -4,6 +4,8 @@ Current implementation scope: the user authorized removing Warcraft-specific lim
 
 Updated 2026-12-02. Target: **TKoK 3.5.15 English Version 8e**. The user-supplied map has been acquired, extracted, and indexed. Phase 1 remains active; there is no playable standalone build or original-runtime comparison yet.
 
+**Historical report:** the following status and original work order date from2026-12-02 and are superseded by the [completion plan](COMPLETION_PLAN.md). Its source catalogs remain useful; engine-emulation gates and claims that no build exists are not current instructions.
+
 ## Evidence identity
 
 All locations below refer to the unchanged archive with SHA-256 `0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a`. Text line numbers are one-based; binary offsets are zero-based. Files are local under `extracted/<hash>/raw/`. Acquisition and version verification are recorded in [source acquisition](source-acquisition.md); reproduction commands and decoder limits are in [tooling](tooling.md).

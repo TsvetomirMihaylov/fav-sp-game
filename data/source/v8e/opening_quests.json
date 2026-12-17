@@ -52,6 +52,39 @@
       "base_xp": 40,
       "base_gold": 39,
       "claim_factor": 1
+    },
+    {
+      "source_id": 8,
+      "name": "Medicinal Purposes",
+      "level": 3,
+      "giver": "TFC",
+      "accept_callback": "B2O",
+      "declaration_line": 59408,
+      "base_xp": 42,
+      "base_gold": 49,
+      "claim_factor": 1
+    },
+    {
+      "source_id": 11,
+      "name": "Eggtastic",
+      "level": 6,
+      "giver": "QHC",
+      "accept_callback": "B5O",
+      "declaration_line": 59421,
+      "base_xp": 50,
+      "base_gold": 78,
+      "claim_factor": 1
+    },
+    {
+      "source_id": 12,
+      "name": "Proving Your Worth",
+      "level": 8,
+      "giver": "PZC",
+      "accept_callback": "B7O",
+      "declaration_line": 59425,
+      "base_xp": 55,
+      "base_gold": 97,
+      "claim_factor": 1
     }
   ],
   "functions": {
@@ -102,6 +135,26 @@
     "VJQ": {
       "line": 113437,
       "end_line": 113453
+    },
+    "B2O": {
+      "line": 90437,
+      "end_line": 90446
+    },
+    "B5O": {
+      "line": 90457,
+      "end_line": 90465
+    },
+    "B7O": {
+      "line": 90466,
+      "end_line": 90478
+    },
+    "VLQ": {
+      "line": 113454,
+      "end_line": 113475
+    },
+    "VVQ": {
+      "line": 113638,
+      "end_line": 113659
     }
   },
   "gnoll_fighter": {

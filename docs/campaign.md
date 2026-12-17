@@ -1,4 +1,6 @@
-# Campaign foundation — 0.6.0
+# Campaign foundation — 0.7.0
+
+The [collection quest milestone](gathering-v8e.md) adds herb/egg pickups, partial deliveries, source level-gated rewards and cave access after accepting Proving Your Worth. Schema6 preserves earlier progress.
 
 The [opening quest milestone](opening-quests-v8e.md) adds four playable quests, safe Tol'Calm and Vormur Temple areas, forest combat, a restored portal and a persistent journal. Schema5 preserves old progression and adds quest/area state. The original 0.5.0 foundation below describes the earlier growth rules; the single-area limitation is superseded by this milestone.
 

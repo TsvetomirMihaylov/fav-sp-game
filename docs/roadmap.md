@@ -1,12 +1,14 @@
 # Development roadmap
 
+**Current execution authority:** [Completion plan](COMPLETION_PLAN.md), agreed scope2026-12-17. Warrior first, pure solo first, then other classes and companions. The sections below retain historical milestones; use the completion plan task register for current work.
+
 Updated direction, 2026-12-05: [standalone adaptations](standalone-decisions.md) are authorized. Build the offline prototype while resolving gameplay dependencies. Warcraft save codes, lobby behavior and native damage-event quirks are reference material, not implementation gates.
 
 ## Current priority — regular campaign
 
 User decision, 2026-12-07: **complete each boss on Normal, then Legendary, then Heartcore before moving to the next boss**. Start with Broodmother and its real opening quests, character growth, gear and travel. UVX and Champion come after this boss-by-boss campaign work. A separate player-facing practice mode is not wanted; encounter test fixtures are development tools only.
 
-Version0.5.0 removes the separate practice entry and begins persistent Normal character progression: ordinary kills grant XP/gold, levels grant attribute points, and growth is saved with the encounter. The full route, quests, equipment and campaign Broodmother integration are unfinished. See [the campaign contract and next actions](campaign.md) and [the user-supplied community references](community-references.md). Do not prioritize more isolated arena features ahead of those dependencies.
+Version0.7.0 adds collection quests and saved partial deliveries; 0.6.0 added the four opening quests and travel. Version0.5.0 removes the separate practice entry and begins persistent Normal character progression: ordinary kills grant XP/gold, levels grant attribute points, and growth is saved with the encounter. The full route, quests, equipment and campaign Broodmother integration are unfinished. See [the campaign contract and next actions](campaign.md) and [the user-supplied community references](community-references.md). Do not prioritize more isolated arena features ahead of those dependencies.
 
 ## Phase 1 — Reverse engineering
 
@@ -24,7 +26,7 @@ The internal Broodmother encounter fixture implements timed phases, eggs/adds, h
 
 Add the chosen source area, class/build, enemies, boss, equipment/loot, XP, and progression. Compare encounter behavior and gameplay feel with the original. Package a Windows installer and validate it on a separate clean Windows machine/VM without development tools. Maintain a runnable build and document incomplete fidelity rather than filling gaps with invented systems.
 
-**Required future modes, confirmed by the user2026-12-06:** VX, UVX, Champion and Empowered Heartcore already exist in TKoK and must be implemented in the standalone game. Their implementation may wait for encounter/build/progression dependencies; it is not optional. Also retain Task VX, Pioneer, Empowered Tower, Victorious General, Practice and Hero Test. The [mode implementation checklist](difficulties.md#required-implementation-plan) defines the work and completion checks. Follow the per-boss Normal → Legendary → Heartcore order first, then UVX and Champion. Empowered Heartcore and other requested modes remain later required work. A guide entry or selector does not satisfy this milestone.
+**Required future modes, confirmed by the user2026-12-06:** VX, UVX, Champion and Empowered Heartcore already exist in TKoK and must be implemented in the standalone game. Their implementation may wait for encounter/build/progression dependencies; it is not optional. Also retain Task VX, Pioneer, Empowered Tower, Victorious General and Hero Test. Public Practice was removed from scope on2026-12-07; internal fixtures remain. The [mode implementation checklist](difficulties.md#required-implementation-plan) defines the work and completion checks. Follow the per-boss Normal → Legendary → Heartcore order first, then UVX and Champion. Empowered Heartcore and other requested modes remain later required work. A guide entry or selector does not satisfy this milestone.
 
 ## Phase 4 — Two game modes
 

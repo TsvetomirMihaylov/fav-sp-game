@@ -8,7 +8,7 @@ import re
 from recover_slice_units import MAP_SHA256, SCRIPT_SHA256, TABLES, select_row
 
 FUNCTIONS = ('BLO', 'DQO', 'DRO', 'GetLevelScale', 'BVO', 'BWO', 'BXO', 'B0O',
-             'VBQ', 'VEQ', 'VHQ', 'VJQ')
+             'VBQ', 'VEQ', 'VHQ', 'VJQ', 'B2O', 'B5O', 'B7O', 'VLQ', 'VVQ')
 
 
 def recover(extraction):
@@ -42,6 +42,9 @@ def recover(extraction):
         (2, 'Vormur Temple', 2, 'R3C', 'BWO', .4),
         (3, 'Restoring the Portal', 2, 'QXC', 'BXO', 1),
         (6, 'First Class Mail', 2, 'RCC', 'B0O', 1),
+        (8, 'Medicinal Purposes', 3, 'TFC', 'B2O', 1),
+        (11, 'Eggtastic', 6, 'QHC', 'B5O', 1),
+        (12, 'Proving Your Worth', 8, 'PZC', 'B7O', 1),
     ):
         declaration = f'set AW[i]=BLO(i,"{name}",{level},{giver},'
         matches = [(i, s) for i, s in enumerate(script.splitlines(), 1) if s.startswith(declaration)]

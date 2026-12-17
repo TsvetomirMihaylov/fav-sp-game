@@ -1,41 +1,49 @@
-# TKoK continuation — 0.6.0 opening quests
+# TKoK — full completion plan; P01 active
 
-Updated 2026-12-16. **0.6.0 opening-quest milestone complete, packaged and verified.** This checkpoint is included in the milestone commit; check git status/log for publication state. The broader RPG and Broodmother campaign are not complete.
+Updated2026-12-18. **Plan written/read back; P00/0.7 baseline complete. P01 is next active work.** Read `docs/COMPLETION_PLAN.md` and root `AGENTS.md` before substantive work. The full game and campaign Broodmother are NOT complete.
 
-## Objective and direction
+## User objective and latest decisions
 
-Build exact TKoK3.5.15 English Version8e as offline Windows10/11 x64 standalone RPG, no Warcraft/dev tools/repo needed. Pure solo and later AI companions. Preserve meaningful builds and challenge. User priority: regular level-one gameplay; finish each boss Normal → Legendary → Heartcore before next boss, then UVX and Champion. Start with Broodmother. No public practice modes. Other modes remain in docs/difficulties.md and docs/roadmap.md. User authorized pushing previously. No pending question.
+Offline standalone Windows10/11 x64 RPG inspired by exact TKoK3.5.15 English Version8e. No Warcraft/dev tools/repository on player PC. User explicitly requested a deep full-game plan, then reading and executing it step by step.
 
-## Repository and current changes
+Confirmed2026-12-17/18: **Warrior through full campaign/endgame first, then other classes. Pure solo first, then companions.** Each boss Normal → Legendary → Heartcore before next boss, Broodmother first; UVX then Champion later; other required modes retained. Public practice removed; internal fixtures allowed.
 
-Root `/home/vibehacker/My_stuff/vibe_coding/tkok`, main, remote `https://github.com/TsvetomirMihaylov/fav-sp-game.git`. Started clean at pushed `feef823`. All current edits are ours. Check status/log for publication state.
+**Latest clarification: NOT1:1 recreation. Preserve atmosphere, leveling/item progression and challenging boss fights.** Use droplist boss-item levels as approximate encounter-readiness anchors (user guidance Legendary+1, HC+2), map unit levels/XP and talent trees to derive builds. Highest relevant available rarity/stats inform gear; never award post-boss items before a first kill. Make documented standalone choices instead of blocking on native quirks or broken generated-loot indexing. No original runtime traces required to advance unrelated work.
 
-0.6.0 adds `game/scripts/campaign.gd`, four quests (Village Elder, Vormur Temple, Restoring the Portal, First Class Mail), NPC interaction/click approach/E, journal J, travel between Tol'Calm/forest/temple/existing cave approach, persistent restored portals and a Gnoll Fighter. Compact placeholder geometry, one repeatable enemy per hostile screen; not full original terrain/population. New characters start safely in Tol'Calm; legacy cave location remains `prototype_camp`.
+User can provide memories, possibly original saves, and QA our builds. Exact pre-boss build question answered with the above guidance; no further memory question pending. Difficulty/character continuity not answered; choose/source-check a sensible flow and ask only if a material design decision remains. Original save analysis could be read-only evidence, not player save-code import.
 
-Source evidence: `docs/opening-quests-v8e.md`, `data/source/v8e/opening_quests.json`, regeneration tool `tools/recover_opening_quests.py`. Elder/Temple region rewards use .4 factor; portal/mail require return to sender. Temple acceptance unlocks delivery offers; scroll delivery opens portal (not reward claim). Minimum level retained. Source Gnoll n005: HP40→57 solo Normal, armor11, level1, damage4–5 +1.856, interval1.45, windup.3, XP2/gold1. Existing ordinary combat approximations remain.
+## Repository and milestones
 
-Save schema5: quests and per-area defeated flags; atomic quest/reward/travel saves, no free travel refill, no duplicated rewards. Versions1–4 migrate without rewrite/retroactive quests; v4 preserves earned progression. Fixed JSON float schema membership bug by explicit equality. Old tests use explicit cave fixtures. New `test_campaign.gd` completes four quests with actual earned level2 forest combat, resulting level3, and exercises failed save, duplicates, underlevel arrival, travel restrictions, persistent kills and v4 migration.
+Root `/home/vibehacker/My_stuff/vibe_coding/tkok`, main, remote `https://github.com/TsvetomirMihaylov/fav-sp-game.git`. This continuation began clean at pushed `a770a76` (0.6). All current changes are ours; no preexisting user edits. P00/plan checkpoint is being committed/pushed; check status/log before repeating publication.
 
-## Checks so far
+0.7: `gathering.gd`, six herbs for Medicinal Purposes (level3 reward42XP/49gold), five eggs for Eggtastic (level6 reward50XP/78gold), acceptance-only Proving Your Worth (no boss win/reward). Temple Thadious offers herbs; scroll delivery opens temple Cleric's cave mission; acceptance opens nursery and Tol'Calm Jarod's egg quest. Glade has Gnoll, nursery Spider. Compact placeholder geometry/population. Pickups finite, hidden until accepted/after picked; partial delivery saved; no duplicates after rest/Continue. Journal scrolls. Action bar overflow fixed (shorter Slam text/font14), ready and cooldown views inspected including smaller window.
 
-Seven Godot suites pass headless (combat/saves/difficulties/shell/Broodmother/progression/campaign). Saves/progression rerun after fixing migration. 42 Python tests pass. git diff --check passes. Rendered campaign suite passes; `/home/vibehacker/.cache/tkok-opening-{town,journal}.png` inspected, readable. Test folders isolated from player saves.
+Schema6 adds gathering vectors/delivery counts, three quests/two area flags. v5 retains existing progress and adds unstarted quests. Older migrations retained. `docs/gathering-v8e.md` records evidence/adaptations. Recovery tool/JSON extended for these declarations/callbacks. `test_gathering.gd` covers gates, partial delivery, source rewards, save failures, persistence/invalid state and v5 migration. Level3/6 reward checks use explicit fixtures, not a fully balanced earned path. Existing campaign test still earns level3 with real combat/quests.
 
-Windows0.6.0 final build/checker exited0. All seven installed suites pass, including rendered shell/Broodmother/progression/campaign. Installation, payload/shortcuts/registry, reinstall, downgrade rejection and save-preserving uninstall pass. Artifact SHA256 sidecars, ZIP CRC and exact-five-file payload pass. Final payload includes updated player instructions. Source JSON reproduces exactly from fingerprinted extraction; Python compile and staged diff checks pass. No running task processes.
+0.6 foundation: four opening quests, NPC interaction/click approach/E, journalJ, Tol'Calm/forest/temple/cave travel, portal restoration, persistent area kills and Gnoll Fighter. Old cave ID `prototype_camp` retained. Only Normal campaign exposed.
 
-- Installer `build/TKoK-0.6.0-windows-x64-setup.exe`, SHA256 `995f6f766f4afba5b6b1ffaa02ebf2a6cde2780857fc6d10b432eca898d86215`.
-- Portable `build/TKoK-0.6.0-windows-x64.zip`, SHA256 `a24ceef95c6ef7a6a16979587637ac8864ca8c8812acbfbc620ac9647692ccaa`.
-- Logs `build/windows-build.log`, `build/windows-check.log` ignored. No clean Microsoft Windows run.
+## Verification and artifacts
 
-## Next actions
+All eight Godot suites pass headless and against installed Windows build under Wine; rendered shell/Broodmother/progression/campaign/gathering pass. 42 Python tests pass. Source evidence reproduction, py_compile and diff checks pass. Rendered Linux previews `/home/vibehacker/.cache/tkok-gathering-{journal,nursery}.png`, `tkok-shell-combat.png` inspected. Source objects/screens are still placeholders.
 
-1. Gameplay next: remaining opening quests, gear/talents, actual cave route then earned-character Broodmother Normal integration/rewards; Legendary and Heartcore for same boss next. Portal source callback unlocks Proving Your Worth, not yet exposed in campaign. No fake boss completion or training loadout.
-2. Do not repeat completed checks without new changes/failures. Clean Windows validation remains separate unfinished work.
-3. Publication if interrupted at boundary: check status/log first, then use previously authorized helper. Skill read this turn: `/home/vibehacker/.codex/skills/github-local-auth/SKILL.md`. `python3 /home/vibehacker/.codex/skills/github-local-auth/scripts/git-auth.py push origin HEAD:main`. Never print secrets.
+Final0.7 build and checker exited0 after an earlier compression process was interrupted(exit143); that interruption was resolved by rebuilding/rechecking. Install/payload/Start menu/registry, reinstall, downgrade rejection and save-preserving uninstall pass. Artifact SHA256/ZIP CRC/exact-five-file checks pass. No running task processes.
 
-## Essential prior context
+- Installer `build/TKoK-0.7.0-windows-x64-setup.exe`, SHA256 `88c1f99f4ca2050ac21009e339b3ed8589f8921f538f40c1d21e516c5064638b`.
+- ZIP `build/TKoK-0.7.0-windows-x64.zip`, SHA256 `b2fe1ac495a34a988e41d0b644ab092f5337d71e298f55661e875b12a894570a`.
+- Ignored logs `build/windows-build.log`, `build/windows-check.log`. **Real Windows QA pending.** Short manual task `docs/qa-0.7.md`; no need for user to grind level6 or recreate all map data.
 
-Godot4.5.1 `.tools/godot/Godot_v4.5.1-stable_linux.x86_64`; `--headless --path game --script res://tests/test_campaign.gd` (omit headless for render). Python `python3 -m unittest discover -s tests -q`. Windows binaries ignored in build/. No clean Microsoft Windows run; realGPU/input/interactive installer/Unicode locked paths/real upgrades remain unverified.
+## Plan order and next concrete work
 
-Level1–8 standalone XP floors `[0,30,115,228,369,538,735,961]` adopt EMA save lookup, not verified native XP curve. Four attributes/level, source Warrior growth, level-up refills, points preserve missing resources, gold no spending yet. No talents/gear/shops. Internal Broodmother phase/spells/egg fixture remains tested and off public menu. Read docs/broodmother-prototype.md before integration; Normal boss4097HP armor15. No campaign boss reward yet.
+P00 complete → **P01 coverage/dependency inventory** → P02 shared character/combat/encounter contracts → P03 lawful gear/talents/economy → P04 real opening route/run persistence → P05 BroodmotherN → P06 L thenHC → P07 each further boss likewise → P08 Nightmare/UVX → P09 Champion → P10 advanced modes → P11 remaining classes → P12 companions → P13 release.
 
-Exact map hash `0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a`; source `extracted/<hash>/raw/war3map.j` 191441 lines, script hash `3f379c87d5964dc204349f4ca170105c5bb9fa3c62fb5ea90272c0dd06b9e920`. Avoid ambiguous globs (older map exists). Source studies in docs/*-v8e.md. Community links and short cross-check notes in docs/community-references.md (user supplied droplist and miscellaneous Pastebins). Native XP curve, full terrain and some callbacks remain unresolved. Cave Infestation needs five species, not eight Spiders alone. Broodmother Mandible is one of four possible epics; no guaranteed drop or post-boss equipment before boss. UV means Empowered Heartcore, not UVX.
+P01: create `docs/content-coverage.md` and reviewed source catalogs. Start high-level boss/quest/class inventory plus detailed first-boss progression graph and legal preparation. Use source behavior and droplist level anchors without stalling on1:1 fidelity. GetBossName IDs are NOT route order. Track side/tower/endgame content missing from that index. Do not start another isolated quest instead of dependencies. Catalog declarations first, then quest unlock/turn-in/gear links and class selection. Mark partial evidence honestly.
+
+Useful inspected anchors: GetBossName11858–11901 contains20 IDs; BUO59365–59699 declares main quests via sequential `i`; BWO unlocks portal/mail on Temple acceptance; VHQ113405 onward restores portal and unlocks Proving on delivery; B7O90467 onward unlocks cave quests. Pioneer caps in GetPioneerMaxLvl12151 are NOT ordinary boss levels. User droplist re-opened with web tools2026-12-18; do not copy wholesale. Existing `docs/community-references.md` has links/notes.
+
+## Essential references and commands
+
+Exact map hash `0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a`; source `extracted/<hash>/raw/war3map.j`191441lines, script hash `3f379c87d5964dc204349f4ca170105c5bb9fa3c62fb5ea90272c0dd06b9e920`. Avoid ambiguous globs (older map exists). Source studies in docs/*-v8e.md. Level1–8 standalone floors `[0,30,115,228,369,538,735,961]` adopt EMA save lookup, not verified native XP;4attributes/level. No talents/gear/shops yet. Boss fixture2600HP/180AP is NOT an earned campaign build. Read docs/broodmother-prototype.md; Normal boss4097HP armor15. No guaranteed Mandible; VX/UVX eligibility distinct; UV means Empowered Heartcore.
+
+`.tools/godot/Godot_v4.5.1-stable_linux.x86_64 --headless --path game --script res://tests/test_gathering.gd` (omit headless for render). `python3 -m unittest discover -s tests -q`. `bash tools/build_windows_installer.sh`. Checker uses `.tools/wine/root/usr/lib/wine/wine64`, disposable `.tools/wine/test-prefix` only. Build outputs ignored.
+
+Standing push authorization; github-local-auth skill was read in this conversation: `/home/vibehacker/.codex/skills/github-local-auth/SKILL.md`. Use `python3 /home/vibehacker/.codex/skills/github-local-auth/scripts/git-auth.py push origin HEAD:main`. Never print secrets.

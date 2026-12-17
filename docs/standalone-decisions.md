@@ -4,6 +4,10 @@ Approved direction from the user, 2026-12-05: this is a fully single-player stan
 
 This changes the earlier strict reconstruction gate. Original-source studies remain evidence, not a requirement to reproduce every defect or workaround. New standalone behavior is labeled as an adaptation; it must not be retroactively described as original-game behavior.
 
+## Clarification — 2026-12-18
+
+The user explicitly prioritizes general atmosphere, leveling/item progression and challenging boss fights over a1:1 recreation. Use the droplist, map unit levels/XP and talent trees to derive plausible preparation; treat boss-item levels as approximate readiness anchors (Legendary+1, Heartcore+2 guidance to cross-check). Define and document coherent standalone rules when source details are unclear. Exact native behavior, broken loot indexing and exhaustive callback recovery are not implementation gates. Preserve meaningful challenge and agreed classes/modes. The [completion plan](COMPLETION_PLAN.md) incorporates this direction.
+
 ## Keep and replace
 
 | Area | Standalone decision | Gameplay to preserve |

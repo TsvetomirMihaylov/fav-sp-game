@@ -75,7 +75,7 @@ func _run() -> void:
 	DirAccess.remove_absolute(folder.path_join("journey.tmp"))
 	interact("portal_home", "claim_portal")
 	interact("wife", "claim_mail")
-	check(game.state.campaign.quests.values().all(func(stage): return stage == 3), "all four opening quests completed")
+	check(["elder", "temple", "portal", "mail"].all(func(id): return game.state.campaign.quests[id] == 3), "all four opening quests completed")
 	var earned: Dictionary = game.state.progression.duplicate(true)
 	game._save_and_title()
 	game._continue_game()

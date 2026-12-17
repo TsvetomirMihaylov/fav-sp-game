@@ -9,9 +9,13 @@ One shared engine is intended to support:
 - **Pure solo:** one hero; explicit encounter adaptations preserve positioning, timing, cooldown decisions, and class differences.
 - **Companion party:** one controlled hero plus tank, healer, DPS, and support AI as required by the source encounters.
 
+## Completion plan
+
+Follow the [step-by-step completion plan](docs/COMPLETION_PLAN.md): Warrior pure solo through the campaign and required modes first, other classes next, companions afterward. Each boss must pass Normal → Legendary → Heartcore before the next boss. The plan defines dependencies, completion checks and targeted user QA.
+
 ## Current state
 
-The [Godot game](game/README.md) now starts a level-one Warrior on Normal, with ordinary combat, persistent XP/gold, level growth, attribute allocation, pause and local saves. See [the campaign contract](docs/campaign.md) for what is implemented and the explicit standalone rules. Four opening quests now connect Tol'Calm, Vormur Forest and Vormur Temple, with a Gnoll Fighter, restored portal travel and a persistent journal. See [opening quest evidence and limits](docs/opening-quests-v8e.md). Equipment, the full route and campaign boss integration remain unfinished.
+The [Godot game](game/README.md) now starts a level-one Warrior on Normal, with ordinary combat, persistent XP/gold, level growth, attribute allocation, pause and local saves. See [the campaign contract](docs/campaign.md) for what is implemented and the explicit standalone rules. Four opening quests now connect Tol'Calm, Vormur Forest and Vormur Temple, with a Gnoll Fighter, restored portal travel and a persistent journal. See [opening quest evidence and limits](docs/opening-quests-v8e.md). Medicinal Purposes and Eggtastic now add persistent collection and partial deliveries in a forest glade and cave nursery; see [collection quest evidence](docs/gathering-v8e.md). Equipment, the full route and campaign boss integration remain unfinished.
 
 The user requested regular gameplay rather than separate practice modes. The public Broodmother practice entry is removed; its phases, eggs, spells and objective tracking remain internal building blocks. Development now completes **each boss on Normal, Legendary and Heartcore before moving to the next boss**, then UVX and Champion. The [full mode plan](docs/difficulties.md) retains the remaining required modes.
 

@@ -61,17 +61,19 @@ func _build_ui() -> void:
 	combat_hud.position = Vector2(42, 635)
 	ui.add_child(combat_hud)
 	actions = HBoxContainer.new()
-	actions.position = Vector2(610, 638)
+	actions.position = Vector2(600, 638)
 	actions.add_theme_constant_override("separation", 10)
 	ui.add_child(actions)
 	for entry in [["Q · Shield Slam", _cast_slam], ["R · Rest", _rest], ["C · Character", _character_menu], ["J · Journal", _journal_menu]]:
 		var button := Button.new()
 		button.text = entry[0]
 		button.custom_minimum_size = Vector2(132, 38)
+		button.add_theme_font_size_override("font_size", 14)
 		button.focus_mode = Control.FOCUS_NONE
 		button.pressed.connect(entry[1])
 		actions.add_child(button)
 	slam_button = actions.get_child(0)
+	slam_button.tooltip_text = "Shield Slam · 10 mana · 3.5-second cooldown"
 	menu = PanelContainer.new()
 	menu.position = Vector2(390, 175)
 	menu.custom_minimum_size = Vector2(420, 0)
@@ -265,7 +267,7 @@ func _command_click(point: Vector2) -> void:
 	if combat.health <= 0:
 		return
 	pending_object = ""
-	for entry in Campaign.objects(state.location.area_id):
+	for entry in Campaign.visible_objects(state):
 		if point.distance_to(entry[2]) <= 35:
 			combat.cancel_attack()
 			pending_object = entry[0]
@@ -353,7 +355,7 @@ func _update_hud() -> void:
 	var level := Progression.level(int(state.progression.xp))
 	identity.text = "%s · Warrior Lv %d · Normal · Gold %d · XP %d%s" % [state.hero.name, level, state.progression.gold, state.progression.xp, " / %d" % Progression.XP_FLOORS[level] if level < Progression.MAX_LEVEL else " (current level cap)"]
 	combat_hud.text = "HP %d / %d    Mana %d / %d    AP %.2f    Armor %.2f" % [combat.health, combat.stats.max_health, combat.mana, combat.stats.max_mana, combat.stats.attack_power, combat.stats.armor]
-	slam_button.text = "Q · Shield Slam · %.1fs" % combat.slam_remaining if combat.slam_remaining > 0 else "Q · Shield Slam · 10 mana"
+	slam_button.text = "Q · Slam · %.1fs" % combat.slam_remaining if combat.slam_remaining > 0 else "Q · Slam (10 mana)"
 
 func _reward_spider() -> void:
 	var old_level := Progression.level(int(state.progression.xp))
@@ -384,7 +386,7 @@ func _candidate() -> Dictionary:
 func _interact_nearest() -> void:
 	var nearest := ""
 	var distance := 81.0
-	for entry in Campaign.objects(state.location.area_id):
+	for entry in Campaign.visible_objects(state):
 		if actor.distance_to(entry[2]) < distance:
 			distance = actor.distance_to(entry[2])
 			nearest = entry[0]
@@ -399,7 +401,7 @@ func _interact(object: String) -> void:
 	if not combat.can_save():
 		status.text = "Finish the fight or escape before talking or traveling."
 		return
-	for entry in Campaign.objects(state.location.area_id):
+	for entry in Campaign.visible_objects(state):
 		if entry[0] != object or actor.distance_to(entry[2]) > 80:
 			continue
 		active_object = object
@@ -421,7 +423,7 @@ func _campaign_action(action: String) -> void:
 	if not playing or not combat.can_save():
 		return
 	var allowed := false
-	for entry in Campaign.objects(state.location.area_id):
+	for entry in Campaign.visible_objects(state):
 		if entry[0] == active_object and actor.distance_to(entry[2]) <= 80:
 			allowed = Campaign.options(state, active_object).any(func(option): return option[0] == action)
 	if not allowed:
@@ -474,7 +476,12 @@ func _journal_menu() -> void:
 	var journal := _label(Campaign.journal(state), 18)
 	journal.custom_minimum_size.x = 574
 	journal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	menu_items.add_child(journal)
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(574, 350)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	journal.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(journal)
+	menu_items.add_child(scroll)
 	_button("Return to game", _resume_game)
 
 func _character_menu() -> void:
@@ -580,7 +587,7 @@ func _draw() -> void:
 	draw_circle(Vector2(230, 340), 17, Color("b0753f"))
 	draw_circle(Vector2(230, 340), 9, Color("e2b767"))
 	if playing:
-		for entry in Campaign.objects(state.location.area_id):
+		for entry in Campaign.visible_objects(state):
 			var point: Vector2 = entry[2]
 			draw_circle(point, 19, Color("627e83") if entry[0] in ["home", "forest", "temple", "cave"] else Color("aa9560"))
 			draw_arc(point, 23, 0, TAU, 24, Color("d9c58f"), 2)

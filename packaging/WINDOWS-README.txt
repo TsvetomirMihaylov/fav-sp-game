@@ -24,13 +24,16 @@ hover each attribute for its effects. Current growth ends at level 8.
 The separate practice entry has been removed. This is the beginning of regular
 Normal gameplay. Four opening quests connect Tol'Calm, Vormur Forest and Vormur
 Temple. Click people/exits or press E nearby; J opens the quest journal. Start
-with the Royal Guard. Equipment, shops, the full opening route and campaign
+with the Royal Guard. Priest Thadious at the temple requests six herb samples;
+the Cleric unlocks the cave mission after portal restoration. Priest Jarod in
+Tol'Calm then requests five eggs. Samples support partial delivery and never
+respawn. Rewards require level 3 (herbs) and 6 (eggs). Equipment, shops, the full opening route and campaign
 boss integration are still being built. Other difficulty saves remain intact,
 but their campaign support is not available yet.
 
 Saves and backups are in %APPDATA%\TKoK\saves, separate from this folder.
 Version4 saves retain earned progression; earlier saves gain fresh progression.
-Existing difficulty/resources are preserved. All older saves start with no quests.
+Existing difficulty/resources are preserved. Version5 saves keep existing quests and receive unstarted collection quests.
 Reading does not overwrite them.
 Saving during combat/death is blocked. Autosave waits until combat ends.
 On a close-time save failure, you can retry or explicitly quit without saving.
