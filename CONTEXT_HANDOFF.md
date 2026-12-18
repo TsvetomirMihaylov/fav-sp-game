@@ -1,6 +1,6 @@
-# TKoK — full completion plan; P01 active
+# TKoK — full completion plan; P02 active
 
-Updated2026-12-18. **Plan written/read back; P00/0.7 baseline complete. P01 is next active work.** Read `docs/COMPLETION_PLAN.md` and root `AGENTS.md` before substantive work. The full game and campaign Broodmother are NOT complete.
+Updated2026-12-18. **Plan written/read back; P00/0.7 and P01 planning inventory complete. P02 shared contracts active.** Read `docs/COMPLETION_PLAN.md` and root `AGENTS.md` before substantive work. The full game and campaign Broodmother are NOT complete.
 
 ## User objective and latest decisions
 
@@ -14,7 +14,7 @@ User can provide memories, possibly original saves, and QA our builds. Exact pre
 
 ## Repository and milestones
 
-Root `/home/vibehacker/My_stuff/vibe_coding/tkok`, main, remote `https://github.com/TsvetomirMihaylov/fav-sp-game.git`. This continuation began clean at pushed `a770a76` (0.6). All current changes are ours; no preexisting user edits. P00/plan checkpoint committed/pushed as `55f8be4`. P01 initial catalog checkpoint follows; check status/log before publication.
+Root `/home/vibehacker/My_stuff/vibe_coding/tkok`, main, remote `https://github.com/TsvetomirMihaylov/fav-sp-game.git`. This continuation began clean at pushed `a770a76` (0.6). All current changes are ours; no preexisting user edits. P00/plan checkpoint committed/pushed as `55f8be4`. P01 initial catalog is pushed as `fe2b43b`; expanded inventory is the current continuation checkpoint. Check status/log before publication.
 
 0.7: `gathering.gd`, six herbs for Medicinal Purposes (level3 reward42XP/49gold), five eggs for Eggtastic (level6 reward50XP/78gold), acceptance-only Proving Your Worth (no boss win/reward). Temple Thadious offers herbs; scroll delivery opens temple Cleric's cave mission; acceptance opens nursery and Tol'Calm Jarod's egg quest. Glade has Gnoll, nursery Spider. Compact placeholder geometry/population. Pickups finite, hidden until accepted/after picked; partial delivery saved; no duplicates after rest/Continue. Journal scrolls. Action bar overflow fixed (shorter Slam text/font14), ready and cooldown views inspected including smaller window.
 
@@ -32,13 +32,25 @@ Final0.7 build and checker exited0 after an earlier compression process was inte
 - ZIP `build/TKoK-0.7.0-windows-x64.zip`, SHA256 `b2fe1ac495a34a988e41d0b644ab092f5337d71e298f55661e875b12a894570a`.
 - Ignored logs `build/windows-build.log`, `build/windows-check.log`. **Real Windows QA pending.** Short manual task `docs/qa-0.7.md`; no need for user to grind level6 or recreate all map data.
 
-## Plan order and next concrete work
+## Plan order and current milestone
 
-P00 complete → **P01 coverage/dependency inventory** → P02 shared character/combat/encounter contracts → P03 lawful gear/talents/economy → P04 real opening route/run persistence → P05 BroodmotherN → P06 L thenHC → P07 each further boss likewise → P08 Nightmare/UVX → P09 Champion → P10 advanced modes → P11 remaining classes → P12 companions → P13 release.
+P00 complete → **P01 complete at planning/inventory depth** → **P02 active** → P03 lawful gear/talents/economy → P04 real opening route/run persistence → P05 BroodmotherN → P06 L thenHC → P07 each further boss likewise → P08 Nightmare/UVX → P09 Champion → P10 advanced modes → P11 remaining classes → P12 companions → P13 release.
 
-P01 started: `docs/content-coverage.md`, `data/source/v8e/content_inventory.json` and `tools/recover_content_inventory.py` now inventory60 BUO quests and20 GetBossName IDs with provenance, callbacks and offer-call-site leads. Reproduction/source-boundary checks and py_compile pass. Initial opening graph recorded; this is NOT a complete dependency graph. Quest prerequisites are not inferred just from offer calls. Continue the P01 checklist in the coverage doc. Start high-level boss/quest/class inventory plus detailed first-boss progression graph and legal preparation. Use source behavior and droplist level anchors without stalling on1:1 fidelity. GetBossName IDs are NOT route order. Track side/tower/endgame content missing from that index. Do not start another isolated quest instead of dependencies. Next: Proving completion/reward → next-region/Narith links, classify early named enemies/mandatory vs optional quests, then early Warrior talent-point grants and lawful gear/consumable sources, later route/class/mode coverage. Level8/9/10 are provisional Broodmother readiness anchors from user guidance/source items, not hard gates. Mark partial evidence honestly.
+P01 outputs: `docs/content-coverage.md`, `docs/first-boss-preparation.md`, `data/source/v8e/content_inventory.json`, `data/source/v8e/campaign_dependencies.json`; recoverers in `tools/recover_{content_inventory,campaign_dependencies}.py`. Verified60 quests,20 boss-name IDs,17 ordered TXM story stages,19 separate DOO travel/progress milestones,18 selectable classes plus2 hidden placeholders,155 templates (36elite/42boss+variant/77add),28 regions. Six new Python checks;48total pass. Source fingerprints verified; reproducibility check before commit. No gameplay claims from these catalogs.
 
-Useful inspected anchors: GetBossName11858–11901 contains20 IDs; BUO59365–59699 declares main quests via sequential `i`; BWO unlocks portal/mail on Temple acceptance; VHQ113405 onward restores portal and unlocks Proving on delivery; B7O90467 onward unlocks cave quests. Pioneer caps in GetPioneerMaxLvl12151 are NOT ordinary boss levels. User droplist re-opened with web tools2026-12-18; do not copy wholesale. Existing `docs/community-references.md` has links/notes.
+Critical findings: Karnos precedes Avnos in TXM challenge (not forced ordinary travel order). Later Ommog progression Parvin→Villard→Arkham→Arthas→Talus→Ripper. Necromancer/Fighter hidden selection19/20 explicitly rejected; actual18 classes remain required, forms grouped. Warrior H003 reward index2 maps to C9L[5] **Vormur Storm Shield**, not Battle Shield; only after Proving claim. Brood death offers Gardens separately. Tier1 equipment vendor is in Gardens (postboss); preboss curated tier0 Tol'Calm equipment. Health/mana potions15/22gold and Spirit elixir60gold sold in Tol'Calm; potion shared AIhe cooldown. Early Warrior5points at8/9,6at10; no Battle Orders before12. `first-boss-preparation.md` specifies lawful candidate builds/acquisition and implementation boundaries; no combat viability claim yet.
+
+P01 later detailed keys/loot/skill numbers are assigned to their consuming implementation gates. Preserve all source variants/side/mode families; don't let exact reverse engineering block the opening.
+
+**Next concrete actions (P02 checklist in plan):**
+1. Extract current physical damage into a shared event-local resolver without changing outcomes; migrate ordinary and boss arithmetic callers with regressions.
+2. Canonical character inputs/rebuild across load, quest-leveling and allocation, preserving schema6. No early talents/equipment implemented until P03 data is ready.
+3. Actor/target IDs, two-enemy demonstration, collision/target reach.
+4. Effect/timing lifecycle and cleanup.
+5. Earned-character encounter contract/reward transactions with isolated RNG; boss remains internal until P05.
+6. Regression/render checks and Windows package at complete P02 gate. Don't equate arithmetic extraction with completed P02.
+
+Current continuation edits are all ours; no user edits, no pending new questions/approval. P01 ready for commit; P02 code not yet modified at this checkpoint. No running processes. Real Windows0.7 QA can proceed independently.
 
 ## Essential references and commands
 

@@ -26,7 +26,7 @@ Interpretation of the new ordering: Warrior solo campaign and required modes →
 
 ## 2. Honest baseline and diagnosis
 
-At planning time `main` is pushed through `a770a76` (0.6.0). The 0.7.0 collection milestone is implemented locally but uncommitted. No preexisting user edits were present. Its Windows build and all eight installed suites/lifecycle checks have completed successfully under Wine. Preserve this work; do not restart it.
+Baseline checkpoint:0.7.0 is committed/pushed in `55f8be4`, with the first P01 catalog in `fe2b43b`. No preexisting user edits were present. The0.7 Windows build and all eight installed suites/lifecycle checks passed under Wine; real Windows QA remains pending. Preserve this work; do not restart it.
 
 | Area | Working now | Missing before a complete RPG |
 |---|---|---|
@@ -80,19 +80,30 @@ Exit: clean repository, reproducible0.7 package, complete save migration and reg
 
 ### P01 — Recover the campaign dependency graph and completion inventory
 
-Depends on: P00. This precedes further content expansion.
+Status: complete at planning/inventory depth2026-12-18; see the acceptance boundary in [content-coverage.md](content-coverage.md). Depends on: P00. This precedes further content expansion.
 
 Produce reviewed machine-readable catalogs (stable IDs and provenance) for: selectable classes/forms; story/optional bosses and named quest enemies; regions/exits; quests/prerequisites/rewards; level and equipment unlocks; source-supported endgame systems/modes. Start with a detailed level-one-to-Broodmother graph; extend the high-level inventory across the map so nothing silently disappears from final scope.
 
 Trace source quest activation, completion/reward callbacks, travel/key gates, story progress counters and boss-death dispatch. Cross-check community references and user recollection; do not use Pioneer level caps as ordinary recommended levels or boss ID order as travel order.
 
-Initial inventory and opening graph now exist in [content-coverage.md](content-coverage.md); the remaining P01 checklist there is active. Create/extend the ledger plus appropriate `data/source/v8e` catalogs. Each row has classification, dependencies, N/L/HC applicability, solo adaptation needs, evidence state, implementation/test status and task owner (Codex/user QA). Identify content absent from GetBossName, including towers, side encounters and post-story activities.
+The reviewed inventory and graph are in [content-coverage.md](content-coverage.md); legal first-boss inputs and deliberate acquisition choices are in [first-boss-preparation.md](first-boss-preparation.md). The P01 checklist is complete at this stated depth. Later local key/skill/loot details are recovered at the implementation gate that consumes them. Create/extend the ledger plus appropriate `data/source/v8e` catalogs. Each row has classification, dependencies, N/L/HC applicability, solo adaptation needs, evidence state, implementation/test status and task owner (Codex/user QA). Identify content absent from GetBossName, including towers, side encounters and post-story activities.
 
 Exit: first-boss progression prerequisites and legal pre-boss gear/skills are known or explicitly adapted; later route order is source-backed; all discovered content is tracked. If a necessary early named encounter conflicts with the user's Broodmother-first instruction, show that dependency and resolve its treatment with the user rather than quietly changing the order.
 
 ### P02 — Establish canonical character, combat and encounter interfaces
 
-Depends on: P01's first-boss dependency list. Scope only systems needed by the first complete loop.
+Status: active2026-12-18. Depends on: P01's reviewed first-boss dependency list. Scope only systems needed by the first complete loop.
+
+Execute in small, reviewable steps:
+
+1. Extract the existing physical-damage arithmetic into an event-local shared resolver, preserving current results and tests; keep stats arithmetic separate from damage resolution.
+2. Define canonical character inputs and one stat rebuild, then migrate current ordinary combat/load/attribute-allocation paths without changing schema6 saves. Add talent/equipment inputs only when their P03 data is ready.
+3. Replace enemy-specific assumptions with actor/target IDs, preserving the existing UI adapter; demonstrate two ordinary enemies and meaningful collision/target reach.
+4. Add timed effects, attack/cooldown scheduling and explicit cleanup against those actors; document snapshots and rounding.
+5. Define encounter entry/outcomes and one reward transaction using the earned character, with separate simulation/loot RNG; adapt the boss behind internal fixtures before public campaign entry.
+6. Run existing regressions plus multi-actor/cleanup/save-failure scenarios, inspect the playable ordinary loop, update the ledger and package at the completed P02 gate.
+
+Do not mark P02 complete after step1: shared arithmetic alone does not provide actors, canonical builds, movement or earned-character boss integration.
 
 - Separate definitions, canonical character/world/run state, simulation and presentation. Replace enemy-specific field assumptions gradually with stable actor/target IDs.
 - One character-stat computation composes automatic growth, allocated attributes, talents, equipment and active effects once. Save canonical inputs, not duplicated derived totals.
@@ -110,7 +121,7 @@ Depends on: P01 and P02.
 
 - Recover talent-point grants, unlock levels, prerequisites/exclusions, skill ranks and respec rules. Implement the Warrior abilities and choices actually available before the first boss; extend later ranks only as progression requires them.
 - Implement inventory/equipment slots, item requirements, owned instances, stack counts, equip/unequip/swap, tooltips and canonical stat rebuild. Preserve missing resources on changes according to a documented rule; never create healing or stacking exploits.
-- Identify legitimate pre-boss loot/vendor/quest sources and define the standalone generated-item rules needed for progression. Do not grant the Vormur Battle Shield or Broodmother rewards before their source quest/kill. Use a safe, explicit loot-selection rule with appropriate rarity/progression. Document any deviation from the ambiguous source indexing; reproducing that indexing defect is not a prerequisite.
+- Identify legitimate pre-boss loot/vendor/quest sources and define the standalone generated-item rules needed for progression. Do not grant the Warrior's Vormur Storm Shield (Proving reward), other class quest rewards or Broodmother drops before their source quest/kill. Use a safe, explicit loot-selection rule with appropriate rarity/progression. Document any deviation from the ambiguous source indexing; reproducing that indexing defect is not a prerequisite.
 - Add source-backed consumables and purchase/use/cooldown/stock behavior. Remove free training potions from campaign integration. Implement buying/selling and source-supported storage only where needed.
 - Resolve the early XP curve choice and level growth with source/user benchmarks. Account for quest XP, ordinary combat and repeat farming; expand beyond level8 only with a reviewed curve and caps.
 - Show a usable character/build/inventory interface and a clear next objective. Give each allowed choice a real effect, including tradeoffs.
@@ -265,7 +276,7 @@ The existing source index names the following bosses. These are **inventory IDs,
 
 P01 must establish mode applicability, route order, side/story classification and encounters missing from this list. A source-inapplicable difficulty is marked N/A with evidence, not fabricated to fill a table.
 
-Candidate class names already cataloged: Warrior, Arcanist, Pyromancer, Cleric, Barbarian, Ranger, Shadowblade, Chaotic Knight, Druid, Hydromancer, Phantom Stalker, Paladin, Medicaster, Chronowarper, Venomancer, Aeromancer, Earthquaker, Shadow Shaman, Necromancer, Fighter. P01 verifies selection/unlock mappings and forms. All except the partial Warrior are unimplemented.
+Candidate class names already cataloged: Warrior, Arcanist, Pyromancer, Cleric, Barbarian, Ranger, Shadowblade, Chaotic Knight, Druid, Hydromancer, Phantom Stalker, Paladin, Medicaster, Chronowarper, Venomancer, Aeromancer, Earthquaker, Shadow Shaman, Necromancer, Fighter. P01 verifies18 selectable classes and grouped Druid/Chaotic Knight/Chronowarper forms. Necromancer and Fighter are hidden, explicitly rejected selection entries in exact8e; retain them as unavailable source placeholders, not invented playable classes. P11 recovers transformation unlock mechanics for the18 actual classes. All except the partial Warrior are unimplemented.
 
 ## 6. Verification and balance method
 
@@ -308,14 +319,14 @@ QA reports should include build version, Windows version, character/difficulty, 
 |---|---|---|
 |Planning audit and user scope decisions|complete|This plan; Warrior first, pure solo first, user memory/QA available|
 |P00 baseline stabilization|complete|Verified0.7 milestone, action-bar fix, current docs and installer|
-|P01 dependency/coverage inventory|active|[Coverage ledger](content-coverage.md):60 quest declarations/20 boss IDs cataloged; opening graph recorded; build inputs and later dependencies pending|
-|P02 shared contracts|not started|Canonical combat/character/encounter interface|
+|P01 dependency/coverage inventory|complete at planning depth|[Coverage ledger](content-coverage.md),155 encounter templates,18 selectable classes, separate story/travel order and [first-boss build inputs](first-boss-preparation.md)|
+|P02 shared contracts|active|Step1: shared event-local damage arithmetic; then canonical character and actor/encounter migration|
 |P03 pre-boss build/economy|not started|Earned skills, inventory, lawful gear and consumables|
 |P04 opening route/run persistence|not started|Complete route and coherent run rules|
 |P05 Broodmother Normal|not started|Earned campaign victory and rewards|
 |P06 Broodmother Legendary, then Heartcore|not started|Both complete difficulty gates|
 |P07–P13|not started|Later campaign, modes, classes, companions and final release as above|
 
-After writing this plan, read it back, update the handoff, and execute P00. Then proceed to P01; do not add another isolated quest or arena feature merely because it is easy. Keep this register current as tasks finish and break each newly active task into concrete implementation checks. Replan only when source evidence or a user decision changes dependencies, preserving completed work and recording the reason.
+Planning/P00/P01 are complete at their stated boundaries. The plan was read back; execute the P02 checklist above, then P03/P04; do not add another isolated quest or arena feature merely because it is easy. Keep this register current as tasks finish and break each newly active task into concrete implementation checks. Replan only when source evidence or a user decision changes dependencies, preserving completed work and recording the reason.
 
 No honest completion date or percentage is available yet: the full content catalog, late-game mechanics and balance/QA effort are not resolved. Report verified gates and remaining blockers; provide estimates after representative complete boss/system work establishes a real baseline.

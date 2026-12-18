@@ -1,0 +1,4069 @@
+{
+  "map_sha256": "0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a",
+  "script_sha256": "3f379c87d5964dc204349f4ca170105c5bb9fa3c62fb5ea90272c0dd06b9e920",
+  "files": {
+    "war3map.j": "3f379c87d5964dc204349f4ca170105c5bb9fa3c62fb5ea90272c0dd06b9e920",
+    "Units/HumanUnitFunc.txt": "7a797bb8ffe784c7dfc54fd87380114a78961cc094519847fe63697aec851805",
+    "Units/ItemFunc.txt": "d79c71ae6af411f4409d633024f015fad2c47a9a7e60449150af8f3fb64b73bb",
+    "Units/ItemData.slk": "20ba806a47828977cd9fbf783cb03aff828b1ecf0c911ff764416228d41f9879",
+    "Units/UnitBalance.slk": "ff1a626cc8b9d04352b6f12ef77dfe336ff436561f972cd56763c82b122fc027"
+  },
+  "scope": "Reviewed P01 constraints. Challenge order, travel counters, selection IDs and templates are distinct.",
+  "functions": {
+    "TXM": {
+      "line": 27827,
+      "end_line": 27905,
+      "body_sha256": "fa9136a8bc99dcba8d41551fe58c5812c5fe805834b7cb37ff5556524e1551d8"
+    },
+    "DOO": {
+      "line": 59700,
+      "end_line": 59709,
+      "body_sha256": "ede805ca2a1b90ac581ea7937ab8d105cab02eb541a38d97727254d9d929caa8"
+    },
+    "WAR": {
+      "line": 132065,
+      "end_line": 132156,
+      "body_sha256": "b3a7f40e90d55d6a3d29fb7dfa0b96f551a52f2a3fadae2e5536e7d85ef682b2"
+    },
+    "B6O": {
+      "line": 63683,
+      "end_line": 63685,
+      "body_sha256": "ec2e4cd0b508c061be69b8309d6282351f89f9234d960c377801bac7f33bb4e9"
+    },
+    "HVO": {
+      "line": 63637,
+      "end_line": 63674,
+      "body_sha256": "61aee9e403d990f53cb7e878bd4a59eacc34d13c1382c562a8ca4c842be98535"
+    },
+    "HWO": {
+      "line": 63675,
+      "end_line": 63682,
+      "body_sha256": "d2ce6cdb75606b8c1241c7d9c5a488161f40aa9cba5762ec1744e500c4cf3cbb"
+    },
+    "H0O": {
+      "line": 63731,
+      "end_line": 63750,
+      "body_sha256": "812d1b345d518153e0bd8e4dddc2e66ddd667c5d275a15f893993714ee113bec"
+    },
+    "VIM": {
+      "line": 28633,
+      "end_line": 29211,
+      "body_sha256": "8eb744feb127b3edac1bdf3ccb394e690b786deb43372059bd1bb258b8aeee62"
+    },
+    "VZQ": {
+      "line": 113686,
+      "end_line": 113716,
+      "body_sha256": "640fa304842b6df4600c4f78b567440da80a37f4a88d2ffd544b42a791861c7d"
+    },
+    "InitGardensQuests": {
+      "line": 113675,
+      "end_line": 113685,
+      "body_sha256": "025d8ec7999538e4d33522e9c10d863935ec23cd57c362acb3f937b1752fa054"
+    },
+    "AAS": {
+      "line": 133816,
+      "end_line": 133949,
+      "body_sha256": "adb769a5bb0e0368798fdd35425069df2388c6c8b3a20dc4fb97c4773482158a"
+    },
+    "WAQ": {
+      "line": 114216,
+      "end_line": 114240,
+      "body_sha256": "cb9c00eb8a79a95a37e940c91d6229988b790f726df5037d1f3d661eb3ade958"
+    },
+    "B7O": {
+      "line": 90466,
+      "end_line": 90478,
+      "body_sha256": "fc4c079c8549157e647e17d0d2b86dff09b42fced0d898103e1fe3ed8b8a667a"
+    },
+    "MPN": {
+      "line": 49730,
+      "end_line": 49904,
+      "body_sha256": "35402628555e5dfad13e4d21f97235a277104497d05655783e8e503212ec8638"
+    },
+    "A6U": {
+      "line": 170116,
+      "end_line": 170271,
+      "body_sha256": "09fef451dd26c04d19979593407f221d908e77235035a92a8a04b313262f1020"
+    },
+    "CIP": {
+      "line": 81810,
+      "end_line": 81861,
+      "body_sha256": "7d1875b76049bab459243c7242a8e03c50226239d9f6de2d396ff8c4f3253313"
+    },
+    "CNP": {
+      "line": 81877,
+      "end_line": 81926,
+      "body_sha256": "ee3d7cbb2169f641db76ab331616b9199b0172a0c06dd0a304a95295d66e804c"
+    },
+    "H9O": {
+      "line": 64131,
+      "end_line": 64212,
+      "body_sha256": "a61f859324ce6849930dab329cef9c11807bf90550c4b65770ec628624033e1d"
+    },
+    "CUP": {
+      "line": 82022,
+      "end_line": 82116,
+      "body_sha256": "86df60b12cbfd35611edbf495deef3b8bb6f845959a4392c0adfe6cb4753d54c"
+    },
+    "WQM": {
+      "line": 35906,
+      "end_line": 35981,
+      "body_sha256": "df943e680a9ac1925991610cc4fd777954b07795ec02c6f8905085506e849dd6"
+    },
+    "XJO": {
+      "line": 76406,
+      "end_line": 76444,
+      "body_sha256": "44cb8b50d8ba2e890896dc5e92239f5a99448e91b1f36cb05a115fefb29a7914"
+    },
+    "ZLO": {
+      "line": 78504,
+      "end_line": 78766,
+      "body_sha256": "986ccdf76d05573416f577459bc0bbc987829c9225302ad097f2022849ceb74c"
+    },
+    "U6P": {
+      "line": 95406,
+      "end_line": 97564,
+      "body_sha256": "68b11c2ba62ce1934763129926fb887bb750f454aa36f050c12b4260870edf47"
+    }
+  },
+  "story_challenge": [
+    {
+      "challenge_stage": 0,
+      "boss_id": 0,
+      "name": "Broodmother",
+      "handler": "WAR",
+      "qualification_expression": "HLE",
+      "line": 132094,
+      "ordinary_travel_gate": false
+    },
+    {
+      "challenge_stage": 1,
+      "boss_id": 1,
+      "name": "Narith",
+      "handler": "AAS",
+      "qualification_expression": "J7E",
+      "line": 133880,
+      "ordinary_travel_gate": false
+    },
+    {
+      "challenge_stage": 2,
+      "boss_id": 2,
+      "name": "Sand Golem",
+      "handler": "BSS",
+      "qualification_expression": "LEE",
+      "line": 134714,
+      "ordinary_travel_gate": false
+    },
+    {
+      "challenge_stage": 3,
+      "boss_id": 3,
+      "name": "Lord Naztar",
+      "handler": "CXS",
+      "qualification_expression": "true",
+      "line": 135446,
+      "ordinary_travel_gate": false
+    },
+    {
+      "challenge_stage": 4,
+      "boss_id": 4,
+      "name": "Karrix",
+      "handler": "FCS",
+      "qualification_expression": "M8E",
+      "line": 136759,
+      "ordinary_travel_gate": false
+    },
+    {
+      "challenge_stage": 5,
+      "boss_id": 6,
+      "name": "Karnos",
+      "handler": "IES",
+      "qualification_expression": "RKE",
+      "line": 138786,
+      "ordinary_travel_gate": false
+    },
+    {
+      "challenge_stage": 6,
+      "boss_id": 5,
+      "name": "Avnos",
+      "handler": "GUS",
+      "qualification_expression": "PPE",
+      "line": 137876,
+      "ordinary_travel_gate": false
+    },
+    {
+      "challenge_stage": 7,
+      "boss_id": 7,
+      "name": "Karavnos",
+      "handler": "K1S",
+      "qualification_expression": "SZE",
+      "line": 140584,
+      "ordinary_travel_gate": false
+    },
+    {
+      "challenge_stage": 8,
+      "boss_id": 8,
+      "name": "Muarki",
+      "handler": "NZS",
+      "qualification_expression": "VRE",
+      "line": 142431,
+      "ordinary_travel_gate": false
+    },
+    {
+      "challenge_stage": 9,
+      "boss_id": 9,
+      "name": "Vjaier",
+      "handler": "O1S",
+      "qualification_expression": "O2S",
+      "line": 143399,
+      "ordinary_travel_gate": false
+    },
+    {
+      "challenge_stage": 10,
+      "boss_id": 10,
+      "name": "Crueltis",
+      "handler": "QMS",
+      "qualification_expression": "AAF",
+      "line": 144457,
+      "ordinary_travel_gate": false
+    },
+    {
+      "challenge_stage": 11,
+      "boss_id": 11,
+      "name": "Tal'navi",
+      "handler": "RVS",
+      "qualification_expression": "CNF",
+      "line": 145480,
+      "ordinary_travel_gate": false
+    },
+    {
+      "challenge_stage": 12,
+      "boss_id": 12,
+      "name": "M'Karsa",
+      "handler": "S7S",
+      "qualification_expression": "DRF",
+      "line": 146365,
+      "ordinary_travel_gate": false
+    },
+    {
+      "challenge_stage": 13,
+      "boss_id": 13,
+      "name": "Ancient Hydra",
+      "handler": "VHS",
+      "qualification_expression": "FKF",
+      "line": 147554,
+      "ordinary_travel_gate": false
+    },
+    {
+      "challenge_stage": 14,
+      "boss_id": 15,
+      "name": "Crypt Fiend",
+      "handler": "B3T",
+      "qualification_expression": "J9F",
+      "line": 151099,
+      "ordinary_travel_gate": false
+    },
+    {
+      "challenge_stage": 15,
+      "boss_id": 16,
+      "name": "Ghoul",
+      "handler": "FJT",
+      "qualification_expression": "M6F",
+      "line": 152880,
+      "ordinary_travel_gate": false
+    },
+    {
+      "challenge_stage": 16,
+      "boss_id": 18,
+      "name": "The Twins",
+      "handler": "QAT",
+      "qualification_expression": "S1F",
+      "line": 159298,
+      "ordinary_travel_gate": false
+    }
+  ],
+  "progress_milestones": [
+    {
+      "from": 0,
+      "to": 1,
+      "handler": "VHQ",
+      "line": 113424
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "handler": "VZQ",
+      "line": 113695
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "handler": "WAQ",
+      "line": 114225
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "handler": "XRQ",
+      "line": 115014
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "handler": "ZFQ",
+      "line": 116865
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "handler": "K1S",
+      "line": 140581
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "handler": "NZS",
+      "line": 142415
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "handler": "RVS",
+      "line": 145485
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "handler": "FMR",
+      "line": 120571
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "handler": "B3T",
+      "line": 151096
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "handler": "FJT",
+      "line": 152877
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "handler": "QAT",
+      "line": 159295
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "handler": "U8Q",
+      "line": 113106
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "handler": "QJR",
+      "line": 128649
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "handler": "RPR",
+      "line": 129326
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "handler": "SRR",
+      "line": 129946
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "handler": "TWR",
+      "line": 130583
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "handler": "UYT",
+      "line": 161828
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "handler": "U7R",
+      "line": 131339
+    }
+  ],
+  "classes": [
+    {
+      "selection_id": 1,
+      "rawcode": "H000",
+      "name": "Arcanist",
+      "selectable": true,
+      "placeholder_symbol": "RFC",
+      "selection_line": 54801,
+      "placement_line": 98088,
+      "forms": []
+    },
+    {
+      "selection_id": 2,
+      "rawcode": "H003",
+      "name": "Warrior",
+      "selectable": true,
+      "placeholder_symbol": "ROC",
+      "selection_line": 54802,
+      "placement_line": 98094,
+      "forms": []
+    },
+    {
+      "selection_id": 3,
+      "rawcode": "H002",
+      "name": "Cleric",
+      "selectable": true,
+      "placeholder_symbol": "RJC",
+      "selection_line": 54803,
+      "placement_line": 98090,
+      "forms": []
+    },
+    {
+      "selection_id": 4,
+      "rawcode": "H001",
+      "name": "Pyromancer",
+      "selectable": true,
+      "placeholder_symbol": "RKC",
+      "selection_line": 54804,
+      "placement_line": 98092,
+      "forms": []
+    },
+    {
+      "selection_id": 5,
+      "rawcode": "H00F",
+      "name": "Hydromancer",
+      "selectable": true,
+      "placeholder_symbol": "RPC",
+      "selection_line": 54805,
+      "placement_line": 98110,
+      "forms": []
+    },
+    {
+      "selection_id": 6,
+      "rawcode": "H044",
+      "name": "Chronowarper",
+      "selectable": true,
+      "placeholder_symbol": "NFC",
+      "selection_line": 54806,
+      "placement_line": 98160,
+      "forms": [
+        "H054"
+      ]
+    },
+    {
+      "selection_id": 7,
+      "rawcode": "H00L",
+      "name": "Phantom Stalker",
+      "selectable": true,
+      "placeholder_symbol": "R6C",
+      "selection_line": 54807,
+      "placement_line": 98114,
+      "forms": []
+    },
+    {
+      "selection_id": 8,
+      "rawcode": "H00J",
+      "name": "Chaotic Knight",
+      "selectable": true,
+      "placeholder_symbol": "RMC",
+      "selection_line": 54808,
+      "placement_line": 98107,
+      "forms": [
+        "H045"
+      ]
+    },
+    {
+      "selection_id": 9,
+      "rawcode": "H00I",
+      "name": "Shadowblade",
+      "selectable": true,
+      "placeholder_symbol": "SXC",
+      "selection_line": 54809,
+      "placement_line": 98105,
+      "forms": []
+    },
+    {
+      "selection_id": 10,
+      "rawcode": "H00H",
+      "name": "Ranger",
+      "selectable": true,
+      "placeholder_symbol": "TGC",
+      "selection_line": 54810,
+      "placement_line": 98103,
+      "forms": []
+    },
+    {
+      "selection_id": 11,
+      "rawcode": "H00G",
+      "name": "Barbarian",
+      "selectable": true,
+      "placeholder_symbol": "R0C",
+      "selection_line": 54811,
+      "placement_line": 98101,
+      "forms": []
+    },
+    {
+      "selection_id": 12,
+      "rawcode": "H00M",
+      "name": "Paladin",
+      "selectable": true,
+      "placeholder_symbol": "R5C",
+      "selection_line": 54812,
+      "placement_line": 98112,
+      "forms": []
+    },
+    {
+      "selection_id": 13,
+      "rawcode": "H00E",
+      "name": "Druid",
+      "selectable": true,
+      "placeholder_symbol": "TJC",
+      "selection_line": 54813,
+      "placement_line": 98096,
+      "forms": [
+        "H00O",
+        "H00P",
+        "H034"
+      ]
+    },
+    {
+      "selection_id": 14,
+      "rawcode": "H042",
+      "name": "Medicaster",
+      "selectable": true,
+      "placeholder_symbol": "QOC",
+      "selection_line": 54814,
+      "placement_line": 98158,
+      "forms": []
+    },
+    {
+      "selection_id": 15,
+      "rawcode": "H04S",
+      "name": "Venomancer",
+      "selectable": true,
+      "placeholder_symbol": "MHC",
+      "selection_line": 54815,
+      "placement_line": 98162,
+      "forms": []
+    },
+    {
+      "selection_id": 16,
+      "rawcode": "H05H",
+      "name": "Aeromancer",
+      "selectable": true,
+      "placeholder_symbol": "X0C",
+      "selection_line": 54816,
+      "placement_line": 98172,
+      "forms": []
+    },
+    {
+      "selection_id": 17,
+      "rawcode": "H05I",
+      "name": "Earthquaker",
+      "selectable": true,
+      "placeholder_symbol": "X1C",
+      "selection_line": 54817,
+      "placement_line": 98174,
+      "forms": []
+    },
+    {
+      "selection_id": 18,
+      "rawcode": "H05J",
+      "name": "Shadow Shaman",
+      "selectable": true,
+      "placeholder_symbol": "X2C",
+      "selection_line": 54818,
+      "placement_line": 98176,
+      "forms": []
+    },
+    {
+      "selection_id": 19,
+      "rawcode": "H05S",
+      "name": "Necromancer",
+      "selectable": false,
+      "placeholder_symbol": "X4C",
+      "selection_line": 54819,
+      "placement_line": 98179,
+      "forms": []
+    },
+    {
+      "selection_id": 20,
+      "rawcode": "H05T",
+      "name": "Fighter",
+      "selectable": false,
+      "placeholder_symbol": "X3C",
+      "selection_line": 54820,
+      "placement_line": 98169,
+      "forms": []
+    }
+  ],
+  "encounter_templates": [
+    {
+      "table": "J6A",
+      "template_id": 1,
+      "rawcode": "n02G",
+      "name": "Gnarlsnout",
+      "region_group": 1,
+      "line": 96049,
+      "reward_override": {
+        "xp": 16,
+        "gold": 15,
+        "line": 96050
+      },
+      "base_unit_inputs": {
+        "level": 3,
+        "HP": 360,
+        "def": 12,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 26327
+    },
+    {
+      "table": "J6A",
+      "template_id": 2,
+      "rawcode": "n010",
+      "name": "Watchman Harris",
+      "region_group": 1,
+      "line": 96058,
+      "reward_override": {
+        "xp": 17,
+        "gold": 17,
+        "line": 96059
+      },
+      "base_unit_inputs": {
+        "level": 4,
+        "HP": 370,
+        "def": 11,
+        "bountydice": 3,
+        "bountysides": 3
+      },
+      "unit_balance_line": 25050
+    },
+    {
+      "table": "J6A",
+      "template_id": 3,
+      "rawcode": "n00I",
+      "name": "Crizzy",
+      "region_group": 1,
+      "line": 96070,
+      "reward_override": {
+        "xp": 17,
+        "gold": 19,
+        "line": 96071
+      },
+      "base_unit_inputs": {
+        "level": 3,
+        "HP": 335,
+        "def": 10,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 24361
+    },
+    {
+      "table": "J6A",
+      "template_id": 4,
+      "rawcode": "n00J",
+      "name": "Haggart",
+      "region_group": 1,
+      "line": 96083,
+      "reward_override": {
+        "xp": 22,
+        "gold": 21,
+        "line": 96084
+      },
+      "base_unit_inputs": {
+        "level": 5,
+        "HP": 625,
+        "def": 12,
+        "bountydice": 3,
+        "bountysides": 3
+      },
+      "unit_balance_line": 24395
+    },
+    {
+      "table": "J6A",
+      "template_id": 5,
+      "rawcode": "n00N",
+      "name": "Krix",
+      "region_group": 2,
+      "line": 96096,
+      "reward_override": {
+        "xp": 25,
+        "gold": 22,
+        "line": 96097
+      },
+      "base_unit_inputs": {
+        "level": 6,
+        "HP": 515,
+        "def": 13,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 24890
+    },
+    {
+      "table": "J6A",
+      "template_id": 6,
+      "rawcode": "n01U",
+      "name": "Black Widow",
+      "region_group": 2,
+      "line": 96109,
+      "reward_override": {
+        "xp": 26,
+        "gold": 22,
+        "line": 96110
+      },
+      "base_unit_inputs": {
+        "level": 6,
+        "HP": 535,
+        "def": 13,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 25845
+    },
+    {
+      "table": "J6A",
+      "template_id": 7,
+      "rawcode": "n02L",
+      "name": "Sludge Mutant",
+      "region_group": 2,
+      "line": 96120,
+      "reward_override": {
+        "xp": 28,
+        "gold": 22,
+        "line": 96123
+      },
+      "base_unit_inputs": {
+        "level": 6,
+        "HP": 550,
+        "def": 13,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 27307
+    },
+    {
+      "table": "J6A",
+      "template_id": 8,
+      "rawcode": "n04K",
+      "name": "Flamecorpse",
+      "region_group": 3,
+      "line": 96133,
+      "reward_override": {
+        "xp": 45,
+        "gold": 35,
+        "line": 96136
+      },
+      "base_unit_inputs": {
+        "level": 13,
+        "HP": 1400,
+        "def": 15,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 27899
+    },
+    {
+      "table": "J6A",
+      "template_id": 9,
+      "rawcode": "n04N",
+      "name": "Lightningcorpse",
+      "region_group": 4,
+      "line": 96146,
+      "reward_override": {
+        "xp": 50,
+        "gold": 35,
+        "line": 96149
+      },
+      "base_unit_inputs": {
+        "level": 13,
+        "HP": 2250,
+        "def": 15,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 28037
+    },
+    {
+      "table": "J6A",
+      "template_id": 10,
+      "rawcode": "n04O",
+      "name": "Venomcorpse",
+      "region_group": 4,
+      "line": 96159,
+      "reward_override": {
+        "xp": 60,
+        "gold": 40,
+        "line": 96162
+      },
+      "base_unit_inputs": {
+        "level": 14,
+        "HP": 2700,
+        "def": 17,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 28071
+    },
+    {
+      "table": "J6A",
+      "template_id": 11,
+      "rawcode": "n04P",
+      "name": "Frostcorpse",
+      "region_group": 4,
+      "line": 96172,
+      "reward_override": {
+        "xp": 55,
+        "gold": 35,
+        "line": 96175
+      },
+      "base_unit_inputs": {
+        "level": 13,
+        "HP": 2250,
+        "def": 15,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 28105
+    },
+    {
+      "table": "J6A",
+      "template_id": 12,
+      "rawcode": "n01D",
+      "name": "Stormlord Larik",
+      "region_group": 5,
+      "line": 96187,
+      "reward_override": {
+        "xp": 60,
+        "gold": 45,
+        "line": 96188
+      },
+      "base_unit_inputs": {
+        "level": 16,
+        "HP": 2500,
+        "def": 16,
+        "bountydice": 3,
+        "bountysides": 3
+      },
+      "unit_balance_line": 28674
+    },
+    {
+      "table": "J6A",
+      "template_id": 13,
+      "rawcode": "n01E",
+      "name": "Windlord Matrix",
+      "region_group": 5,
+      "line": 96198,
+      "reward_override": {
+        "xp": 64,
+        "gold": 49,
+        "line": 96199
+      },
+      "base_unit_inputs": {
+        "level": 16,
+        "HP": 2500,
+        "def": 14,
+        "bountydice": 3,
+        "bountysides": 3
+      },
+      "unit_balance_line": 28708
+    },
+    {
+      "table": "J6A",
+      "template_id": 14,
+      "rawcode": "n01G",
+      "name": "Wraithlord Krogo",
+      "region_group": 5,
+      "line": 96209,
+      "reward_override": {
+        "xp": 68,
+        "gold": 54,
+        "line": 96210
+      },
+      "base_unit_inputs": {
+        "level": 16,
+        "HP": 2750,
+        "def": 15,
+        "bountydice": 3,
+        "bountysides": 3
+      },
+      "unit_balance_line": 28790
+    },
+    {
+      "table": "J6A",
+      "template_id": 15,
+      "rawcode": "n01A",
+      "name": "Warlord Krant",
+      "region_group": 5,
+      "line": 96220,
+      "reward_override": {
+        "xp": 72,
+        "gold": 58,
+        "line": 96221
+      },
+      "base_unit_inputs": {
+        "level": 16,
+        "HP": 4000,
+        "def": 19,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 28640
+    },
+    {
+      "table": "J6A",
+      "template_id": 16,
+      "rawcode": "n017",
+      "name": "Naga General",
+      "region_group": 5,
+      "line": 96233,
+      "reward_override": {
+        "xp": 45,
+        "gold": 50,
+        "line": 96234
+      },
+      "base_unit_inputs": {
+        "level": 16,
+        "HP": 2825,
+        "def": 16,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 25481
+    },
+    {
+      "table": "J6A",
+      "template_id": 17,
+      "rawcode": "n018",
+      "name": "Naga Scout",
+      "region_group": 5,
+      "line": 96246,
+      "reward_override": {
+        "xp": 20,
+        "gold": 10,
+        "line": 96247
+      },
+      "base_unit_inputs": {
+        "level": 16,
+        "HP": 1000,
+        "def": 15,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 25515
+    },
+    {
+      "table": "J6A",
+      "template_id": 18,
+      "rawcode": "n01H",
+      "name": "Warlord Juntar",
+      "region_group": 5,
+      "line": 96258,
+      "reward_override": {
+        "xp": 40,
+        "gold": 65,
+        "line": 96259
+      },
+      "base_unit_inputs": {
+        "level": 17,
+        "HP": 4250,
+        "def": 18,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 28879
+    },
+    {
+      "table": "J6A",
+      "template_id": 19,
+      "rawcode": "n036",
+      "name": "Razzick",
+      "region_group": 1,
+      "line": 96271,
+      "reward_override": {
+        "xp": 22,
+        "gold": 21,
+        "line": 96272
+      },
+      "base_unit_inputs": {
+        "level": 5,
+        "HP": 500,
+        "def": 13,
+        "bountydice": 3,
+        "bountysides": 3
+      },
+      "unit_balance_line": 29029
+    },
+    {
+      "table": "J6A",
+      "template_id": 20,
+      "rawcode": "n037",
+      "name": "Risen Zombie",
+      "region_group": 3,
+      "line": 96284,
+      "reward_override": {
+        "xp": 15,
+        "gold": 15,
+        "line": 96285
+      },
+      "base_unit_inputs": {
+        "level": 12,
+        "HP": 550,
+        "def": 15,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 29192
+    },
+    {
+      "table": "J6A",
+      "template_id": 21,
+      "rawcode": "n038",
+      "name": "Flame Elemental",
+      "region_group": 5,
+      "line": 96296,
+      "reward_override": {
+        "xp": 45,
+        "gold": 120,
+        "line": 96297
+      },
+      "base_unit_inputs": {
+        "level": 17,
+        "HP": 4125,
+        "def": 19,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 29226
+    },
+    {
+      "table": "J6A",
+      "template_id": 22,
+      "rawcode": "n03G",
+      "name": "Queen Valin",
+      "region_group": 6,
+      "line": 96309,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 20,
+        "HP": 3750,
+        "def": 18,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 29567
+    },
+    {
+      "table": "J6A",
+      "template_id": 23,
+      "rawcode": "n03F",
+      "name": "Lord Myron",
+      "region_group": 6,
+      "line": 96319,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 20,
+        "HP": 4250,
+        "def": 20,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 29533
+    },
+    {
+      "table": "J6A",
+      "template_id": 24,
+      "rawcode": "n03H",
+      "name": "Lord Naztar",
+      "region_group": 6,
+      "line": 96329,
+      "reward_override": {
+        "xp": 80,
+        "gold": 400,
+        "line": 96330
+      },
+      "base_unit_inputs": {
+        "level": 21,
+        "HP": 5000,
+        "def": 21,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 29601
+    },
+    {
+      "table": "J6A",
+      "template_id": 25,
+      "rawcode": "n049",
+      "name": "Flame Lord",
+      "region_group": 7,
+      "line": 96341,
+      "reward_override": {
+        "xp": 45,
+        "gold": 260,
+        "line": 96342
+      },
+      "base_unit_inputs": {
+        "level": 24,
+        "HP": 5250,
+        "def": 23,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 30454
+    },
+    {
+      "table": "J6A",
+      "template_id": 26,
+      "rawcode": "n052",
+      "name": "Frost Lord",
+      "region_group": 7,
+      "line": 96354,
+      "reward_override": {
+        "xp": 45,
+        "gold": 260,
+        "line": 96355
+      },
+      "base_unit_inputs": {
+        "level": 24,
+        "HP": 5250,
+        "def": 23,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 30839
+    },
+    {
+      "table": "J6A",
+      "template_id": 27,
+      "rawcode": "n013",
+      "name": "Guardian Statue",
+      "region_group": 9,
+      "line": 96366,
+      "reward_override": {
+        "xp": 1,
+        "gold": 350,
+        "line": 96367
+      },
+      "base_unit_inputs": {
+        "level": 30,
+        "HP": 47000,
+        "def": 28,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 25366
+    },
+    {
+      "table": "J6A",
+      "template_id": 28,
+      "rawcode": "n02T",
+      "name": "Brutal Tidal Makrura",
+      "region_group": 9,
+      "line": 96377,
+      "reward_override": {
+        "xp": 100,
+        "gold": 450,
+        "line": 96378
+      },
+      "base_unit_inputs": {
+        "level": 30,
+        "HP": 21833,
+        "def": 55,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 33194
+    },
+    {
+      "table": "J6A",
+      "template_id": 29,
+      "rawcode": "n02U",
+      "name": "Brutal Tidal Murloc Ravager",
+      "region_group": 9,
+      "line": 96389,
+      "reward_override": {
+        "xp": 100,
+        "gold": 450,
+        "line": 96390
+      },
+      "base_unit_inputs": {
+        "level": 30,
+        "HP": 18504,
+        "def": 30,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 33228
+    },
+    {
+      "table": "J6A",
+      "template_id": 30,
+      "rawcode": "n040",
+      "name": "Savage Tidal Murloc Flesheater",
+      "region_group": 9,
+      "line": 96401,
+      "reward_override": {
+        "xp": 150,
+        "gold": 525,
+        "line": 96402
+      },
+      "base_unit_inputs": {
+        "level": 30,
+        "HP": 34375,
+        "def": 30,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 33475
+    },
+    {
+      "table": "J6A",
+      "template_id": 31,
+      "rawcode": "n05K",
+      "name": "Savage Tidal Reefwalker",
+      "region_group": 9,
+      "line": 96412,
+      "reward_override": {
+        "xp": 150,
+        "gold": 525,
+        "line": 96413
+      },
+      "base_unit_inputs": {
+        "level": 30,
+        "HP": 33333,
+        "def": 30,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 33508
+    },
+    {
+      "table": "J6A",
+      "template_id": 32,
+      "rawcode": "n03J",
+      "name": "Phantasmal Spirit",
+      "region_group": 9,
+      "line": 96425,
+      "reward_override": {
+        "xp": 47,
+        "gold": 350,
+        "line": 96426
+      },
+      "base_unit_inputs": {
+        "level": 30,
+        "HP": 39375,
+        "def": 25,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 33441
+    },
+    {
+      "table": "J6A",
+      "template_id": 33,
+      "rawcode": "n089",
+      "name": "Big Stone",
+      "region_group": 11,
+      "line": 96436,
+      "reward_override": {
+        "xp": 0,
+        "gold": 100,
+        "line": 96437
+      },
+      "base_unit_inputs": {
+        "level": 42,
+        "HP": 87750,
+        "def": 100,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 38499
+    },
+    {
+      "table": "J6A",
+      "template_id": 34,
+      "rawcode": "n08A",
+      "name": "Orc Catapult",
+      "region_group": 14,
+      "line": 96446,
+      "reward_override": {
+        "xp": 0,
+        "gold": 890,
+        "line": 96447
+      },
+      "base_unit_inputs": {
+        "level": 42,
+        "HP": 44550,
+        "def": 100,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 38531
+    },
+    {
+      "table": "J6A",
+      "template_id": 35,
+      "rawcode": "n08B",
+      "name": "Mystic Locke",
+      "region_group": 14,
+      "line": 96456,
+      "reward_override": {
+        "xp": 0,
+        "gold": 890,
+        "line": 96457
+      },
+      "base_unit_inputs": {
+        "level": 42,
+        "HP": 111375,
+        "def": 30,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 38564
+    },
+    {
+      "table": "J6A",
+      "template_id": 36,
+      "rawcode": "n08C",
+      "name": "Pandaren Adu",
+      "region_group": 14,
+      "line": 96468,
+      "reward_override": {
+        "xp": 0,
+        "gold": 890,
+        "line": 96469
+      },
+      "base_unit_inputs": {
+        "level": 42,
+        "HP": 148500,
+        "def": 50,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 38598
+    },
+    {
+      "table": "J8A",
+      "template_id": 1,
+      "rawcode": "n02I",
+      "name": "Mature Spider Hatchling",
+      "region_group": 2,
+      "line": 96478,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 6,
+        "HP": 100,
+        "def": 13,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 27193
+    },
+    {
+      "table": "J8A",
+      "template_id": 2,
+      "rawcode": "n02K",
+      "name": "Spider Hatchling",
+      "region_group": 2,
+      "line": 96486,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 6,
+        "HP": 80,
+        "def": 11,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 27224
+    },
+    {
+      "table": "J8A",
+      "template_id": 3,
+      "rawcode": "n02H",
+      "name": "Broodmother Egg",
+      "region_group": 2,
+      "line": 96494,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 6,
+        "HP": 65,
+        "def": 10,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 27165
+    },
+    {
+      "table": "J8A",
+      "template_id": 4,
+      "rawcode": "n02M",
+      "name": "Mini Sludge Mutant",
+      "region_group": 2,
+      "line": 96502,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 6,
+        "HP": 85,
+        "def": 10,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 27339
+    },
+    {
+      "table": "J8A",
+      "template_id": 5,
+      "rawcode": "n04S",
+      "name": "Element: Fire",
+      "region_group": 4,
+      "line": 96508,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 15,
+        "HP": 900,
+        "def": 12,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 28278
+    },
+    {
+      "table": "J8A",
+      "template_id": 6,
+      "rawcode": "n04T",
+      "name": "Element: Ice",
+      "region_group": 4,
+      "line": 96516,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 15,
+        "HP": 900,
+        "def": 12,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 28311
+    },
+    {
+      "table": "J8A",
+      "template_id": 7,
+      "rawcode": "n04U",
+      "name": "Element: Lightning",
+      "region_group": 4,
+      "line": 96524,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 15,
+        "HP": 900,
+        "def": 12,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 28344
+    },
+    {
+      "table": "J8A",
+      "template_id": 8,
+      "rawcode": "n04V",
+      "name": "Element: Poison",
+      "region_group": 4,
+      "line": 96532,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 15,
+        "HP": 900,
+        "def": 12,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 28377
+    },
+    {
+      "table": "J8A",
+      "template_id": 9,
+      "rawcode": "n02P",
+      "name": "Rock Shard Spawnling",
+      "region_group": 5,
+      "line": 96540,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 6,
+        "HP": 160,
+        "def": 12,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 28972
+    },
+    {
+      "table": "J8A",
+      "template_id": 10,
+      "rawcode": "n039",
+      "name": "Fire Elemental",
+      "region_group": 5,
+      "line": 96548,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 17,
+        "HP": 100,
+        "def": 17,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 29259
+    },
+    {
+      "table": "J8A",
+      "template_id": 11,
+      "rawcode": "n04Y",
+      "name": "Ice Barrier",
+      "region_group": 4,
+      "line": 96556,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 15,
+        "HP": 85,
+        "def": 18,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 28530
+    },
+    {
+      "table": "J8A",
+      "template_id": 12,
+      "rawcode": "o00I",
+      "name": "Healing Ward",
+      "region_group": 7,
+      "line": 96565,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "HP": 325,
+        "def": 16
+      },
+      "unit_balance_line": 29883
+    },
+    {
+      "table": "J8A",
+      "template_id": 13,
+      "rawcode": "o00J",
+      "name": "Serpent Ward",
+      "region_group": 7,
+      "line": 96573,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 1,
+        "HP": 400,
+        "def": 16,
+        "bountydice": 6,
+        "bountysides": 3
+      },
+      "unit_balance_line": 29902
+    },
+    {
+      "table": "J8A",
+      "template_id": 14,
+      "rawcode": "n03Q",
+      "name": "Mini Scorpion",
+      "region_group": 7,
+      "line": 96581,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 23,
+        "HP": 400,
+        "def": 5,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 29975
+    },
+    {
+      "table": "J8A",
+      "template_id": 15,
+      "rawcode": "n03S",
+      "name": "Ancient Scorpion",
+      "region_group": 7,
+      "line": 96588,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 23,
+        "HP": 685,
+        "def": 25,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 30006
+    },
+    {
+      "table": "J8A",
+      "template_id": 16,
+      "rawcode": "n03V",
+      "name": "Meteor Shard",
+      "region_group": 7,
+      "line": 96595,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 23,
+        "HP": 700,
+        "def": 2,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 30070
+    },
+    {
+      "table": "J8A",
+      "template_id": 17,
+      "rawcode": "n048",
+      "name": "Fire Elemental",
+      "region_group": 7,
+      "line": 96604,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 22,
+        "HP": 700,
+        "def": 17,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 30423
+    },
+    {
+      "table": "J8A",
+      "template_id": 18,
+      "rawcode": "n04A",
+      "name": "Frost Tomb",
+      "region_group": 7,
+      "line": 96612,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 24,
+        "HP": 90,
+        "def": 19,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 30487
+    },
+    {
+      "table": "J8A",
+      "template_id": 19,
+      "rawcode": "h02U",
+      "name": "Frost Bolt",
+      "region_group": 7,
+      "line": 96621,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 2,
+        "HP": 335,
+        "def": 15,
+        "bountydice": 6,
+        "bountysides": 3
+      },
+      "unit_balance_line": 30670
+    },
+    {
+      "table": "J8A",
+      "template_id": 20,
+      "rawcode": "n051",
+      "name": "Ice Elemental",
+      "region_group": 7,
+      "line": 96628,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 22,
+        "HP": 1000,
+        "def": 22,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 30782
+    },
+    {
+      "table": "J8A",
+      "template_id": 21,
+      "rawcode": "n051",
+      "name": "Ice Elemental",
+      "region_group": 7,
+      "line": 96636,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 22,
+        "HP": 1000,
+        "def": 22,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 30782
+    },
+    {
+      "table": "J8A",
+      "template_id": 22,
+      "rawcode": "n058",
+      "name": "Frost Block",
+      "region_group": 7,
+      "line": 96644,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 27,
+        "HP": 375,
+        "def": 30,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 31080
+    },
+    {
+      "table": "J8A",
+      "template_id": 23,
+      "rawcode": "n05A",
+      "name": "Fire Elemental",
+      "region_group": 7,
+      "line": 96653,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 26,
+        "HP": 3150,
+        "def": 20,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 31128
+    },
+    {
+      "table": "J8A",
+      "template_id": 24,
+      "rawcode": "o00M",
+      "name": "Healing Ward",
+      "region_group": 7,
+      "line": 96661,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "HP": 525
+      },
+      "unit_balance_line": 31341
+    },
+    {
+      "table": "J8A",
+      "template_id": 25,
+      "rawcode": "o00N",
+      "name": "Serpent Ward",
+      "region_group": 7,
+      "line": 96669,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 1,
+        "HP": 275,
+        "bountydice": 6,
+        "bountysides": 3
+      },
+      "unit_balance_line": 31361
+    },
+    {
+      "table": "J8A",
+      "template_id": 27,
+      "rawcode": "n05H",
+      "name": "Stone Confinement",
+      "region_group": 7,
+      "line": 96679,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 27,
+        "HP": 375,
+        "def": 20,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 31386
+    },
+    {
+      "table": "J8A",
+      "template_id": 28,
+      "rawcode": "n01N",
+      "name": "Mini Thundering Earth Elemental",
+      "region_group": 8,
+      "line": 96688,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 28,
+        "HP": 192,
+        "def": 30,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 31808
+    },
+    {
+      "table": "J8A",
+      "template_id": 29,
+      "rawcode": "n01O",
+      "name": "Water Elemental",
+      "region_group": 8,
+      "line": 96695,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 28,
+        "HP": 1600,
+        "def": 25,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 31839
+    },
+    {
+      "table": "J8A",
+      "template_id": 30,
+      "rawcode": "n01V",
+      "name": "Portal",
+      "region_group": 8,
+      "line": 96702,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 28,
+        "HP": 1539,
+        "def": 15,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 31974
+    },
+    {
+      "table": "J8A",
+      "template_id": 31,
+      "rawcode": "n01X",
+      "name": "Centaur Warrior",
+      "region_group": 8,
+      "line": 96711,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 28,
+        "HP": 1320,
+        "def": 35,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 32005
+    },
+    {
+      "table": "J8A",
+      "template_id": 32,
+      "rawcode": "n02X",
+      "name": "Iron Net",
+      "region_group": 8,
+      "line": 96719,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 29,
+        "HP": 600,
+        "def": 30,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 32105
+    },
+    {
+      "table": "J8A",
+      "template_id": 33,
+      "rawcode": "n00Q",
+      "name": "Centaur Elite Warrior",
+      "region_group": 8,
+      "line": 96728,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 28,
+        "HP": 1800,
+        "def": 38,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 32341
+    },
+    {
+      "table": "J8A",
+      "template_id": 34,
+      "rawcode": "n00R",
+      "name": "Centaur Elite Mystic",
+      "region_group": 8,
+      "line": 96735,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 28,
+        "HP": 1530,
+        "def": 18,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 32375
+    },
+    {
+      "table": "J8A",
+      "template_id": 35,
+      "rawcode": "n00S",
+      "name": "Centaur Elite Ranger",
+      "region_group": 8,
+      "line": 96742,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 28,
+        "HP": 1710,
+        "def": 38,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 32409
+    },
+    {
+      "table": "J8A",
+      "template_id": 36,
+      "rawcode": "n00T",
+      "name": "Centaur Elite Priest",
+      "region_group": 8,
+      "line": 96749,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 28,
+        "HP": 1320,
+        "def": 18,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 32443
+    },
+    {
+      "table": "J8A",
+      "template_id": 37,
+      "rawcode": "n00P",
+      "name": "Poison Snake",
+      "region_group": 8,
+      "line": 96756,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "HP": 240
+      },
+      "unit_balance_line": 32323
+    },
+    {
+      "table": "J8A",
+      "template_id": 38,
+      "rawcode": "n014",
+      "name": "Rock Golem Shardling",
+      "region_group": 8,
+      "line": 96763,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 28,
+        "HP": 1050,
+        "def": 20,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 32510
+    },
+    {
+      "table": "J8A",
+      "template_id": 39,
+      "rawcode": "n015",
+      "name": "Living Boulder",
+      "region_group": 8,
+      "line": 96771,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 30,
+        "HP": 2422,
+        "def": 34
+      },
+      "unit_balance_line": 32541
+    },
+    {
+      "table": "J8A",
+      "template_id": 40,
+      "rawcode": "n02W",
+      "name": "Wave Elemental",
+      "region_group": 9,
+      "line": 96780,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 31,
+        "HP": 3190,
+        "def": 20,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 33321
+    },
+    {
+      "table": "J8A",
+      "template_id": 41,
+      "rawcode": "n05Q",
+      "name": "Otherworldly Servant",
+      "region_group": 9,
+      "line": 96788,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 32,
+        "HP": 3718,
+        "def": 25,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 33664
+    },
+    {
+      "table": "J8A",
+      "template_id": 42,
+      "rawcode": "n05R",
+      "name": "Otherworldly Being",
+      "region_group": 9,
+      "line": 96795,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 32,
+        "HP": 6060,
+        "def": 30,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 33695
+    },
+    {
+      "table": "J8A",
+      "template_id": 43,
+      "rawcode": "n05S",
+      "name": "Unstable Otherworldly Being",
+      "region_group": 9,
+      "line": 96802,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 32,
+        "HP": 1800,
+        "def": 30,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 33726
+    },
+    {
+      "table": "J8A",
+      "template_id": 44,
+      "rawcode": "n05V",
+      "name": "Shadow Orb",
+      "region_group": 9,
+      "line": 96809,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 33,
+        "HP": 14700,
+        "def": 32,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 33852
+    },
+    {
+      "table": "J8A",
+      "template_id": 45,
+      "rawcode": "n05W",
+      "name": "Shadowy Being from the Depths",
+      "region_group": 9,
+      "line": 96817,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 33,
+        "HP": 7704,
+        "def": 31,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 33881
+    },
+    {
+      "table": "J8A",
+      "template_id": 46,
+      "rawcode": "n05Y",
+      "name": "Ball of Light",
+      "region_group": 9,
+      "line": 96824,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 32,
+        "HP": 390,
+        "def": 20,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 33942
+    },
+    {
+      "table": "J8A",
+      "template_id": 47,
+      "rawcode": "n068",
+      "name": "Mini Ghoul",
+      "region_group": 10,
+      "line": 96832,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 33,
+        "HP": 850,
+        "def": 31,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 34852
+    },
+    {
+      "table": "J8A",
+      "template_id": 48,
+      "rawcode": "n069",
+      "name": "Ghoul Champion",
+      "region_group": 10,
+      "line": 96840,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 33,
+        "HP": 2500,
+        "def": 31,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 34883
+    },
+    {
+      "table": "J8A",
+      "template_id": 49,
+      "rawcode": "n06E",
+      "name": "Mini Crypt Fiend",
+      "region_group": 10,
+      "line": 96848,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 33,
+        "HP": 1500000,
+        "def": 38,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 35027
+    },
+    {
+      "table": "J8A",
+      "template_id": 50,
+      "rawcode": "n06I",
+      "name": "Ghoul",
+      "region_group": 10,
+      "line": 96856,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 34,
+        "HP": 500000,
+        "def": 33,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 35108
+    },
+    {
+      "table": "J8A",
+      "template_id": 51,
+      "rawcode": "n06D",
+      "name": "Dusk Spirit",
+      "region_group": 10,
+      "line": 96864,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 30,
+        "HP": 5880,
+        "def": 34
+      },
+      "unit_balance_line": 34999
+    },
+    {
+      "table": "J8A",
+      "template_id": 52,
+      "rawcode": "n072",
+      "name": "Arcane Mine",
+      "region_group": 10,
+      "line": 96872,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 35,
+        "HP": 17500,
+        "def": 20
+      },
+      "unit_balance_line": 36239
+    },
+    {
+      "table": "J8A",
+      "template_id": 53,
+      "rawcode": "n06Q",
+      "name": "Totem",
+      "region_group": 10,
+      "line": 96882,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 33,
+        "HP": 18770,
+        "def": 32,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 35379
+    },
+    {
+      "table": "J8A",
+      "template_id": 54,
+      "rawcode": "n06U",
+      "name": "Dawn Spirit",
+      "region_group": 10,
+      "line": 96891,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 30,
+        "HP": 5880,
+        "def": 34
+      },
+      "unit_balance_line": 35561
+    },
+    {
+      "table": "J8A",
+      "template_id": 55,
+      "rawcode": "n06V",
+      "name": "Twisting Wave",
+      "region_group": 10,
+      "line": 96899,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 35,
+        "HP": 4000,
+        "def": 34
+      },
+      "unit_balance_line": 36047
+    },
+    {
+      "table": "J8A",
+      "template_id": 56,
+      "rawcode": "n06W",
+      "name": "Hell Gate",
+      "region_group": 10,
+      "line": 96908,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 35,
+        "HP": 12000,
+        "def": 25
+      },
+      "unit_balance_line": 36076
+    },
+    {
+      "table": "J8A",
+      "template_id": 57,
+      "rawcode": "n06Y",
+      "name": "Acolyte of Death",
+      "region_group": 10,
+      "line": 96916,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 35,
+        "HP": 7000,
+        "def": 20
+      },
+      "unit_balance_line": 36129
+    },
+    {
+      "table": "J8A",
+      "template_id": 58,
+      "rawcode": "n06X",
+      "name": "Girl",
+      "region_group": 10,
+      "line": 96926,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 35,
+        "HP": 18000
+      },
+      "unit_balance_line": 36104
+    },
+    {
+      "table": "J8A",
+      "template_id": 59,
+      "rawcode": "n06Z",
+      "name": "Torch",
+      "region_group": 10,
+      "line": 96936,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 35,
+        "HP": 2000
+      },
+      "unit_balance_line": 36157
+    },
+    {
+      "table": "J8A",
+      "template_id": 60,
+      "rawcode": "n070",
+      "name": "Evil Spirit",
+      "region_group": 10,
+      "line": 96945,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 35,
+        "HP": 33950,
+        "def": 35
+      },
+      "unit_balance_line": 36184
+    },
+    {
+      "table": "J8A",
+      "template_id": 61,
+      "rawcode": "n071",
+      "name": "Devil's Cage",
+      "region_group": 10,
+      "line": 96954,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 35,
+        "HP": 50000,
+        "def": 25
+      },
+      "unit_balance_line": 36212
+    },
+    {
+      "table": "J8A",
+      "template_id": 62,
+      "rawcode": "n06P",
+      "name": "Ancient Totem",
+      "region_group": 10,
+      "line": 96963,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 35,
+        "HP": 25725,
+        "def": 25
+      },
+      "unit_balance_line": 36264
+    },
+    {
+      "table": "J8A",
+      "template_id": 63,
+      "rawcode": "n073",
+      "name": "Spirit Bird",
+      "region_group": 10,
+      "line": 96972,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 35,
+        "HP": 10000
+      },
+      "unit_balance_line": 36289
+    },
+    {
+      "table": "J8A",
+      "template_id": 64,
+      "rawcode": "n074",
+      "name": "Magic Energy",
+      "region_group": 10,
+      "line": 96981,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 35,
+        "HP": 20000,
+        "def": 20
+      },
+      "unit_balance_line": 36313
+    },
+    {
+      "table": "J8A",
+      "template_id": 65,
+      "rawcode": "n075",
+      "name": "Dark Ghost",
+      "region_group": 10,
+      "line": 96991,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 35,
+        "HP": 50000,
+        "def": 25
+      },
+      "unit_balance_line": 36337
+    },
+    {
+      "table": "J8A",
+      "template_id": 66,
+      "rawcode": "n076",
+      "name": "Rune of Hope",
+      "region_group": 10,
+      "line": 97000,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 35,
+        "HP": 2000,
+        "def": 25
+      },
+      "unit_balance_line": 36363
+    },
+    {
+      "table": "J8A",
+      "template_id": 67,
+      "rawcode": "n077",
+      "name": "Rune of Despair",
+      "region_group": 10,
+      "line": 97010,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 35,
+        "HP": 2000,
+        "def": 25
+      },
+      "unit_balance_line": 36391
+    },
+    {
+      "table": "J8A",
+      "template_id": 68,
+      "rawcode": "n078",
+      "name": "Blood Beast",
+      "region_group": 10,
+      "line": 97020,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 35,
+        "HP": 6000,
+        "def": 20
+      },
+      "unit_balance_line": 36419
+    },
+    {
+      "table": "J8A",
+      "template_id": 69,
+      "rawcode": "n079",
+      "name": "Shadow Dummy",
+      "region_group": 10,
+      "line": 97030,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 35,
+        "HP": 50000
+      },
+      "unit_balance_line": 36447
+    },
+    {
+      "table": "J8A",
+      "template_id": 70,
+      "rawcode": "n07B",
+      "name": "Ice Block",
+      "region_group": 10,
+      "line": 97039,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 24,
+        "HP": 3000,
+        "def": 40,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 36584
+    },
+    {
+      "table": "J8A",
+      "template_id": 71,
+      "rawcode": "n07C",
+      "name": "Frost Mirage",
+      "region_group": 10,
+      "line": 97049,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 24,
+        "HP": 6000,
+        "def": 40,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 36616
+    },
+    {
+      "table": "J8A",
+      "template_id": 72,
+      "rawcode": "n07F",
+      "name": "Sun Incarnation",
+      "region_group": 10,
+      "line": 97058,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 35,
+        "HP": 16500,
+        "def": 50
+      },
+      "unit_balance_line": 36766
+    },
+    {
+      "table": "J8A",
+      "template_id": 73,
+      "rawcode": "n07G",
+      "name": "Sun Prison",
+      "region_group": 10,
+      "line": 97067,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 35,
+        "HP": 3000,
+        "def": 19,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 36791
+    },
+    {
+      "table": "J8A",
+      "template_id": 74,
+      "rawcode": "n08R",
+      "name": "Phantasmal Nightmare",
+      "region_group": 10,
+      "line": 97076,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 20,
+        "HP": 6666,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 40000
+    },
+    {
+      "table": "J8A",
+      "template_id": 75,
+      "rawcode": "n08V",
+      "name": "Cannon Turret",
+      "region_group": 10,
+      "line": 97085,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 50,
+        "HP": 60000,
+        "def": 100,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 40296
+    },
+    {
+      "table": "J8A",
+      "template_id": 76,
+      "rawcode": "n08X",
+      "name": "Repair Robot",
+      "region_group": 10,
+      "line": 97094,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 50,
+        "HP": 5462,
+        "def": 25,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 40437
+    },
+    {
+      "table": "J8A",
+      "template_id": 77,
+      "rawcode": "n08Z",
+      "name": "Poison Wisp",
+      "region_group": 10,
+      "line": 97103,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 33,
+        "HP": 37500,
+        "def": 50,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 40578
+    },
+    {
+      "table": "J8A",
+      "template_id": 78,
+      "rawcode": "n090",
+      "name": "Soul Crystal",
+      "region_group": 10,
+      "line": 97113,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 33,
+        "HP": 312500,
+        "def": 50,
+        "bountydice": 1,
+        "bountysides": 3
+      },
+      "unit_balance_line": 40662
+    },
+    {
+      "table": "J7A",
+      "template_id": 1,
+      "rawcode": "n00M",
+      "name": "Broodmother",
+      "region_group": 2,
+      "line": 97124,
+      "reward_override": {
+        "xp": 60,
+        "gold": 50,
+        "line": 97125
+      },
+      "base_unit_inputs": {
+        "level": 8,
+        "HP": 2650,
+        "def": 15,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 24857
+    },
+    {
+      "table": "J7A",
+      "template_id": 2,
+      "rawcode": "n04W",
+      "name": "Narith",
+      "region_group": 4,
+      "line": 97133,
+      "reward_override": {
+        "xp": 70,
+        "gold": 150,
+        "line": 97134
+      },
+      "base_unit_inputs": {
+        "level": 15,
+        "HP": 6500,
+        "def": 16,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 28410
+    },
+    {
+      "table": "J7A",
+      "template_id": 3,
+      "rawcode": "n04X",
+      "name": "Shade of Narith",
+      "region_group": 4,
+      "line": 97142,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 15,
+        "HP": 6500,
+        "def": 16,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 28443
+    },
+    {
+      "table": "J7A",
+      "template_id": 4,
+      "rawcode": "n026",
+      "name": "Sand Golem",
+      "region_group": 5,
+      "line": 97150,
+      "reward_override": {
+        "xp": 70,
+        "gold": 200,
+        "line": 97151
+      },
+      "base_unit_inputs": {
+        "level": 19,
+        "HP": 7000,
+        "def": 18,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 28913
+    },
+    {
+      "table": "J7A",
+      "template_id": 5,
+      "rawcode": "n03P",
+      "name": "Karrix",
+      "region_group": 7,
+      "line": 97159,
+      "reward_override": {
+        "xp": 70,
+        "gold": 255,
+        "line": 97160
+      },
+      "base_unit_inputs": {
+        "level": 23,
+        "HP": 10000,
+        "def": 20,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 29942
+    },
+    {
+      "table": "J7A",
+      "template_id": 6,
+      "rawcode": "n03U",
+      "name": "Avnos",
+      "region_group": 7,
+      "line": 97168,
+      "reward_override": {
+        "xp": 70,
+        "gold": 300,
+        "line": 97169
+      },
+      "base_unit_inputs": {
+        "level": 25,
+        "HP": 11000,
+        "def": 23,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 30037
+    },
+    {
+      "table": "J7A",
+      "template_id": 7,
+      "rawcode": "n04B",
+      "name": "Karnos",
+      "region_group": 7,
+      "line": 97177,
+      "reward_override": {
+        "xp": 70,
+        "gold": 300,
+        "line": 97178
+      },
+      "base_unit_inputs": {
+        "level": 25,
+        "HP": 10000,
+        "def": 22,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 30518
+    },
+    {
+      "table": "J7A",
+      "template_id": 8,
+      "rawcode": "n054",
+      "name": "Avnos",
+      "region_group": 7,
+      "line": 97186,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 27,
+        "HP": 12500,
+        "def": 25,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 30931
+    },
+    {
+      "table": "J7A",
+      "template_id": 9,
+      "rawcode": "n055",
+      "name": "Karnos",
+      "region_group": 7,
+      "line": 97194,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 27,
+        "HP": 12500,
+        "def": 25,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 30963
+    },
+    {
+      "table": "J7A",
+      "template_id": 10,
+      "rawcode": "n053",
+      "name": "Karavnos",
+      "region_group": 7,
+      "line": 97202,
+      "reward_override": {
+        "xp": 100,
+        "gold": 365,
+        "line": 97203
+      },
+      "base_unit_inputs": {
+        "level": 26,
+        "HP": 16500,
+        "def": 25,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 30898
+    },
+    {
+      "table": "J7A",
+      "template_id": 11,
+      "rawcode": "n05B",
+      "name": "Muarki",
+      "region_group": 7,
+      "line": 97211,
+      "reward_override": {
+        "xp": 150,
+        "gold": 400,
+        "line": 97212
+      },
+      "base_unit_inputs": {
+        "level": 27,
+        "HP": 22500,
+        "def": 27,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 31176
+    },
+    {
+      "table": "J7A",
+      "template_id": 12,
+      "rawcode": "n05C",
+      "name": "Gul'tark",
+      "region_group": 7,
+      "line": 97220,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 27,
+        "HP": 7000,
+        "def": 30,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 31209
+    },
+    {
+      "table": "J7A",
+      "template_id": 13,
+      "rawcode": "n05D",
+      "name": "Navel'ti",
+      "region_group": 7,
+      "line": 97228,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 27,
+        "HP": 6300,
+        "def": 25,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 31242
+    },
+    {
+      "table": "J7A",
+      "template_id": 14,
+      "rawcode": "n05F",
+      "name": "Barachi",
+      "region_group": 7,
+      "line": 97236,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 27,
+        "HP": 5400,
+        "def": 30,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 31308
+    },
+    {
+      "table": "J7A",
+      "template_id": 15,
+      "rawcode": "n05E",
+      "name": "Vujo'a",
+      "region_group": 7,
+      "line": 97244,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 27,
+        "HP": 6300,
+        "def": 25,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 31275
+    },
+    {
+      "table": "J7A",
+      "template_id": 16,
+      "rawcode": "n01J",
+      "name": "Blazing Fire Elemental",
+      "region_group": 8,
+      "line": 97252,
+      "reward_override": {
+        "xp": 70,
+        "gold": 200,
+        "line": 97253
+      },
+      "base_unit_inputs": {
+        "level": 27,
+        "HP": 15000,
+        "def": 33,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 31676
+    },
+    {
+      "table": "J7A",
+      "template_id": 17,
+      "rawcode": "n01K",
+      "name": "Thundering Earth Elemental",
+      "region_group": 8,
+      "line": 97262,
+      "reward_override": {
+        "xp": 70,
+        "gold": 200,
+        "line": 97263
+      },
+      "base_unit_inputs": {
+        "level": 27,
+        "HP": 15600,
+        "def": 42,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 31709
+    },
+    {
+      "table": "J7A",
+      "template_id": 18,
+      "rawcode": "n01L",
+      "name": "Glinting Water Elemental",
+      "region_group": 8,
+      "line": 97272,
+      "reward_override": {
+        "xp": 70,
+        "gold": 200,
+        "line": 97273
+      },
+      "base_unit_inputs": {
+        "level": 27,
+        "HP": 14400,
+        "def": 26,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 31742
+    },
+    {
+      "table": "J7A",
+      "template_id": 19,
+      "rawcode": "n01M",
+      "name": "Gusting Air Elemental",
+      "region_group": 8,
+      "line": 97282,
+      "reward_override": {
+        "xp": 70,
+        "gold": 200,
+        "line": 97283
+      },
+      "base_unit_inputs": {
+        "level": 27,
+        "HP": 12600,
+        "def": 23,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 31775
+    },
+    {
+      "table": "J7A",
+      "template_id": 20,
+      "rawcode": "n012",
+      "name": "Vjaier The Conjurer",
+      "region_group": 8,
+      "line": 97292,
+      "reward_override": {
+        "xp": 150,
+        "gold": 500,
+        "line": 97293
+      },
+      "base_unit_inputs": {
+        "level": 28,
+        "HP": 38556,
+        "def": 28,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 31643
+    },
+    {
+      "table": "J7A",
+      "template_id": 21,
+      "rawcode": "n029",
+      "name": "Warlord Crueltis",
+      "region_group": 8,
+      "line": 97301,
+      "reward_override": {
+        "xp": 155,
+        "gold": 515,
+        "line": 97302
+      },
+      "base_unit_inputs": {
+        "level": 29,
+        "HP": 35055,
+        "def": 30,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 32039
+    },
+    {
+      "table": "J7A",
+      "template_id": 22,
+      "rawcode": "n02F",
+      "name": "Harbinger Ithan",
+      "region_group": 8,
+      "line": 97310,
+      "reward_override": {
+        "xp": 70,
+        "gold": 200,
+        "line": 97311
+      },
+      "base_unit_inputs": {
+        "level": 28,
+        "HP": 13500,
+        "def": 30,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 32072
+    },
+    {
+      "table": "J7A",
+      "template_id": 23,
+      "rawcode": "n032",
+      "name": "Harbinger Larthil",
+      "region_group": 8,
+      "line": 97319,
+      "reward_override": {
+        "xp": 70,
+        "gold": 200,
+        "line": 97320
+      },
+      "base_unit_inputs": {
+        "level": 28,
+        "HP": 19200,
+        "def": 30,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 32136
+    },
+    {
+      "table": "J7A",
+      "template_id": 24,
+      "rawcode": "n00U",
+      "name": "Tal'navi",
+      "region_group": 8,
+      "line": 97328,
+      "reward_override": {
+        "xp": 160,
+        "gold": 540,
+        "line": 97329
+      },
+      "base_unit_inputs": {
+        "level": 30,
+        "HP": 53044,
+        "def": 35,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 32477
+    },
+    {
+      "table": "J7A",
+      "template_id": 25,
+      "rawcode": "n02V",
+      "name": "M'Karsa",
+      "region_group": 9,
+      "line": 97337,
+      "reward_override": {
+        "xp": 175,
+        "gold": 580,
+        "line": 97338
+      },
+      "base_unit_inputs": {
+        "level": 31,
+        "HP": 160625,
+        "def": 33,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 33262
+    },
+    {
+      "table": "J7A",
+      "template_id": 26,
+      "rawcode": "n05P",
+      "name": "Ancient Hydra",
+      "region_group": 9,
+      "line": 97346,
+      "reward_override": {
+        "xp": 180,
+        "gold": 650,
+        "line": 97347
+      },
+      "base_unit_inputs": {
+        "level": 32,
+        "HP": 185186,
+        "def": 32,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 33603
+    },
+    {
+      "table": "J7A",
+      "template_id": 27,
+      "rawcode": "n05T",
+      "name": "Ortakna: Dark Aspect",
+      "region_group": 9,
+      "line": 97355,
+      "reward_override": {
+        "xp": 0,
+        "gold": 0,
+        "line": 97356
+      },
+      "base_unit_inputs": {
+        "level": 33,
+        "HP": 133555,
+        "def": 38,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 33784
+    },
+    {
+      "table": "J7A",
+      "template_id": 28,
+      "rawcode": "n05U",
+      "name": "Ortakna: Light Aspect",
+      "region_group": 9,
+      "line": 97364,
+      "reward_override": {
+        "xp": 0,
+        "gold": 0,
+        "line": 97365
+      },
+      "base_unit_inputs": {
+        "level": 33,
+        "HP": 84155,
+        "def": 34,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 33818
+    },
+    {
+      "table": "J7A",
+      "template_id": 29,
+      "rawcode": "n05O",
+      "name": "Ortakna",
+      "region_group": 9,
+      "line": 97373,
+      "reward_override": {
+        "xp": 215,
+        "gold": 750,
+        "line": 97374
+      },
+      "base_unit_inputs": {
+        "level": 33,
+        "HP": 108000,
+        "def": 38,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 33569
+    },
+    {
+      "table": "J7A",
+      "template_id": 30,
+      "rawcode": "n062",
+      "name": "Crypt Fiend",
+      "region_group": 10,
+      "line": 97382,
+      "reward_override": {
+        "xp": 150,
+        "gold": 770,
+        "line": 97383
+      },
+      "base_unit_inputs": {
+        "level": 34,
+        "HP": 192500,
+        "def": 45,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 34608
+    },
+    {
+      "table": "J7A",
+      "template_id": 31,
+      "rawcode": "n067",
+      "name": "Ghoul",
+      "region_group": 10,
+      "line": 97391,
+      "reward_override": {
+        "xp": 170,
+        "gold": 890,
+        "line": 97392
+      },
+      "base_unit_inputs": {
+        "level": 35,
+        "HP": 129360,
+        "def": 52,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 34818
+    },
+    {
+      "table": "J7A",
+      "template_id": 32,
+      "rawcode": "n06M",
+      "name": "Zanatath",
+      "region_group": 10,
+      "line": 97400,
+      "reward_override": {
+        "xp": 180,
+        "gold": 2000,
+        "line": 97401
+      },
+      "base_unit_inputs": {
+        "level": 41,
+        "HP": 297000,
+        "def": 70,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 35288
+    },
+    {
+      "table": "J7A",
+      "template_id": 33,
+      "rawcode": "n07D",
+      "name": "Grak",
+      "region_group": 10,
+      "line": 97409,
+      "reward_override": {
+        "xp": 285,
+        "gold": 1100,
+        "line": 97410
+      },
+      "base_unit_inputs": {
+        "level": 39,
+        "HP": 150000,
+        "def": 55,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 36648
+    },
+    {
+      "table": "J7A",
+      "template_id": 34,
+      "rawcode": "n07E",
+      "name": "Krit",
+      "region_group": 10,
+      "line": 97419,
+      "reward_override": {
+        "xp": 285,
+        "gold": 1100,
+        "line": 97420
+      },
+      "base_unit_inputs": {
+        "level": 39,
+        "HP": 150000,
+        "def": 60,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 36681
+    },
+    {
+      "table": "J7A",
+      "template_id": 35,
+      "rawcode": "n08E",
+      "name": "Parvin",
+      "region_group": 10,
+      "line": 97428,
+      "reward_override": {
+        "xp": 210,
+        "gold": 5000,
+        "line": 97429
+      },
+      "base_unit_inputs": {
+        "level": 44,
+        "HP": 490519,
+        "def": 70,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 38687
+    },
+    {
+      "table": "J7A",
+      "template_id": 36,
+      "rawcode": "n08N",
+      "name": "Villard",
+      "region_group": 10,
+      "line": 97437,
+      "reward_override": {
+        "xp": 240,
+        "gold": 10000,
+        "line": 97438
+      },
+      "base_unit_inputs": {
+        "level": 45,
+        "HP": 936460,
+        "def": 90,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 39064
+    },
+    {
+      "table": "J7A",
+      "template_id": 37,
+      "rawcode": "n08O",
+      "name": "Arkham",
+      "region_group": 10,
+      "line": 97446,
+      "reward_override": {
+        "xp": 270,
+        "gold": 15000,
+        "line": 97447
+      },
+      "base_unit_inputs": {
+        "level": 46,
+        "HP": 585250,
+        "def": 70,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 39097
+    },
+    {
+      "table": "J7A",
+      "template_id": 38,
+      "rawcode": "n08Q",
+      "name": "Arthas",
+      "region_group": 10,
+      "line": 97455,
+      "reward_override": {
+        "xp": 300,
+        "gold": 20000,
+        "line": 97456
+      },
+      "base_unit_inputs": {
+        "level": 46,
+        "HP": 1170679,
+        "def": 120,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 39831
+    },
+    {
+      "table": "J7A",
+      "template_id": 39,
+      "rawcode": "n08S",
+      "name": "Talus",
+      "region_group": 10,
+      "line": 97464,
+      "reward_override": {
+        "xp": 330,
+        "gold": 85000,
+        "line": 97465
+      },
+      "base_unit_inputs": {
+        "level": 47,
+        "HP": 1977966,
+        "def": 100,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 40030
+    },
+    {
+      "table": "J7A",
+      "template_id": 40,
+      "rawcode": "n08T",
+      "name": "Talus",
+      "region_group": 10,
+      "line": 97473,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 47,
+        "HP": 1977966,
+        "def": 60,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 40064
+    },
+    {
+      "table": "J7A",
+      "template_id": 41,
+      "rawcode": "n08U",
+      "name": "Talus",
+      "region_group": 10,
+      "line": 97481,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 47,
+        "HP": 1977966,
+        "def": 200,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 40098
+    },
+    {
+      "table": "J7A",
+      "template_id": 42,
+      "rawcode": "n08Y",
+      "name": "Ripper",
+      "region_group": 10,
+      "line": 97489,
+      "reward_override": null,
+      "base_unit_inputs": {
+        "level": 48,
+        "HP": 8,
+        "bountydice": 4,
+        "bountysides": 3
+      },
+      "unit_balance_line": 40546
+    }
+  ],
+  "regions": [
+    {
+      "declaration_line": 53363,
+      "name": "Vormur Forest",
+      "rectangles": [
+        "ACB",
+        "ADB"
+      ],
+      "id": "region_ACB"
+    },
+    {
+      "declaration_line": 53369,
+      "name": "Vormur Temple",
+      "rectangles": [
+        "A9B",
+        "BAB",
+        "BBB",
+        "BCB",
+        "H2B"
+      ],
+      "id": "region_A9B"
+    },
+    {
+      "declaration_line": 53378,
+      "name": "Tol'Calm",
+      "rectangles": [
+        "A4B",
+        "A5B",
+        "A6B",
+        "A7B",
+        "H0B",
+        "H1B"
+      ],
+      "id": "region_A4B"
+    },
+    {
+      "declaration_line": 53388,
+      "name": "Tol'Calm Caves",
+      "rectangles": [
+        "A8B"
+      ],
+      "id": "region_A8B"
+    },
+    {
+      "declaration_line": 53393,
+      "name": "Jahara Barrens",
+      "rectangles": [
+        "Z1A",
+        "Z2A",
+        "Z3A",
+        "Z4A",
+        "Z5A",
+        "Z6A",
+        "Z7A",
+        "Z8A",
+        "Z9A"
+      ],
+      "id": "region_Z1A"
+    },
+    {
+      "declaration_line": 53406,
+      "name": "Grom'Gol",
+      "rectangles": [
+        "AEB",
+        "AFB",
+        "AGB",
+        "HXB"
+      ],
+      "id": "region_AEB"
+    },
+    {
+      "declaration_line": 53414,
+      "name": "Ruined Temple",
+      "rectangles": [
+        "AYB",
+        "AZB",
+        "A0B",
+        "A1B",
+        "E2B",
+        "ATB"
+      ],
+      "id": "region_AYB"
+    },
+    {
+      "declaration_line": 53424,
+      "name": "Inner Temple",
+      "rectangles": [
+        "A2B",
+        "AHB",
+        "AIB",
+        "A3B",
+        "E3B"
+      ],
+      "id": "region_A2B"
+    },
+    {
+      "declaration_line": 53433,
+      "name": null,
+      "rectangles": [
+        "AOB",
+        "APB",
+        "AQB",
+        "ARB",
+        "HZB"
+      ],
+      "id": "region_AOB"
+    },
+    {
+      "declaration_line": 53441,
+      "name": null,
+      "rectangles": [
+        "ASB"
+      ],
+      "id": "region_ASB"
+    },
+    {
+      "declaration_line": 53445,
+      "name": null,
+      "rectangles": [
+        "AUB",
+        "AVB",
+        "AWB",
+        "E4B"
+      ],
+      "id": "region_AUB"
+    },
+    {
+      "declaration_line": 53452,
+      "name": null,
+      "rectangles": [
+        "AKB",
+        "E5B"
+      ],
+      "id": "region_AKB"
+    },
+    {
+      "declaration_line": 53457,
+      "name": null,
+      "rectangles": [
+        "Z0A",
+        "HVB"
+      ],
+      "id": "region_Z0A"
+    },
+    {
+      "declaration_line": 53462,
+      "name": null,
+      "rectangles": [
+        "ALB",
+        "AMB"
+      ],
+      "id": "region_ALB"
+    },
+    {
+      "declaration_line": 53467,
+      "name": null,
+      "rectangles": [
+        "ANB"
+      ],
+      "id": "region_ANB"
+    },
+    {
+      "declaration_line": 53471,
+      "name": "Vormur Catacombs",
+      "rectangles": [
+        "AAB"
+      ],
+      "id": "region_AAB"
+    },
+    {
+      "declaration_line": 53476,
+      "name": "Temple of Sanctity",
+      "rectangles": [
+        "BDB"
+      ],
+      "id": "region_BDB"
+    },
+    {
+      "declaration_line": 53481,
+      "name": "Ancient Orc Tomb",
+      "rectangles": [
+        "ZTA",
+        "ZUA",
+        "ZVA"
+      ],
+      "id": "region_ZTA"
+    },
+    {
+      "declaration_line": 53488,
+      "name": "Ancient Orc Tomb: Fire Wing",
+      "rectangles": [
+        "ZWA",
+        "ZXA"
+      ],
+      "id": "region_ZWA"
+    },
+    {
+      "declaration_line": 53494,
+      "name": "Ancient Orc Tomb: Frost Wing",
+      "rectangles": [
+        "ZYA",
+        "ZZA"
+      ],
+      "id": "region_ZYA"
+    },
+    {
+      "declaration_line": 53500,
+      "name": "Temple of Tal'navi",
+      "rectangles": [
+        "AXB"
+      ],
+      "id": "region_AXB"
+    },
+    {
+      "declaration_line": 53505,
+      "name": "Training Grounds",
+      "rectangles": [
+        "HQB"
+      ],
+      "id": "region_HQB"
+    },
+    {
+      "declaration_line": 53510,
+      "name": "Central Ancient Orc Tomb",
+      "rectangles": [
+        "AJB"
+      ],
+      "id": "region_AJB"
+    },
+    {
+      "declaration_line": 53515,
+      "name": "Emerith's Labyrinth",
+      "rectangles": [
+        "ABB"
+      ],
+      "id": "region_ABB"
+    },
+    {
+      "declaration_line": 53520,
+      "name": "Emerith",
+      "rectangles": [
+        "rEmerith_1",
+        "rEmerith_2"
+      ],
+      "id": "region_rEmerith_1"
+    },
+    {
+      "declaration_line": 53526,
+      "name": "Ommog Region",
+      "rectangles": [
+        "rEasternRoad_1",
+        "rEasternRoad_2",
+        "rEasternRoad_3"
+      ],
+      "id": "region_rEasternRoad_1"
+    },
+    {
+      "declaration_line": 53533,
+      "name": "Ommog Tower",
+      "rectangles": [
+        "rOmmogTower"
+      ],
+      "id": "region_rOmmogTower"
+    },
+    {
+      "declaration_line": 53538,
+      "name": "Forge of Heaven and Earth",
+      "rectangles": [
+        "rOmmog4F"
+      ],
+      "id": "region_rOmmog4F"
+    }
+  ],
+  "warrior_early_talents": [
+    {
+      "slot": 0,
+      "name": "Shield Slam",
+      "line": 49734,
+      "prerequisite_slot": null,
+      "excluded_slots": [],
+      "required_level": 1,
+      "max_rank": 1
+    },
+    {
+      "slot": 1,
+      "name": "Charge",
+      "line": 49740,
+      "prerequisite_slot": null,
+      "excluded_slots": [],
+      "required_level": 1,
+      "max_rank": 1
+    },
+    {
+      "slot": 2,
+      "name": "Intimidating Bellow",
+      "line": 49746,
+      "prerequisite_slot": null,
+      "excluded_slots": [],
+      "required_level": 1,
+      "max_rank": 1
+    },
+    {
+      "slot": 3,
+      "name": "Improved Shield Slam",
+      "line": 49780,
+      "prerequisite_slot": 0,
+      "excluded_slots": [],
+      "required_level": 4,
+      "max_rank": 3
+    },
+    {
+      "slot": 4,
+      "name": "Improved Charge",
+      "line": 49787,
+      "prerequisite_slot": 1,
+      "excluded_slots": [],
+      "required_level": 8,
+      "max_rank": 1
+    },
+    {
+      "slot": 6,
+      "name": "Aggressive Stance",
+      "line": 49752,
+      "prerequisite_slot": null,
+      "excluded_slots": [
+        8
+      ],
+      "required_level": 2,
+      "max_rank": 1
+    },
+    {
+      "slot": 7,
+      "name": "Whirlslash",
+      "line": 49762,
+      "prerequisite_slot": null,
+      "excluded_slots": [],
+      "required_level": 4,
+      "max_rank": 1
+    },
+    {
+      "slot": 8,
+      "name": "Defensive Stance",
+      "line": 49757,
+      "prerequisite_slot": null,
+      "excluded_slots": [
+        6
+      ],
+      "required_level": 2,
+      "max_rank": 1
+    },
+    {
+      "slot": 17,
+      "name": "Mitigation",
+      "line": 49827,
+      "prerequisite_slot": 8,
+      "excluded_slots": [],
+      "required_level": 6,
+      "max_rank": 2
+    },
+    {
+      "slot": 20,
+      "name": "Battle Veteran",
+      "line": 49844,
+      "prerequisite_slot": null,
+      "excluded_slots": [],
+      "required_level": 8,
+      "max_rank": 3
+    }
+  ],
+  "warrior_base_talent_points": {
+    "1": 1,
+    "2": 2,
+    "4": 3,
+    "6": 4,
+    "8": 5,
+    "9": 5,
+    "10": 6
+  },
+  "talent_prerequisite_rule": "Prerequisite must be at its maximum rank; stance slots6/8 exclude each other.",
+  "proving_warrior_reward": {
+    "quest_id": 12,
+    "class_reward_index": 2,
+    "template_index": 5,
+    "name": "Vormur Storm Shield",
+    "required_level": 8,
+    "rawcode": "I04A",
+    "availability": "After Broodmother completion and quest reward claim; never pre-first-kill"
+  },
+  "generated_armor": {
+    "initializer": "V6O",
+    "evidence": {
+      "line": 74129,
+      "end_line": 74246,
+      "body_sha256": "59a0737be40df7a0a86968a9f93e280087f95f82f7c5f912f1fcbbb972b7e9fe"
+    },
+    "tiers": [
+      {
+        "index": 0,
+        "material": "Bronze",
+        "required_level": 1
+      },
+      {
+        "index": 1,
+        "material": "Iron",
+        "required_level": 8
+      },
+      {
+        "index": 2,
+        "material": "Steel",
+        "required_level": 16
+      },
+      {
+        "index": 3,
+        "material": "Mithril",
+        "required_level": 24
+      }
+    ],
+    "slots": [
+      {
+        "source_slot": 0,
+        "name": "Full Helm",
+        "base_armor": 5.0,
+        "armor_per_required_level": 0.3,
+        "price_multiplier": 1.2
+      },
+      {
+        "source_slot": 2,
+        "name": "Pauldron",
+        "base_armor": 5.0,
+        "armor_per_required_level": 0.25,
+        "price_multiplier": 1.1
+      },
+      {
+        "source_slot": 3,
+        "name": "Chainmail",
+        "base_armor": 5.0,
+        "armor_per_required_level": 0.45,
+        "price_multiplier": 1.45
+      },
+      {
+        "source_slot": 4,
+        "name": "Gauntlets",
+        "base_armor": 5.0,
+        "armor_per_required_level": 0.2,
+        "price_multiplier": 1.05
+      },
+      {
+        "source_slot": 5,
+        "name": "Plated Belt",
+        "base_armor": 5.0,
+        "armor_per_required_level": 0.2,
+        "price_multiplier": 0.95
+      },
+      {
+        "source_slot": 6,
+        "name": "Leg Plates",
+        "base_armor": 5.0,
+        "armor_per_required_level": 0.45,
+        "price_multiplier": 1.3
+      },
+      {
+        "source_slot": 7,
+        "name": "Greaves",
+        "base_armor": 5.0,
+        "armor_per_required_level": 0.25,
+        "price_multiplier": 1.0
+      }
+    ],
+    "reviewed_affixes": [
+      {
+        "name": "Striker's",
+        "stat": "attack_power",
+        "base": 2.15,
+        "per_required_level": 0.35,
+        "price_addition": 0.1
+      },
+      {
+        "name": "Guardian",
+        "stat": "max_health",
+        "base": 7.5,
+        "per_required_level": 0.65,
+        "price_addition": 0.1
+      }
+    ],
+    "bounds": "Local literal inputs only. Other affixes inherit arrays; no claim of full generated pool or acquisition probability."
+  },
+  "equipment_vendors": [
+    {
+      "rawcode": "n00L",
+      "area": {
+        "value": "(Tol'Calm)",
+        "line": 8544
+      },
+      "source_symbol": "PMC",
+      "generated_tier": 0
+    },
+    {
+      "rawcode": "n04R",
+      "area": {
+        "value": "(Vormur Gardens)",
+        "line": 8824
+      },
+      "source_symbol": "OXC",
+      "generated_tier": 1
+    }
+  ],
+  "early_consumables": [
+    {
+      "rawcode": "I03V",
+      "shop_rawcode": "I0HA",
+      "name": "Health Potion: Small",
+      "tooltip": {
+        "value": "Restore 125 HP|n|n|cff8080c0Cooldown:|r 15 sec",
+        "line": 2740
+      },
+      "item_data": {
+        "Level": 1,
+        "abilList": "A03S",
+        "cooldownID": "AIhe",
+        "uses": 1,
+        "goldcost": 15,
+        "stockMax": 30,
+        "stockRegen": 1
+      },
+      "item_data_line": 7670,
+      "sellers": [
+        {
+          "rawcode": "n00K",
+          "name": "Merchant",
+          "area": "(Tol'Calm)",
+          "line": 7742
+        }
+      ],
+      "evidence_state": "shop/object/tooltip; executable effect audit belongs to P03"
+    },
+    {
+      "rawcode": "I03U",
+      "shop_rawcode": "I0HE",
+      "name": "Mana Potion: Small",
+      "tooltip": {
+        "value": "Restore 65 MP|n|n|cff8080c0Cooldown:|r 24 sec",
+        "line": 2704
+      },
+      "item_data": {
+        "Level": 1,
+        "abilList": "A03R",
+        "cooldownID": "AIhe",
+        "uses": 1,
+        "goldcost": 22,
+        "stockMax": 30,
+        "stockRegen": 1
+      },
+      "item_data_line": 7578,
+      "sellers": [
+        {
+          "rawcode": "n00K",
+          "name": "Merchant",
+          "area": "(Tol'Calm)",
+          "line": 7742
+        },
+        {
+          "rawcode": "n04Q",
+          "name": "Merchant",
+          "area": "(Vormur)",
+          "line": 8799
+        },
+        {
+          "rawcode": "n03B",
+          "name": "Merchant",
+          "area": "(Front Gate)",
+          "line": 9131
+        }
+      ],
+      "evidence_state": "shop/object/tooltip; executable effect audit belongs to P03"
+    },
+    {
+      "rawcode": "I05A",
+      "shop_rawcode": "I0H4",
+      "name": "Elixir of Spirit",
+      "tooltip": {
+        "value": "Every 3 seconds restore 2 + 2% of max mana|n|cffc0c0c0(Only one elixir can be active at any time)|r|n|n|cff8080c0Duration:|r 10 |cff8080c0minutes|r",
+        "line": 3262
+      },
+      "item_data": {
+        "Level": 1,
+        "abilList": "A05P",
+        "cooldownID": "AIva",
+        "uses": 1,
+        "goldcost": 60,
+        "stockMax": 10,
+        "stockRegen": 1
+      },
+      "item_data_line": 9196,
+      "sellers": [
+        {
+          "rawcode": "n02J",
+          "name": "Elixir Merchant",
+          "area": "(Tol'Calm)",
+          "line": 8330
+        },
+        {
+          "rawcode": "n03A",
+          "name": "Elixir Merchant",
+          "area": "(Front Gate)",
+          "line": 9123
+        },
+        {
+          "rawcode": "n04C",
+          "name": "Elixir Merchant",
+          "area": "(AOT)",
+          "line": 9462
+        }
+      ],
+      "evidence_state": "shop/object/tooltip; executable effect audit belongs to P03"
+    }
+  ]
+}
