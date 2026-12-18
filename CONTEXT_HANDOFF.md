@@ -45,7 +45,7 @@ P01 later detailed keys/loot/skill numbers are assigned to their consuming imple
 **Next concrete actions (P02 checklist in plan):**
 1. COMPLETE: `damage_rules.gd` now owns physical arithmetic; ordinary/boss callers migrated; Stats forwarding method retains fixture compatibility.
 2. INITIAL MIGRATION COMPLETE: `character_build.gd` derives stats from validated progression; main entry/combat and quest leveling/allocation/save validation migrated. Schema6 unchanged. Talents/equipment composition remains P03.
-3. Actor/target IDs, two-enemy demonstration, collision/target reach.
+3. IN PROGRESS: `enemy_actor.gd` + CombatSession actor registry, target ID/windup locking, instance events, reset/death cleanup; existing single-enemy fields are forwarding properties. Main movement uses swept collision. Internal `game/fixtures/two_enemies.tscn` demonstrates two normal Gnolls with level-one stats. No campaign groups yet; schema6 group snapshot returns an invalid empty record, restore refuses it, and can_save returnsfalse. Next navigation/retreat routing and per-actor persistent reward transactions.
 4. Effect/timing lifecycle and cleanup.
 5. Earned-character encounter contract/reward transactions with isolated RNG; boss remains internal until P05.
 6. Regression/render checks and Windows package at complete P02 gate. Don't equate arithmetic extraction with completed P02.
@@ -60,4 +60,6 @@ Exact map hash `0965a1268c7559693ea6e5a4fe069d0389f74b1b297f2dfec9948f4c6e01d20a
 
 Standing push authorization; github-local-auth skill was read in this conversation: `/home/vibehacker/.codex/skills/github-local-auth/SKILL.md`. Use `python3 /home/vibehacker/.codex/skills/github-local-auth/scripts/git-auth.py push origin HEAD:main`. Never print secrets.
 
-Next resume at P02 step3: inspect current single-enemy CombatSession/UI dependencies; introduce actor IDs and an adapter before adding a two-enemy encounter. Do not rewrite the whole engine or expose the boss fixture. Source catalog and48Python checks were verified before this gameplay-only refactor.
+Latest continuation: started clean at pushed `e93cda4`; all current edits ours. Actor migration, two-enemy fixture and `test_actors.gd` are implemented. All nine Godot headless suites pass; rendered fixture screenshot `/home/vibehacker/.cache/tkok-two-enemies.png` inspected (both telegraphs/selected second target). Fixed attack-distance float stall with .01 tolerance. No running processes or new user questions. Existing Windows0.7 package unchanged.
+
+Next resume P02 step3: add navigation around actor blockers (current swept collision can stop behind another enemy; retreat currently moves directly), then design per-actor defeat/reward save transactions before public group encounters. Current campaign remains one enemy per area; fixture never reads/writes campaign saves. Continue timed-effect lifecycle and earned-character encounter contracts after this. Do not claim P02 complete or expose boss training stats. Source catalog/48Python tests passed at previous checkpoint; gameplay changes verified with all nine Godot suites.

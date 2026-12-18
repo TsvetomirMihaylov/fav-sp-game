@@ -13,13 +13,33 @@ const SPIDER_INTERVAL := 1.4
 const SPIDER_WINDUP := .5
 const LEASH := 350.0
 
-var enemy_id := "spider"
-var enemy_name := "Spider"
-var enemy_armor := SPIDER_ARMOR
-var enemy_interval := SPIDER_INTERVAL
-var enemy_windup := SPIDER_WINDUP
-var enemy_damage_min := 8
-var enemy_damage_max := 10
+const Actor = preload("res://scripts/enemy_actor.gd")
+var primary := Actor.new("enemy_1", "spider", "normal", SPAWN)
+var actors: Dictionary = {"enemy_1": primary}
+var target_id := ""
+var windup_target_id := ""
+
+var enemy_id: String:
+	get: return primary.kind
+	set(value): primary.kind = value
+var enemy_name: String:
+	get: return primary.name
+	set(value): primary.name = value
+var enemy_armor: float:
+	get: return primary.armor
+	set(value): primary.armor = value
+var enemy_interval: float:
+	get: return primary.interval
+	set(value): primary.interval = value
+var enemy_windup: float:
+	get: return primary.windup_duration
+	set(value): primary.windup_duration = value
+var enemy_damage_min: int:
+	get: return primary.damage_min
+	set(value): primary.damage_min = value
+var enemy_damage_max: int:
+	get: return primary.damage_max
+	set(value): primary.damage_max = value
 var stats := Stats.starting()
 var rng := RandomNumberGenerator.new()
 var health: float
@@ -27,14 +47,30 @@ var mana: float
 var slam_remaining := 0.0
 var attack_remaining := 0.0
 var hero_windup := 0.0
-var spider_max_health := 127.0
-var spider_damage_bonus := 3.456
-var spider_enrage := 1.0
-var spider_health := 127.0
-var spider_position := SPAWN
-var spider_attack_remaining := 0.0
-var spider_windup := 0.0
-var spider_phase := "idle"
+var spider_max_health: float:
+	get: return primary.max_health
+	set(value): primary.max_health = value
+var spider_damage_bonus: float:
+	get: return primary.damage_bonus
+	set(value): primary.damage_bonus = value
+var spider_enrage: float:
+	get: return primary.enrage
+	set(value): primary.enrage = value
+var spider_health: float:
+	get: return primary.health
+	set(value): primary.health = value
+var spider_position: Vector2:
+	get: return primary.position
+	set(value): primary.position = value
+var spider_attack_remaining: float:
+	get: return primary.attack_remaining
+	set(value): primary.attack_remaining = value
+var spider_windup: float:
+	get: return primary.windup
+	set(value): primary.windup = value
+var spider_phase: String:
+	get: return primary.phase
+	set(value): primary.phase = value
 var selected := false
 var auto_attack := false
 var events: Array[Dictionary] = []
@@ -46,25 +82,36 @@ func _init(seed_value: int = -1, difficulty: String = "normal", encounter: Strin
 		rng.seed = seed_value
 	health = stats.max_health
 	mana = stats.max_mana
-	enemy_id = encounter
-	var enemy := Difficulty.spider(difficulty)
-	if encounter == "gnoll":
-		enemy_name = "Gnoll Fighter"
-		enemy_armor = 11.0
-		enemy_interval = 1.45
-		enemy_windup = .3
-		enemy_damage_min = 4
-		enemy_damage_max = 5
-		enemy = Difficulty.ordinary(difficulty, 40.0, 1)
-	elif encounter == "none":
-		enemy_name = ""
-		spider_phase = "dead"
-	spider_max_health = enemy.max_health
-	spider_damage_bonus = enemy.damage_bonus
-	spider_enrage = enemy.enrage
-	spider_health = 0.0 if enemy_id == "none" else spider_max_health
+	primary = Actor.new("enemy_1", encounter, difficulty, SPAWN)
+	actors = {primary.id: primary}
+
+func add_enemy(id: String, kind: String, difficulty: String, spawn: Vector2) -> bool:
+	if id.is_empty() or id == "hero" or actors.has(id) or kind not in ["spider", "gnoll"]:
+		return false
+	actors[id] = Actor.new(id, kind, difficulty, spawn)
+	return true
+
+func target() -> RefCounted:
+	return actors.get(target_id)
+
+func select_target(id: String) -> bool:
+	var enemy = actors.get(id)
+	if health <= 0 or enemy == null or enemy.health <= 0 or enemy.phase == "returning":
+		return false
+	if target_id != id:
+		cancel_attack()
+	target_id = id
+	selected = true
+	auto_attack = true
+	return true
+
+func target_position() -> Vector2:
+	var enemy = target()
+	return enemy.position if enemy != null else primary.position
 
 func restore(data: Dictionary) -> void:
+	if actors.size() != 1:
+		return # Schema6 cannot restore a group encounter.
 	health = data.health
 	mana = data.mana
 	slam_remaining = data.slam_remaining
@@ -73,32 +120,36 @@ func restore(data: Dictionary) -> void:
 		spider_phase = "dead"
 
 func snapshot() -> Dictionary:
+	if actors.size() != 1:
+		return {} # Fail closed in release builds too; save validation rejects this.
 	return {"health": health, "mana": mana, "slam_remaining": slam_remaining,
 		"spider_defeated": spider_health <= 0}
 
 func can_save() -> bool:
-	return health > 0 and spider_phase in ["idle", "dead"] and hero_windup <= 0
+	# Schema6 can represent one enemy only. Multi-actor fixtures cannot save.
+	return actors.size() == 1 and health > 0 and spider_phase in ["idle", "dead"] and hero_windup <= 0
 
 func select_spider() -> void:
-	if health > 0 and spider_health > 0 and spider_phase != "returning":
-		selected = true
-		auto_attack = true
+	select_target(primary.id)
 
 func cancel_attack() -> void:
 	auto_attack = false
 	hero_windup = 0
+	windup_target_id = ""
 
 func needs_approach(position: Vector2) -> bool:
-	return auto_attack and selected and spider_health > 0 and spider_phase != "returning" and position.distance_to(spider_position) > stats.attack_range - 8
+	var enemy = target()
+	return auto_attack and selected and enemy != null and enemy.health > 0 and enemy.phase != "returning" and position.distance_to(enemy.position) > stats.attack_range - 8
 
 func cast_slam(position: Vector2) -> String:
+	var enemy = target()
 	if health <= 0:
 		return "You are defeated. Return to camp to retry."
-	if not selected or spider_health <= 0:
+	if not selected or enemy == null or enemy.health <= 0:
 		return "Select the %s first." % enemy_name
-	if spider_phase == "returning":
+	if enemy.phase == "returning":
 		return "The %s is retreating." % enemy_name
-	if position.distance_to(spider_position) > stats.slam_range:
+	if position.distance_to(enemy.position) > stats.slam_range:
 		return "Move closer for Shield Slam."
 	if slam_remaining > 0:
 		return "Shield Slam is recharging."
@@ -108,7 +159,7 @@ func cast_slam(position: Vector2) -> String:
 	slam_remaining = stats.slam_cooldown
 	var base: float = Stats.shield_slam(stats.attack_power)
 	var varied: float = rng.randf_range(base * .955, base * 1.045)
-	_hit_spider(varied, "Shield Slam")
+	_hit_enemy(enemy, varied, "Shield Slam")
 	return ""
 
 func rest(position: Vector2) -> String:
@@ -125,11 +176,10 @@ func reset() -> void:
 	slam_remaining = 0
 	attack_remaining = 0
 	hero_windup = 0
-	spider_health = 0.0 if enemy_id == "none" else spider_max_health
-	spider_position = SPAWN
-	spider_phase = "dead" if enemy_id == "none" else "idle"
-	spider_attack_remaining = 0
-	spider_windup = 0
+	for enemy in actors.values():
+		enemy.reset()
+	target_id = ""
+	windup_target_id = ""
 	selected = false
 	auto_attack = false
 	events.clear()
@@ -140,73 +190,119 @@ func step(delta: float, position: Vector2) -> void:
 	slam_remaining = maxf(0, slam_remaining - delta)
 	attack_remaining = maxf(0, attack_remaining - delta)
 	mana = minf(stats.max_mana, mana + stats.mana_regen * delta)
-	if spider_health <= 0:
-		return
-	var distance := position.distance_to(spider_position)
-	if spider_phase == "idle" and distance <= 250:
-		spider_phase = "chasing"
-	if spider_phase in ["chasing", "attacking"] and position.distance_to(SPAWN) > LEASH:
-		spider_phase = "returning"
-		spider_windup = 0
-		cancel_attack()
-	if spider_phase == "returning":
-		spider_position = spider_position.move_toward(SPAWN, SPIDER_SPEED * delta)
-		if spider_position.distance_to(SPAWN) < 1:
-			spider_phase = "idle"
-			spider_health = 0.0 if enemy_id == "none" else spider_max_health
-			spider_attack_remaining = 0
-		return
+	for enemy in actors.values():
+		if enemy.health <= 0:
+			continue
+		if enemy.phase == "idle" and position.distance_to(enemy.position) <= 250:
+			enemy.phase = "chasing"
+		if enemy.phase in ["chasing", "attacking"] and position.distance_to(enemy.spawn) > LEASH:
+			enemy.phase = "returning"
+			enemy.windup = 0
+			if target_id == enemy.id:
+				cancel_attack()
+	var victim = target()
 	if hero_windup > 0:
 		hero_windup = maxf(0, hero_windup - delta)
-		if hero_windup == 0 and distance <= stats.attack_range:
-			_hit_spider(rng.randi_range(2, 5) + stats.strength, "Attack")
-	elif auto_attack and selected and distance <= stats.attack_range and attack_remaining == 0:
+		if hero_windup == 0:
+			var locked = actors.get(windup_target_id)
+			windup_target_id = ""
+			if locked != null and locked.health > 0 and locked.phase != "returning" and position.distance_to(locked.position) <= stats.attack_range:
+				_hit_enemy(locked, rng.randi_range(2, 5) + stats.strength, "Attack")
+	elif auto_attack and selected and victim != null and victim.health > 0 and victim.phase != "returning" and position.distance_to(victim.position) <= stats.attack_range and attack_remaining == 0:
 		hero_windup = stats.attack_windup
+		windup_target_id = victim.id
 		attack_remaining = stats.attack_interval
-	if spider_health <= 0:
+	for enemy in actors.values():
+		if health <= 0:
+			break
+		_step_enemy(enemy, delta, position)
+
+func _step_enemy(enemy: RefCounted, delta: float, position: Vector2) -> void:
+	if enemy.health <= 0:
 		return
-	spider_attack_remaining = maxf(0, spider_attack_remaining - delta)
-	if spider_windup > 0:
-		spider_windup = maxf(0, spider_windup - delta)
-		if spider_windup == 0:
+	if enemy.phase == "returning":
+		enemy.position = enemy.position.move_toward(enemy.spawn, SPIDER_SPEED * delta)
+		if enemy.position.distance_to(enemy.spawn) < 1:
+			enemy.phase = "idle"
+			enemy.health = enemy.max_health
+			enemy.attack_remaining = 0
+		return
+	var distance := position.distance_to(enemy.position)
+	enemy.attack_remaining = maxf(0, enemy.attack_remaining - delta)
+	if enemy.windup > 0:
+		enemy.windup = maxf(0, enemy.windup - delta)
+		if enemy.windup == 0:
 			if distance <= SPIDER_RANGE:
-				_hit_hero()
+				_hit_hero(enemy)
 			else:
-				events.append({"text": enemy_name + " missed", "target": "hero"})
-			spider_phase = "chasing"
-	elif spider_phase == "chasing":
-		if distance > SPIDER_RANGE - 8:
-			spider_position = spider_position.move_toward(position, minf(SPIDER_SPEED * delta, distance - (SPIDER_RANGE - 8)))
-		elif spider_attack_remaining == 0:
-			spider_windup = enemy_windup
-			spider_attack_remaining = enemy_interval
-			spider_phase = "attacking"
+				events.append({"text": enemy.name + " missed", "target": "hero", "source_id": enemy.id})
+			enemy.phase = "chasing"
+	elif enemy.phase == "chasing":
+		if distance > SPIDER_RANGE - 8 + .01:
+			var desired: Vector2 = enemy.position.move_toward(position, minf(SPIDER_SPEED * delta, distance - (SPIDER_RANGE - 8)))
+			enemy.position = constrain_move(enemy.position, desired, enemy.id)
+		elif enemy.attack_remaining == 0:
+			enemy.windup = enemy.windup_duration
+			enemy.attack_remaining = enemy.interval
+			enemy.phase = "attacking"
+
+func constrain_move(from: Vector2, desired: Vector2, moving_id: String = "hero") -> Vector2:
+	# Swept circle stops prevent tunneling through a live enemy, even on a long step.
+	var travel := desired - from
+	var fraction := 1.0
+	var length_squared := travel.length_squared()
+	if length_squared == 0:
+		return from
+	for enemy in actors.values():
+		if enemy.id == moving_id or enemy.health <= 0 or enemy.kind == "none":
+			continue
+		var offset: Vector2 = from - enemy.position
+		var radius := 40.0
+		var c := offset.length_squared() - radius * radius
+		var dot := offset.dot(travel)
+		if c < 0:
+			if dot < 0:
+				fraction = 0
+			continue
+		var discriminant := dot * dot - length_squared * c
+		if discriminant >= 0:
+			var hit := (-dot - sqrt(discriminant)) / length_squared
+			if hit >= 0 and hit <= fraction:
+				fraction = maxf(0, hit - .001)
+	return from + travel * fraction
 
 func _hit_spider(raw: float, ability: String) -> void:
-	if spider_health <= 0:
+	_hit_enemy(primary, raw, ability)
+
+func _hit_enemy(enemy: RefCounted, raw: float, ability: String) -> void:
+	if enemy.health <= 0:
 		return
 	var critical: bool = rng.randf() * 100.0 < stats.crit_chance
-	var damage: int = Damage.physical_damage(raw, enemy_armor, false, stats.crit_power if critical else 0.0)
-	spider_health = maxf(0, spider_health - damage)
-	if spider_phase == "idle":
-		spider_phase = "chasing"
-	events.append({"text": "%s %d%s" % [ability, damage, "!" if critical else ""], "target": "spider"})
-	if spider_health == 0:
-		spider_phase = "dead"
-		spider_windup = 0
-		cancel_attack()
-		events.append({"kind": "enemy_killed", "enemy": enemy_id, "text": enemy_name + " defeated", "target": "world"})
+	var damage: int = Damage.physical_damage(raw, enemy.armor, false, stats.crit_power if critical else 0.0)
+	enemy.health = maxf(0, enemy.health - damage)
+	if enemy.phase == "idle":
+		enemy.phase = "chasing"
+	events.append({"text": "%s %d%s" % [ability, damage, "!" if critical else ""], "target": "spider" if enemy == primary else enemy.id, "target_id": enemy.id})
+	if enemy.health == 0:
+		enemy.phase = "dead"
+		enemy.windup = 0
+		if target_id == enemy.id:
+			cancel_attack()
+		events.append({"kind": "enemy_killed", "enemy": enemy.kind, "actor_id": enemy.id, "text": enemy.name + " defeated", "target": "world"})
 
-func _hit_hero() -> void:
+func _hit_hero(enemy: RefCounted = null) -> void:
+	if enemy == null:
+		enemy = primary
 	if rng.randf() * 100.0 < stats.dodge_chance:
-		events.append({"text": "Dodge", "target": "hero"})
+		events.append({"text": "Dodge", "target": "hero", "source_id": enemy.id})
 		return
 	var blocked: bool = rng.randf() * 100.0 < stats.block_chance
-	var raw: float = (rng.randi_range(enemy_damage_min, enemy_damage_max) + spider_damage_bonus) * spider_enrage
+	var raw: float = (rng.randi_range(enemy.damage_min, enemy.damage_max) + enemy.damage_bonus) * enemy.enrage
 	var damage: int = Damage.physical_damage(raw, stats.armor, blocked)
 	health = maxf(0, health - damage)
-	events.append({"text": "%s%d" % ["Block · " if blocked else "−", damage], "target": "hero"})
+	events.append({"text": "%s%d" % ["Block · " if blocked else "−", damage], "target": "hero", "source_id": enemy.id})
 	if health == 0:
 		cancel_attack()
-		spider_windup = 0
+		for actor in actors.values():
+			actor.windup = 0
 		events.append({"text": "Defeated", "target": "world"})

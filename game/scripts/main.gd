@@ -290,6 +290,7 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _tick(delta: float) -> void:
+	var previous_position := actor
 	var direction := Vector2(
 		float(Input.is_physical_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT)) - float(Input.is_physical_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT)),
 		float(Input.is_physical_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN)) - float(Input.is_physical_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)))
@@ -299,10 +300,11 @@ func _tick(delta: float) -> void:
 		actor = _bounded(actor + direction.normalized() * SPEED * delta)
 		destination = actor
 	elif combat.needs_approach(actor):
-		actor = _bounded(actor.move_toward(combat.spider_position, minf(SPEED * delta, actor.distance_to(combat.spider_position) - (combat.stats.attack_range - 8))))
+		actor = _bounded(actor.move_toward(combat.target_position(), minf(SPEED * delta, actor.distance_to(combat.target_position()) - (combat.stats.attack_range - 8))))
 		destination = actor
 	else:
 		actor = actor.move_toward(destination, SPEED * delta)
+	actor = combat.constrain_move(previous_position, actor)
 	combat.step(delta, actor)
 	_drain_events()
 	if not pending_object.is_empty() and actor.distance_to(destination) <= 80:
