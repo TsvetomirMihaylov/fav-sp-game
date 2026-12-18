@@ -5,7 +5,7 @@ const SaveStore = preload("res://scripts/save_store.gd")
 const CombatSession = preload("res://scripts/combat_session.gd")
 const Difficulty = preload("res://scripts/difficulty_rules.gd")
 const Progression = preload("res://scripts/progression.gd")
-const Stats = preload("res://scripts/warrior_stats.gd")
+const Build = preload("res://scripts/character_build.gd")
 const SPEED := 300.0 # H003 source movement speed; scale/feel not runtime-matched.
 var store := SaveStore.new()
 var state: Dictionary = {}
@@ -171,7 +171,7 @@ func _continue_game() -> void:
 func _enter_game(data: Dictionary) -> void:
 	state = data.duplicate(true)
 	combat = CombatSession.new(-1, state.difficulty, Campaign.enemy(state.location.area_id))
-	combat.stats = Stats.starting(Progression.level(int(state.progression.xp)), state.progression.allocated)
+	combat.stats = Build.stats(state.progression)
 	combat.restore(state.combat)
 	floating.clear()
 	pending_object = ""
@@ -362,7 +362,7 @@ func _reward_spider() -> void:
 	var reward := Progression.apply_kill(state.progression, combat.enemy_id, combat.rng.randf_range(.8, 1.2))
 	var level := Progression.level(int(state.progression.xp))
 	if level > old_level:
-		combat.stats = Stats.starting(level, state.progression.allocated)
+		combat.stats = Build.stats(state.progression)
 		combat.health = combat.stats.max_health
 		combat.mana = combat.stats.max_mana
 	var earned := "%s defeated · +%d XP · +%d gold" % [combat.enemy_name, reward.xp, reward.gold]
@@ -449,7 +449,7 @@ func _campaign_action(action: String) -> void:
 		message = result.text
 	var next_level := Progression.level(int(candidate.progression.xp))
 	if next_level > Progression.level(int(state.progression.xp)):
-		var next_stats := Stats.starting(next_level, candidate.progression.allocated)
+		var next_stats := Build.stats(candidate.progression)
 		candidate.combat.health = next_stats.max_health
 		candidate.combat.mana = next_stats.max_mana
 		message += " · Level %d! Press C to assign attributes." % next_level
@@ -518,7 +518,7 @@ func _allocate_stat(index: int) -> void:
 		return
 	var candidate := state.duplicate(true)
 	candidate.progression.allocated[index] += 1
-	var next_stats := Stats.starting(Progression.level(int(candidate.progression.xp)), candidate.progression.allocated)
+	var next_stats := Build.stats(candidate.progression)
 	candidate.combat = combat.snapshot()
 	_sync_encounter(candidate)
 	candidate.combat.health = minf(next_stats.max_health, combat.health + next_stats.max_health - combat.stats.max_health)

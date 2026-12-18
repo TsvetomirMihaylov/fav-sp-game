@@ -96,8 +96,8 @@ Status: active2026-12-18. Depends on: P01's reviewed first-boss dependency list.
 
 Execute in small, reviewable steps:
 
-1. Extract the existing physical-damage arithmetic into an event-local shared resolver, preserving current results and tests; keep stats arithmetic separate from damage resolution.
-2. Define canonical character inputs and one stat rebuild, then migrate current ordinary combat/load/attribute-allocation paths without changing schema6 saves. Add talent/equipment inputs only when their P03 data is ready.
+1. **Complete:** extracted existing physical-damage arithmetic into `damage_rules.gd`; ordinary and boss callers share it, with existing results preserved.
+2. **Initial migration complete:** `character_build.gd` rebuilds from canonical progression across load, leveling, allocation and save validation; schema6 is preserved. Talent/equipment composition remains P03. See [shared contracts](shared-combat-contract.md).
 3. Replace enemy-specific assumptions with actor/target IDs, preserving the existing UI adapter; demonstrate two ordinary enemies and meaningful collision/target reach.
 4. Add timed effects, attack/cooldown scheduling and explicit cleanup against those actors; document snapshots and rounding.
 5. Define encounter entry/outcomes and one reward transaction using the earned character, with separate simulation/loot RNG; adapt the boss behind internal fixtures before public campaign entry.
@@ -320,7 +320,7 @@ QA reports should include build version, Windows version, character/difficulty, 
 |Planning audit and user scope decisions|complete|This plan; Warrior first, pure solo first, user memory/QA available|
 |P00 baseline stabilization|complete|Verified0.7 milestone, action-bar fix, current docs and installer|
 |P01 dependency/coverage inventory|complete at planning depth|[Coverage ledger](content-coverage.md),155 encounter templates,18 selectable classes, separate story/travel order and [first-boss build inputs](first-boss-preparation.md)|
-|P02 shared contracts|active|Step1: shared event-local damage arithmetic; then canonical character and actor/encounter migration|
+|P02 shared contracts|active|Shared damage and canonical progression rebuild migrated; next actor IDs, targeting and multi-enemy movement|
 |P03 pre-boss build/economy|not started|Earned skills, inventory, lawful gear and consumables|
 |P04 opening route/run persistence|not started|Complete route and coherent run rules|
 |P05 Broodmother Normal|not started|Earned campaign victory and rewards|

@@ -1,6 +1,7 @@
 extends SceneTree
 
 const Progress = preload("res://scripts/progression.gd")
+const Build = preload("res://scripts/character_build.gd")
 const Stats = preload("res://scripts/warrior_stats.gd")
 const Store = preload("res://scripts/save_store.gd")
 const MainScene = preload("res://main.tscn")
@@ -15,6 +16,14 @@ func check(condition: bool, description: String) -> void:
 		push_error(description)
 
 func _run() -> void:
+	var canonical := Progress.fresh()
+	canonical.xp = 30
+	var before := canonical.duplicate(true)
+	var rebuilt := Build.stats(canonical)
+	check(rebuilt.max_health == 250, "canonical XP determines level-two health")
+	rebuilt.max_health = 99999
+	check(Build.stats(canonical).max_health == 250, "mutated derived totals cannot contaminate the next rebuild")
+	check(canonical == before, "stat rebuild leaves saved progression untouched")
 	for fixture in [[0, 1], [29, 1], [30, 2], [114, 2], [115, 3], [960, 7], [961, 8]]:
 		check(Progress.level(fixture[0]) == fixture[1], "level boundary %d" % fixture[0])
 	check(Stats.starting().max_health == 238, "level-one baseline unchanged")

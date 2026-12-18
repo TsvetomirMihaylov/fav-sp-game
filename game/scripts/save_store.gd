@@ -4,6 +4,7 @@ extends RefCounted
 const VERSION := 6
 const Campaign = preload("res://scripts/campaign.gd")
 const Progression = preload("res://scripts/progression.gd")
+const Build = preload("res://scripts/character_build.gd")
 const Stats = preload("res://scripts/warrior_stats.gd")
 const Difficulty = preload("res://scripts/difficulty_rules.gd")
 const AREA := "tol_calm"
@@ -87,7 +88,7 @@ static func validate(data: Variant) -> String:
 			return "Saved encounter state does not match the area."
 	elif combat.get("spider_defeated") != true:
 		return "A safe area cannot contain an active enemy."
-	var stats := Stats.starting(Progression.level(int(data.progression.xp)), data.progression.allocated)
+	var stats := Build.stats(data.progression)
 	for key in ["health", "mana", "slam_remaining"]:
 		if not _number(combat.get(key)) or combat[key] < 0:
 			return "Saved resources are invalid."

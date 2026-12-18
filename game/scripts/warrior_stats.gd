@@ -1,5 +1,6 @@
 extends RefCounted
 ## Canonical Warrior levels1–8. Sources and standalone rules: docs/campaign.md.
+const Damage = preload("res://scripts/damage_rules.gd")
 
 static func starting(level: int = 1, allocated: Array = []) -> Dictionary:
 	assert(level >= 1 and level <= 8)
@@ -37,8 +38,5 @@ static func shield_slam(attack_power: float) -> float:
 	return 20.0 + 1.6 * attack_power
 
 static func physical_damage(raw: float, armor: float, blocked: bool = false, critical_power: float = 0.0) -> int:
-	# Explicit standalone armor rule, applied once. No native damage interception.
-	var amount := maxf(raw, 0) * (1.0 + critical_power / 100.0)
-	if blocked:
-		amount *= .5
-	return maxi(0, int(amount / (1.0 + maxf(armor, 0) * .01)))
+	# Compatibility entry for earlier fixtures; gameplay calls Damage directly.
+	return Damage.physical_damage(raw, armor, blocked, critical_power)

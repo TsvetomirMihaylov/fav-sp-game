@@ -1,6 +1,7 @@
 extends RefCounted
 ## First ordinary encounter. Rewards are committed by the campaign controller.
 
+const Damage = preload("res://scripts/damage_rules.gd")
 const Stats = preload("res://scripts/warrior_stats.gd")
 const Difficulty = preload("res://scripts/difficulty_rules.gd")
 const SPAWN := Vector2(890, 330)
@@ -185,7 +186,7 @@ func _hit_spider(raw: float, ability: String) -> void:
 	if spider_health <= 0:
 		return
 	var critical: bool = rng.randf() * 100.0 < stats.crit_chance
-	var damage: int = Stats.physical_damage(raw, enemy_armor, false, stats.crit_power if critical else 0.0)
+	var damage: int = Damage.physical_damage(raw, enemy_armor, false, stats.crit_power if critical else 0.0)
 	spider_health = maxf(0, spider_health - damage)
 	if spider_phase == "idle":
 		spider_phase = "chasing"
@@ -202,7 +203,7 @@ func _hit_hero() -> void:
 		return
 	var blocked: bool = rng.randf() * 100.0 < stats.block_chance
 	var raw: float = (rng.randi_range(enemy_damage_min, enemy_damage_max) + spider_damage_bonus) * spider_enrage
-	var damage: int = Stats.physical_damage(raw, stats.armor, blocked)
+	var damage: int = Damage.physical_damage(raw, stats.armor, blocked)
 	health = maxf(0, health - damage)
 	events.append({"text": "%s%d" % ["Block · " if blocked else "−", damage], "target": "hero"})
 	if health == 0:

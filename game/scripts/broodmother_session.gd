@@ -2,6 +2,7 @@ extends RefCounted
 ## Normal-only combat rehearsal. Training loadout is not a campaign character.
 
 const Phase = preload("res://scripts/broodmother_phase.gd")
+const Damage = preload("res://scripts/damage_rules.gd")
 const Stats = preload("res://scripts/warrior_stats.gd")
 const Spells = preload("res://scripts/broodmother_spells.gd")
 const HERO_HP := 2600.0
@@ -223,7 +224,7 @@ func _step_attacks(delta: float) -> void:
 		if boss_windup > 0:
 			boss_windup = maxf(0, boss_windup - delta)
 			if boss_windup == 0 and hero.distance_to(boss) <= 265:
-				health -= Stats.physical_damage(rng.randi_range(23, 27) + 5.58875, HERO_ARMOR)
+				health -= Damage.physical_damage(rng.randi_range(23, 27) + 5.58875, HERO_ARMOR)
 		elif hero.distance_to(boss) > 250:
 			boss = boss.move_toward(hero, minf(280 * delta, hero.distance_to(boss) - 250))
 		elif boss_cooldown == 0:
@@ -238,7 +239,7 @@ func _step_attacks(delta: float) -> void:
 		if unit.windup > 0:
 			unit.windup = maxf(0, unit.windup - delta)
 			if unit.windup == 0 and hero.distance_to(unit.position) <= 130:
-				health -= Stats.physical_damage(rng.randi_range(13, 15) + 3.856, HERO_ARMOR)
+				health -= Damage.physical_damage(rng.randi_range(13, 15) + 3.856, HERO_ARMOR)
 		elif hero.distance_to(unit.position) > 115:
 			var speed := 210.0 if unit.kind == "add" else 300.0
 			unit.position = unit.position.move_toward(hero, minf(speed * delta, hero.distance_to(unit.position) - 115))
@@ -252,7 +253,7 @@ func strike(id: int, raw_damage: float) -> void:
 	if id == 0:
 		if phase.phase == 2:
 			return
-		boss_health = maxf(0, boss_health - Stats.physical_damage(raw_damage, 15))
+		boss_health = maxf(0, boss_health - Damage.physical_damage(raw_damage, 15))
 		if boss_health == 0:
 			phase.boss_defeated()
 			_clear_combat()
@@ -261,7 +262,7 @@ func strike(id: int, raw_damage: float) -> void:
 	for unit in entities:
 		if unit.id != id:
 			continue
-		unit.hp = maxf(0, unit.hp - Stats.physical_damage(raw_damage, unit.armor))
+		unit.hp = maxf(0, unit.hp - Damage.physical_damage(raw_damage, unit.armor))
 		if unit.hp == 0:
 			if unit.kind == "egg":
 				phase.egg_killed()
