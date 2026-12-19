@@ -12,6 +12,12 @@ func _initialize() -> void:
 	check(not fight.add_enemy("hero", "gnoll", "normal", Vector2.ZERO), "hero ID reserved")
 	check(not fight.can_save(), "group cannot be silently serialized as one enemy")
 	check(fight.snapshot().is_empty(), "group snapshot rejected in release as well as debug")
+	var combat_rng_before: int = fight.rng.state
+	fight.reward_rng.randf_range(.8, 1.2)
+	check(fight.rng.state == combat_rng_before, "reward rolls do not advance combat randomness")
+	var same_seed := Session.new(17)
+	var same_seed_again := Session.new(17)
+	check(same_seed.reward_rng.randf() == same_seed_again.reward_rng.randf(), "reward stream is independently reproducible")
 	var second = fight.actors.guard_2
 	fight.stats.crit_chance = 0
 	check(fight.select_target("enemy_1"), "first target selected")

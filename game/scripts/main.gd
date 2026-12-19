@@ -300,10 +300,10 @@ func _tick(delta: float) -> void:
 		actor = _bounded(actor + direction.normalized() * SPEED * delta)
 		destination = actor
 	elif combat.needs_approach(actor):
-		actor = _bounded(actor.move_toward(combat.target_position(), minf(SPEED * delta, actor.distance_to(combat.target_position()) - (combat.stats.attack_range - 8))))
+		actor = combat.navigate(actor, combat.target_position(), SPEED * delta, "hero", combat.stats.attack_range - 8)
 		destination = actor
 	else:
-		actor = actor.move_toward(destination, SPEED * delta)
+		actor = combat.navigate(actor, destination, SPEED * delta)
 	actor = combat.constrain_move(previous_position, actor)
 	combat.step(delta, actor)
 	_drain_events()
@@ -344,7 +344,7 @@ func _rest() -> void:
 func _drain_events() -> void:
 	for event in combat.events:
 		if event.get("kind") == "enemy_killed":
-			_reward_spider()
+			_reward_enemy(event)
 			continue
 		if event.target == "world":
 			status.text = event.text
@@ -359,9 +359,20 @@ func _update_hud() -> void:
 	combat_hud.text = "HP %d / %d    Mana %d / %d    AP %.2f    Armor %.2f" % [combat.health, combat.stats.max_health, combat.mana, combat.stats.max_mana, combat.stats.attack_power, combat.stats.armor]
 	slam_button.text = "Q · Slam · %.1fs" % combat.slam_remaining if combat.slam_remaining > 0 else "Q · Slam (10 mana)"
 
-func _reward_spider() -> void:
+func _reward_enemy(event: Dictionary) -> void:
+	# Schema6 has one committed defeat flag per area. Refuse group/foreign events
+	# until per-actor persistence exists; a repeated delivery cannot award twice.
+	var area: String = state.location.area_id
+	if combat.actors.size() != 1 or area not in Campaign.ENCOUNTERS:
+		return
+	if event.get("actor_id") != combat.primary.id or event.get("enemy") != combat.enemy_id or combat.primary.health > 0:
+		return
+	if state.campaign.defeated[area]:
+		return
+	# Mark pending defeat before saving: effects may temporarily prevent a save.
+	state.campaign.defeated[area] = true
 	var old_level := Progression.level(int(state.progression.xp))
-	var reward := Progression.apply_kill(state.progression, combat.enemy_id, combat.rng.randf_range(.8, 1.2))
+	var reward := Progression.apply_kill(state.progression, combat.enemy_id, combat.reward_rng.randf_range(.8, 1.2))
 	var level := Progression.level(int(state.progression.xp))
 	if level > old_level:
 		combat.stats = Build.stats(state.progression)

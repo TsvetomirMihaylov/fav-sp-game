@@ -98,9 +98,9 @@ Execute in small, reviewable steps:
 
 1. **Complete:** extracted existing physical-damage arithmetic into `damage_rules.gd`; ordinary and boss callers share it, with existing results preserved.
 2. **Initial migration complete:** `character_build.gd` rebuilds from canonical progression across load, leveling, allocation and save validation; schema6 is preserved. Talent/equipment composition remains P03. See [shared contracts](shared-combat-contract.md).
-3. **In progress:** encounter-owned actor IDs, target locking, independent attack timers, compatibility adapters and swept collision implemented; isolated two-Gnoll scene verified. Next: navigation around blockers/retreat routing and campaign-safe per-actor persistence/rewards before exposing group encounters. See `shared-combat-contract.md`.
-4. Add timed effects, attack/cooldown scheduling and explicit cleanup against those actors; document snapshots and rounding.
-5. Define encounter entry/outcomes and one reward transaction using the earned character, with separate simulation/loot RNG; adapt the boss behind internal fixtures before public campaign entry.
+3. **In progress:** encounter-owned actor IDs, target locking, independent attack timers, compatibility adapters and swept collision implemented; isolated two-Gnoll scene verified. Navigation around live blockers, alternate attack-range approaches and collision-safe retreat are now verified. Campaign-safe per-actor persistence/rewards remain before exposing groups. See `shared-combat-contract.md`.
+4. **Initial lifecycle complete:** actor-local timed effects replace on refresh, expire before tick hit resolution and clean up on death/retreat/reset; damage integration and snapshot semantics tested. Public talents/consumables remain P03. Existing attack/cooldown scheduling is retained; late effects/procs are added as needed.
+5. **Next active:** persist encounter cycles and per-actor defeat/reward transactions with schema migration; integrate group outcomes/UI. Separate combat/reward RNG and duplicate-event guards already work for current single-enemy campaigns. Adapt the boss behind internal fixtures before public campaign entry.
 6. Run existing regressions plus multi-actor/cleanup/save-failure scenarios, inspect the playable ordinary loop, update the ledger and package at the completed P02 gate.
 
 Do not mark P02 complete after step1: shared arithmetic alone does not provide actors, canonical builds, movement or earned-character boss integration.

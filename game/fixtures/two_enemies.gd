@@ -27,7 +27,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if event.position.distance_to(enemy.position) < 28 and fight.select_target(enemy.id):
 				return
 		fight.cancel_attack()
-		destination = event.position.clamp(Vector2(60, 150), Vector2(1140, 600))
+		destination = event.position.clamp(Vector2(80, 160), Vector2(1119, 599))
 func _process(delta: float) -> void:
 	var step := minf(delta, .05)
 	if fight.health > 0:
@@ -38,11 +38,11 @@ func _process(delta: float) -> void:
 			desired += direction.normalized() * 275 * step
 			destination = desired
 		elif fight.needs_approach(hero):
-			desired = hero.move_toward(fight.target_position(), minf(275 * step, hero.distance_to(fight.target_position()) - (fight.stats.attack_range - 8)))
+			desired = fight.navigate(hero, fight.target_position(), 275 * step, "hero", fight.stats.attack_range - 8)
 			destination = desired
 		else:
-			desired = hero.move_toward(destination, 275 * step)
-		hero = fight.constrain_move(hero, desired.clamp(Vector2(60, 150), Vector2(1140, 600)))
+			desired = fight.navigate(hero, destination, 275 * step)
+		hero = fight.constrain_move(hero, desired.clamp(Vector2(80, 160), Vector2(1119, 599)))
 		fight.step(step, hero)
 	for event in fight.events:
 		message = event.text

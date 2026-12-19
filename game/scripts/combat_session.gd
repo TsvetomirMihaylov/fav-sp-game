@@ -13,6 +13,9 @@ const SPIDER_INTERVAL := 1.4
 const SPIDER_WINDUP := .5
 const LEASH := 350.0
 
+const Effects = preload("res://scripts/timed_effects.gd")
+var effects := Effects.new()
+const Navigation = preload("res://scripts/local_navigation.gd")
 const Actor = preload("res://scripts/enemy_actor.gd")
 var primary := Actor.new("enemy_1", "spider", "normal", SPAWN)
 var actors: Dictionary = {"enemy_1": primary}
@@ -42,6 +45,7 @@ var enemy_damage_max: int:
 	set(value): primary.damage_max = value
 var stats := Stats.starting()
 var rng := RandomNumberGenerator.new()
+var reward_rng := RandomNumberGenerator.new()
 var health: float
 var mana: float
 var slam_remaining := 0.0
@@ -78,8 +82,10 @@ var events: Array[Dictionary] = []
 func _init(seed_value: int = -1, difficulty: String = "normal", encounter: String = "spider") -> void:
 	if seed_value < 0:
 		rng.randomize()
+		reward_rng.randomize()
 	else:
 		rng.seed = seed_value
+		reward_rng.seed = seed_value ^ 0x5EED
 	health = stats.max_health
 	mana = stats.max_mana
 	primary = Actor.new("enemy_1", encounter, difficulty, SPAWN)
@@ -90,6 +96,15 @@ func add_enemy(id: String, kind: String, difficulty: String, spawn: Vector2) -> 
 		return false
 	actors[id] = Actor.new(id, kind, difficulty, spawn)
 	return true
+
+func apply_effect(actor_id: String, key: String, duration: float, modifiers: Dictionary) -> bool:
+	if health <= 0:
+		return false
+	if actor_id != "hero":
+		var enemy = actors.get(actor_id)
+		if enemy == null or enemy.health <= 0 or enemy.phase == "returning":
+			return false
+	return effects.apply(actor_id, key, duration, modifiers)
 
 func target() -> RefCounted:
 	return actors.get(target_id)
@@ -110,7 +125,7 @@ func target_position() -> Vector2:
 	return enemy.position if enemy != null else primary.position
 
 func restore(data: Dictionary) -> void:
-	if actors.size() != 1:
+	if actors.size() != 1 or not effects.is_empty():
 		return # Schema6 cannot restore a group encounter.
 	health = data.health
 	mana = data.mana
@@ -120,14 +135,14 @@ func restore(data: Dictionary) -> void:
 		spider_phase = "dead"
 
 func snapshot() -> Dictionary:
-	if actors.size() != 1:
+	if actors.size() != 1 or not effects.is_empty():
 		return {} # Fail closed in release builds too; save validation rejects this.
 	return {"health": health, "mana": mana, "slam_remaining": slam_remaining,
 		"spider_defeated": spider_health <= 0}
 
 func can_save() -> bool:
 	# Schema6 can represent one enemy only. Multi-actor fixtures cannot save.
-	return actors.size() == 1 and health > 0 and spider_phase in ["idle", "dead"] and hero_windup <= 0
+	return effects.is_empty() and actors.size() == 1 and health > 0 and spider_phase in ["idle", "dead"] and hero_windup <= 0
 
 func select_spider() -> void:
 	select_target(primary.id)
@@ -171,6 +186,7 @@ func rest(position: Vector2) -> String:
 	return ""
 
 func reset() -> void:
+	effects.clear()
 	health = stats.max_health
 	mana = stats.max_mana
 	slam_remaining = 0
@@ -187,6 +203,7 @@ func reset() -> void:
 func step(delta: float, position: Vector2) -> void:
 	if health <= 0:
 		return
+	effects.advance(delta)
 	slam_remaining = maxf(0, slam_remaining - delta)
 	attack_remaining = maxf(0, attack_remaining - delta)
 	mana = minf(stats.max_mana, mana + stats.mana_regen * delta)
@@ -197,6 +214,7 @@ func step(delta: float, position: Vector2) -> void:
 			enemy.phase = "chasing"
 		if enemy.phase in ["chasing", "attacking"] and position.distance_to(enemy.spawn) > LEASH:
 			enemy.phase = "returning"
+			effects.clear_actor(enemy.id)
 			enemy.windup = 0
 			if target_id == enemy.id:
 				cancel_attack()
@@ -221,7 +239,7 @@ func _step_enemy(enemy: RefCounted, delta: float, position: Vector2) -> void:
 	if enemy.health <= 0:
 		return
 	if enemy.phase == "returning":
-		enemy.position = enemy.position.move_toward(enemy.spawn, SPIDER_SPEED * delta)
+		enemy.position = navigate(enemy.position, enemy.spawn, SPIDER_SPEED * delta, enemy.id)
 		if enemy.position.distance_to(enemy.spawn) < 1:
 			enemy.phase = "idle"
 			enemy.health = enemy.max_health
@@ -239,12 +257,41 @@ func _step_enemy(enemy: RefCounted, delta: float, position: Vector2) -> void:
 			enemy.phase = "chasing"
 	elif enemy.phase == "chasing":
 		if distance > SPIDER_RANGE - 8 + .01:
-			var desired: Vector2 = enemy.position.move_toward(position, minf(SPIDER_SPEED * delta, distance - (SPIDER_RANGE - 8)))
-			enemy.position = constrain_move(enemy.position, desired, enemy.id)
+			enemy.position = navigate(enemy.position, position, SPIDER_SPEED * delta, enemy.id, SPIDER_RANGE - 8)
 		elif enemy.attack_remaining == 0:
 			enemy.windup = enemy.windup_duration
 			enemy.attack_remaining = enemy.interval
 			enemy.phase = "attacking"
+
+func navigate(from: Vector2, goal: Vector2, movement: float, moving_id: String = "hero", stop_distance: float = 0) -> Vector2:
+	if movement <= 0 or from.distance_to(goal) <= stop_distance + .01:
+		return from
+	var endpoint := goal.move_toward(from, stop_distance).clamp(Navigation.BOUNDS.position, Navigation.BOUNDS.end - Vector2.ONE)
+	var blockers: Array[Vector2] = []
+	for enemy in actors.values():
+		if enemy.id != moving_id and enemy.health > 0 and enemy.kind != "none":
+			blockers.append(enemy.position)
+	var path := Navigation.route(from, endpoint, blockers)
+	if path.is_empty() and stop_distance > 0:
+		# The nearest point on attack range may be occupied by another enemy.
+		var best_cost := INF
+		for i in range(Navigation.SAMPLES):
+			var alternative := goal + Vector2.from_angle(TAU * i / Navigation.SAMPLES) * stop_distance
+			var candidate := Navigation.route(from, alternative, blockers)
+			if candidate.is_empty():
+				continue
+			var cost := 0.0
+			var previous := from
+			for waypoint in candidate:
+				cost += previous.distance_to(waypoint)
+				previous = waypoint
+			if cost < best_cost:
+				best_cost = cost
+				path = candidate
+	if path.is_empty():
+		return from
+	# One segment per tick avoids cutting across a corner when movement is large.
+	return constrain_move(from, from.move_toward(path[0], movement), moving_id)
 
 func constrain_move(from: Vector2, desired: Vector2, moving_id: String = "hero") -> Vector2:
 	# Swept circle stops prevent tunneling through a live enemy, even on a long step.
@@ -278,13 +325,19 @@ func _hit_enemy(enemy: RefCounted, raw: float, ability: String) -> void:
 	if enemy.health <= 0:
 		return
 	var critical: bool = rng.randf() * 100.0 < stats.crit_chance
-	var damage: int = Damage.physical_damage(raw, enemy.armor, false, stats.crit_power if critical else 0.0)
+	var attacker := effects.factors("hero")
+	var defender := effects.factors(enemy.id)
+	if ability == "Attack":
+		raw *= attacker.attack_multiplier
+	raw *= defender.physical_multiplier
+	var damage: int = Damage.physical_damage(raw, enemy.armor, false, stats.crit_power + attacker.crit_power_bonus if critical else 0.0)
 	enemy.health = maxf(0, enemy.health - damage)
 	if enemy.phase == "idle":
 		enemy.phase = "chasing"
 	events.append({"text": "%s %d%s" % [ability, damage, "!" if critical else ""], "target": "spider" if enemy == primary else enemy.id, "target_id": enemy.id})
 	if enemy.health == 0:
 		enemy.phase = "dead"
+		effects.clear_actor(enemy.id)
 		enemy.windup = 0
 		if target_id == enemy.id:
 			cancel_attack()
@@ -298,10 +351,12 @@ func _hit_hero(enemy: RefCounted = null) -> void:
 		return
 	var blocked: bool = rng.randf() * 100.0 < stats.block_chance
 	var raw: float = (rng.randi_range(enemy.damage_min, enemy.damage_max) + enemy.damage_bonus) * enemy.enrage
+	raw *= effects.factors(enemy.id).attack_multiplier * effects.factors("hero").physical_multiplier
 	var damage: int = Damage.physical_damage(raw, stats.armor, blocked)
 	health = maxf(0, health - damage)
 	events.append({"text": "%s%d" % ["Block · " if blocked else "−", damage], "target": "hero", "source_id": enemy.id})
 	if health == 0:
+		effects.clear()
 		cancel_attack()
 		for actor in actors.values():
 			actor.windup = 0
