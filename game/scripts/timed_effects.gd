@@ -1,7 +1,7 @@
 extends RefCounted
 ## Encounter-local effects. Refresh replaces the record; base stats never change.
 ## Modifiers are snapshotted on application, read at hit resolution, expired first.
-const LIMITS := {"attack_reduction": 1.0, "physical_reduction": 1.0, "crit_power_bonus": 1000.0}
+const LIMITS := {"attack_reduction": 1.0, "physical_reduction": 1.0, "crit_power_bonus": 1000.0, "movement_reduction": 1.0, "attack_speed_reduction": .9, "stun": 1.0, "reflect": 1.0}
 var _actors: Dictionary = {}
 
 func apply(actor_id: String, key: String, duration: float, modifiers: Dictionary) -> bool:
@@ -31,7 +31,7 @@ func advance(delta: float) -> void:
 			_actors.erase(actor_id)
 
 func factors(actor_id: String) -> Dictionary:
-	var result := {"attack_multiplier": 1.0, "physical_multiplier": 1.0, "crit_power_bonus": 0.0}
+	var result := {"attack_multiplier": 1.0, "physical_multiplier": 1.0, "crit_power_bonus": 0.0, "movement_multiplier": 1.0, "attack_speed_multiplier": 1.0, "stunned": false, "reflect": 0.0}
 	var entries: Dictionary = _actors.get(actor_id, {})
 	var keys := entries.keys()
 	keys.sort()
@@ -40,6 +40,10 @@ func factors(actor_id: String) -> Dictionary:
 		result.attack_multiplier *= 1.0 - float(modifiers.get("attack_reduction", 0))
 		result.physical_multiplier *= 1.0 - float(modifiers.get("physical_reduction", 0))
 		result.crit_power_bonus += float(modifiers.get("crit_power_bonus", 0))
+		result.movement_multiplier *= 1.0 - float(modifiers.get("movement_reduction", 0))
+		result.attack_speed_multiplier *= 1.0 - float(modifiers.get("attack_speed_reduction", 0))
+		result.stunned = result.stunned or modifiers.get("stun", 0) > 0
+		result.reflect = maxf(result.reflect, modifiers.get("reflect", 0))
 	return result
 
 func remove(actor_id: String, key: String) -> void:

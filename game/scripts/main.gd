@@ -5,6 +5,7 @@ const SaveStore = preload("res://scripts/save_store.gd")
 const CombatSession = preload("res://scripts/combat_session.gd")
 const Difficulty = preload("res://scripts/difficulty_rules.gd")
 const Progression = preload("res://scripts/progression.gd")
+const Talents = preload("res://scripts/warrior_talents.gd")
 const Build = preload("res://scripts/character_build.gd")
 const SPEED := 300.0 # H003 source movement speed; scale/feel not runtime-matched.
 var store := SaveStore.new()
@@ -23,6 +24,7 @@ var name_input: LineEdit
 var combat: RefCounted
 var combat_hud: Label
 var actions: HBoxContainer
+var skill_buttons := {}
 var slam_button: Button
 var accumulator := 0.0
 var floating: Array[Dictionary] = []
@@ -51,8 +53,8 @@ func _build_ui() -> void:
 	var build_label := _label("EARLY CAMPAIGN · WARRIOR", 13)
 	build_label.position = Vector2(810, 36)
 	ui.add_child(build_label)
-	status = _label("", 17)
-	status.position = Vector2(42, 687)
+	status = _label("", 14)
+	status.position = Vector2(42, 701)
 	ui.add_child(status)
 	area_label = _label("", 17)
 	area_label.position = Vector2(56, 122)
@@ -61,17 +63,19 @@ func _build_ui() -> void:
 	combat_hud.position = Vector2(42, 635)
 	ui.add_child(combat_hud)
 	actions = HBoxContainer.new()
-	actions.position = Vector2(600, 638)
+	actions.position = Vector2(42, 660)
 	actions.add_theme_constant_override("separation", 10)
 	ui.add_child(actions)
-	for entry in [["Q · Shield Slam", _cast_slam], ["R · Rest", _rest], ["C · Character", _character_menu], ["J · Journal", _journal_menu]]:
+	for entry in [["Q · Slam", _cast_slam], ["1 · Charge", func(): _cast_skill("charge")], ["2 · Bellow", func(): _cast_skill("bellow")], ["3 · Whirlslash", func(): _cast_skill("whirl")], ["R · Rest", _rest], ["C · Character", _character_menu], ["T · Talents", _talent_menu], ["J · Journal", _journal_menu]]:
 		var button := Button.new()
 		button.text = entry[0]
-		button.custom_minimum_size = Vector2(132, 38)
+		button.custom_minimum_size = Vector2(125, 32)
 		button.add_theme_font_size_override("font_size", 14)
 		button.focus_mode = Control.FOCUS_NONE
 		button.pressed.connect(entry[1])
 		actions.add_child(button)
+	for i in range(3):
+		skill_buttons[["charge", "bellow", "whirl"][i]] = actions.get_child(i + 1)
 	slam_button = actions.get_child(0)
 	slam_button.tooltip_text = "Shield Slam · 10 mana · 3.5-second cooldown"
 	menu = PanelContainer.new()
@@ -186,7 +190,7 @@ func _enter_game(data: Dictionary) -> void:
 	paused = false
 	autosave_elapsed = 0
 	menu.hide()
-	status.text = "Click people or exits to interact · E Interact · J Journal · C Character · Q Slam · R Rest · Esc Pause"
+	status.text = "Click people or exits to interact · E Interact · J Journal · C Character · Q/1/2/3 Skills · T Talents · R Rest · Esc Pause"
 	area_label.text = Campaign.area_name(state.location.area_id)
 	area_label.show()
 	combat_hud.show()
@@ -253,6 +257,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				_pause_game()
 		elif event.keycode == KEY_C and combat.health > 0:
 			_character_menu()
+		elif event.keycode == KEY_T and combat.health > 0:
+			_talent_menu()
+		elif not paused and event.keycode in [KEY_1, KEY_2, KEY_3]:
+			_cast_skill(["charge", "bellow", "whirl"][[KEY_1, KEY_2, KEY_3].find(event.keycode)])
 		elif event.keycode == KEY_J and combat.health > 0:
 			_journal_menu()
 		elif not paused and event.keycode == KEY_E:
@@ -273,6 +281,7 @@ func _command_click(point: Vector2) -> void:
 	for entry in Campaign.visible_objects(state):
 		if point.distance_to(entry[2]) <= 35:
 			combat.cancel_attack()
+			combat.cancel_charge()
 			pending_object = entry[0]
 			destination = entry[2]
 			return
@@ -281,6 +290,7 @@ func _command_click(point: Vector2) -> void:
 			combat.select_target(enemy.id)
 			return
 	combat.cancel_attack()
+	combat.cancel_charge()
 	destination = _bounded(point)
 
 func _process(delta: float) -> void:
@@ -301,7 +311,11 @@ func _tick(delta: float) -> void:
 	if direction != Vector2.ZERO:
 		pending_object = ""
 		combat.cancel_attack()
+		combat.cancel_charge()
 		actor = _bounded(actor + direction.normalized() * SPEED * delta)
+		destination = actor
+	elif not combat.charge_target_id.is_empty():
+		actor = combat.charge_move(actor, delta)
 		destination = actor
 	elif combat.needs_approach(actor):
 		actor = combat.navigate(actor, combat.target_position(), SPEED * delta, "hero", combat.stats.attack_range - 8)
@@ -335,6 +349,16 @@ func _cast_slam() -> void:
 	_update_hud()
 	queue_redraw()
 
+func _cast_skill(id: String) -> void:
+	if not playing or paused:
+		return
+	var error: String = combat.cast_skill(id, actor)
+	if not error.is_empty():
+		status.text = error
+	_drain_events()
+	_update_hud()
+	queue_redraw()
+
 func _rest() -> void:
 	if not playing or paused:
 		return
@@ -354,7 +378,7 @@ func _restart_encounter(recover: bool) -> void:
 	candidate.location.x = 270.0 if recover else actor.x
 	candidate.location.y = 380.0 if recover else actor.y
 	candidate.combat = {"health": combat.stats.max_health, "mana": combat.stats.max_mana,
-		"slam_remaining": 0.0, "spider_defeated": area not in Campaign.ENCOUNTERS}
+		"skill_cooldowns": Talents.cooldowns(), "slam_remaining": 0.0, "spider_defeated": area not in Campaign.ENCOUNTERS}
 	var saved := store.save_game(candidate)
 	if not saved.ok:
 		status.text = saved.error
@@ -378,7 +402,14 @@ func _update_hud() -> void:
 	var level := Progression.level(int(state.progression.xp))
 	identity.text = "%s · Warrior Lv %d · Normal · Gold %d · XP %d%s" % [state.hero.name, level, state.progression.gold, state.progression.xp, " / %d" % Progression.XP_FLOORS[level] if level < Progression.MAX_LEVEL else " (current level cap)"]
 	combat_hud.text = "HP %d / %d    Mana %d / %d    AP %.2f    Armor %.2f" % [combat.health, combat.stats.max_health, combat.mana, combat.stats.max_mana, combat.stats.attack_power, combat.stats.armor]
-	slam_button.text = "Q · Slam · %.1fs" % combat.slam_remaining if combat.slam_remaining > 0 else "Q · Slam (10 mana)"
+	slam_button.text = "Q · Slam · %.1fs" % combat.slam_remaining if combat.slam_remaining > 0 else "Q · Slam"
+	slam_button.disabled = combat.stats.talents.slam == 0
+	for id in skill_buttons:
+		var button: Button = skill_buttons[id]
+		var key: String = {"charge": "1 · Charge", "bellow": "2 · Bellow", "whirl": "3 · Whirl"}[id]
+		button.text = key + (" · %.1fs" % combat.skill_cooldowns[id] if combat.skill_cooldowns[id] > 0 else "")
+		button.disabled = combat.stats.talents[id] == 0
+		button.tooltip_text = Talents.DEFINITIONS[id].help
 
 func _reward_enemy(event: Dictionary) -> void:
 	var area: String = state.location.area_id
@@ -567,10 +598,82 @@ func _allocate_stat(index: int) -> void:
 		return
 	state = candidate
 	combat.stats = next_stats
-	combat.restore(state.combat)
+	combat.restore(state.combat, state.campaign.encounters.get(state.location.area_id, {}))
 	status.text = "Attribute assigned and journey saved."
 	_update_hud()
 	_character_menu()
+
+func _talent_menu() -> void:
+	if not playing or combat.health <= 0:
+		return
+	paused = true
+	destination = actor
+	pending_object = ""
+	actions.hide()
+	_clear_menu()
+	menu.position = Vector2(240, 125)
+	menu.custom_minimum_size.x = 720
+	var level := Progression.level(int(state.progression.xp))
+	menu_items.add_child(_label("Warrior talents · %d points available" % Talents.unspent(state.progression.talents, level), 24))
+	menu_items.add_child(_label("One starting point, then one every even level. Learn outside combat.", 16))
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(664, 330)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var rows := VBoxContainer.new()
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rows.add_theme_constant_override("separation", 12)
+	scroll.add_child(rows)
+	menu_items.add_child(scroll)
+	for id in Talents.DEFINITIONS:
+		var d: Dictionary = Talents.DEFINITIONS[id]
+		var button := Button.new()
+		button.text = "%s  %d/%d · Level %d · Learn" % [d.name, state.progression.talents[id], d.max, d.level]
+		var error := Talents.learn_error(state.progression.talents, level, id)
+		button.disabled = not error.is_empty() or not combat.can_save()
+		button.tooltip_text = error
+		button.pressed.connect(func(): _learn_talent(id))
+		rows.add_child(button)
+		var help := _label(d.help, 15)
+		help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		help.custom_minimum_size.x = 640
+		rows.add_child(help)
+	_button("Reset talents at camp · free through level 10", _reset_talents, not combat.can_save() or actor.distance_to(combat.CAMP) > 110)
+	_button("Return to game", _resume_game)
+
+func _learn_talent(id: String) -> void:
+	if not playing or not combat.can_save():
+		return
+	var level := Progression.level(int(state.progression.xp))
+	var error := Talents.learn_error(state.progression.talents, level, id)
+	if not error.is_empty():
+		status.text = error
+		return
+	var candidate := _candidate()
+	candidate.progression.talents[id] += 1
+	_commit_build(candidate)
+
+func _reset_talents() -> void:
+	if not playing or not combat.can_save() or actor.distance_to(combat.CAMP) > 110:
+		return
+	var candidate := _candidate()
+	candidate.progression.talents = Talents.fresh(false)
+	_commit_build(candidate)
+
+func _commit_build(candidate: Dictionary) -> void:
+	var next_stats := Build.stats(candidate.progression)
+	# Preserve missing resources symmetrically; reject a reduction that would kill.
+	candidate.combat.health = combat.health + next_stats.max_health - combat.stats.max_health
+	candidate.combat.mana = combat.mana + next_stats.max_mana - combat.stats.max_mana
+	if candidate.combat.health <= 0 or candidate.combat.mana < 0:
+		status.text = "Rest before changing to a build with lower maximum resources."
+		return
+	var result := store.save_game(candidate)
+	if not result.ok:
+		status.text = result.error
+		return
+	_enter_game(candidate)
+	_talent_menu()
+	status.text = "Talents saved. Unspent points remain available; changing builds does not refill missing resources."
 
 func _defeat_menu() -> void:
 	paused = true
@@ -633,6 +736,8 @@ func _draw() -> void:
 		draw_circle(actor + Vector2(-14, 3), 9, Color("637d8a"))
 		if combat.hero_windup > 0:
 			draw_arc(actor, 28, -PI / 2, -PI / 2 + TAU * (1.0 - combat.hero_windup / combat.stats.attack_windup), 24, Color("f6d990"), 3)
+		if combat.whirl_windup > 0:
+			draw_arc(actor, 175, 0, TAU, 48, Color("f6d990"), 2)
 		_draw_bar(actor + Vector2(-25, -36), 50, combat.health / combat.stats.max_health, Color("73b97a"))
 		for entry in floating:
 			draw_string(ThemeDB.fallback_font, entry.point + Vector2(-35, -78 - (1.3 - entry.life) * 28), entry.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("f6b3a1") if entry.hero else Color("f4df9b"))

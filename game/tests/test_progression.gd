@@ -33,8 +33,8 @@ func _run() -> void:
 	check(Progress.spider_reward(1, 1.0) == {"xp": 5, "gold": 2}, "level-one source reward fixture")
 	check(Progress.spider_reward(8, 1.0) == {"xp": 1, "gold": 2}, "overleveled XP is reduced")
 	var capped := Progress.fresh()
-	capped.xp = 960
-	check(Progress.apply_spider_kill(capped, 1.2).xp == 1 and capped.xp == 961, "current level cap clamps award")
+	capped.xp = Progress.XP_FLOORS[-1] - 1
+	check(Progress.apply_spider_kill(capped, 1.2).xp == 1 and capped.xp == Progress.XP_FLOORS[-1], "current level cap clamps award")
 	check(Progress.apply_spider_kill(capped, 1.2).xp == 0 and capped.gold == 4, "gold continues at XP cap")
 	for bad in [{}, {"xp": -1}, null, []]:
 		check(not Progress.valid(bad), "malformed progress rejected")
@@ -153,7 +153,7 @@ func _run() -> void:
 	game.combat.step(.1, game.actor)
 	check(game._save_game(), "reward can save after temporary effect expires")
 	var bad_save: Dictionary = game.state.duplicate(true)
-	bad_save.progression.allocated[0] = 28
+	bad_save.progression.allocated[0] = 36
 	check(not store.save_game(bad_save).ok, "overspent save rejected")
 	game.queue_free()
 	await process_frame

@@ -6,4 +6,4 @@ const Warrior = preload("res://scripts/warrior_stats.gd")
 
 static func stats(progression: Dictionary) -> Dictionary:
 	assert(Progression.valid(progression))
-	return Warrior.starting(Progression.level(int(progression.xp)), progression.allocated)
+	return Warrior.starting(Progression.level(int(progression.xp)), progression.allocated, progression.talents)

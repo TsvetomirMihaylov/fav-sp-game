@@ -1,9 +1,10 @@
 extends RefCounted
-## Canonical Warrior levels1–8. Sources and standalone rules: docs/campaign.md.
+## Canonical Warrior levels1–10. Sources and standalone rules: docs/campaign.md.
+const Talents = preload("res://scripts/warrior_talents.gd")
 const Damage = preload("res://scripts/damage_rules.gd")
 
-static func starting(level: int = 1, allocated: Array = []) -> Dictionary:
-	assert(level >= 1 and level <= 8)
+static func starting(level: int = 1, allocated: Array = [], talents: Dictionary = {}) -> Dictionary:
+	assert(level >= 1 and level <= 10)
 	var sub := [10 + level, 9 + 2 * level, 9 + 2 * level, 1, 2, 1, 1, 2, 1]
 	if not allocated.is_empty():
 		for i in range(9):
@@ -19,7 +20,7 @@ static func starting(level: int = 1, allocated: Array = []) -> Dictionary:
 		var whole := Vector3(int(fraction.x + .001), int(fraction.y + .001), int(fraction.z + .001))
 		attributes += whole
 		fraction -= whole
-	return {
+	var result := {
 		"strength": attributes.x, "agility": attributes.y, "intellect": attributes.z,
 		"max_health": 175.0 + attributes.x * 3.0 + sub[1] * 3.0,
 		"max_mana": 105.0 + attributes.z + sub[7],
@@ -33,6 +34,17 @@ static func starting(level: int = 1, allocated: Array = []) -> Dictionary:
 		"attack_interval": 2.0, "attack_windup": .55, "attack_range": 125.0,
 		"slam_range": 140.0, "slam_cost": 10.0, "slam_cooldown": 3.5,
 	}
+
+	var ranks := Talents.fresh() if talents.is_empty() else talents.duplicate(true)
+	result.talents = ranks
+	result.level = level
+	result.attack_power += .1 * ranks.veteran * result.strength + level * ranks.aggressive
+	result.max_health -= 3 * level * ranks.aggressive
+	result.block_chance = 0.0 if ranks.aggressive > 0 else result.block_chance + 6 * ranks.mitigation
+	if result.block_chance > 70:
+		result.block_chance = 70 + 30 * (result.block_chance - 70) / (result.block_chance + 28)
+	result.damage_multiplier = .95 if ranks.aggressive + ranks.defensive > 0 else 1.0
+	return result
 
 static func shield_slam(attack_power: float) -> float:
 	return 20.0 + 1.6 * attack_power

@@ -1,7 +1,8 @@
 extends RefCounted
 ## Standalone state only. Never replay Warcraft's load-time derived-stat mutations.
 
-const VERSION := 7
+const VERSION := 8
+const Talents = preload("res://scripts/warrior_talents.gd")
 const Campaign = preload("res://scripts/campaign.gd")
 const Progression = preload("res://scripts/progression.gd")
 const Build = preload("res://scripts/character_build.gd")
@@ -22,7 +23,7 @@ static func new_character(hero_name: String, difficulty: String = "normal") -> D
 		"difficulty": difficulty,
 		"location": {"area_id": AREA, "x": 270.0, "y": 380.0},
 		"combat": {"health": Stats.starting().max_health, "mana": Stats.starting().max_mana,
-			"slam_remaining": 0.0, "spider_defeated": true},
+			"skill_cooldowns": Talents.cooldowns(), "slam_remaining": 0.0, "spider_defeated": true},
 		"campaign": Campaign.fresh(),
 		"progression": Progression.fresh(),
 	}
@@ -30,10 +31,10 @@ static func new_character(hero_name: String, difficulty: String = "normal") -> D
 static func fresh_combat() -> Dictionary:
 	var stats := Stats.starting()
 	return {"health": stats.max_health, "mana": stats.max_mana,
-		"slam_remaining": 0.0, "spider_defeated": false}
+		"skill_cooldowns": Talents.cooldowns(), "slam_remaining": 0.0, "spider_defeated": false}
 
 static func migrate(data: Variant) -> Variant:
-	if data is Dictionary and _number(data.get("schema_version")) and (data.schema_version == 1 or data.schema_version == 2 or data.schema_version == 3 or data.schema_version == 4 or data.schema_version == 5 or data.schema_version == 6):
+	if data is Dictionary and _number(data.get("schema_version")) and (data.schema_version == 1 or data.schema_version == 2 or data.schema_version == 3 or data.schema_version == 4 or data.schema_version == 5 or data.schema_version == 6 or data.schema_version == 7):
 		var upgraded: Dictionary = data.duplicate(true)
 		upgraded.schema_version = VERSION
 		if data.schema_version < 3:
@@ -56,11 +57,16 @@ static func migrate(data: Variant) -> Variant:
 			upgraded.campaign.defeated.prototype_camp = upgraded.combat.spider_defeated
 		if not upgraded.get("campaign") is Dictionary or not upgraded.campaign.get("defeated") is Dictionary:
 			return data
-		upgraded.campaign.encounters = {}
-		for area in Campaign.ENCOUNTERS:
-			if not upgraded.campaign.defeated.get(area) is bool:
-				return data
-			upgraded.campaign.encounters[area] = Campaign.fresh_encounter(area, 0, upgraded.campaign.defeated[area])
+		if data.schema_version < 7:
+			upgraded.campaign.encounters = {}
+			for area in Campaign.ENCOUNTERS:
+				if not upgraded.campaign.defeated.get(area) is bool:
+					return data
+				upgraded.campaign.encounters[area] = Campaign.fresh_encounter(area, 0, upgraded.campaign.defeated[area])
+		if not upgraded.get("progression") is Dictionary or not upgraded.get("combat") is Dictionary:
+			return data
+		upgraded.progression.talents = Talents.fresh()
+		upgraded.combat.skill_cooldowns = Talents.cooldowns()
 		return upgraded
 	return data
 
@@ -95,6 +101,11 @@ static func validate(data: Variant) -> String:
 			return "Saved encounter state does not match the area."
 	elif combat.get("spider_defeated") != true:
 		return "A safe area cannot contain an active enemy."
+	if not combat.get("skill_cooldowns") is Dictionary or combat.skill_cooldowns.size() != Talents.COOLDOWNS.size():
+		return "Saved skill cooldowns are invalid."
+	for id in Talents.COOLDOWNS:
+		if not _number(combat.skill_cooldowns.get(id)) or combat.skill_cooldowns[id] < 0 or combat.skill_cooldowns[id] > Talents.COOLDOWNS[id]:
+			return "Saved skill cooldowns are invalid."
 	var stats := Build.stats(data.progression)
 	for key in ["health", "mana", "slam_remaining"]:
 		if not _number(combat.get(key)) or combat[key] < 0:
@@ -132,6 +143,8 @@ func _read(path: String) -> Dictionary:
 	# JSON numbers arrive as floats. Canonical progression counters stay integers.
 	for key in ["xp", "gold", "spider_kills"]:
 		data.progression[key] = int(data.progression[key])
+	for id in Talents.DEFINITIONS:
+		data.progression.talents[id] = int(data.progression.talents[id])
 	for i in range(9):
 		data.progression.allocated[i] = int(data.progression.allocated[i])
 	for id in Campaign.QUESTS:

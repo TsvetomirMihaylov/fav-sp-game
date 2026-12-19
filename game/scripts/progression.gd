@@ -1,7 +1,8 @@
 extends RefCounted
 ## First campaign growth slice. Source inputs and adaptations: docs/campaign.md.
-const MAX_LEVEL := 8
-const XP_FLOORS := [0, 30, 115, 228, 369, 538, 735, 961]
+const Talents = preload("res://scripts/warrior_talents.gd")
+const MAX_LEVEL := 10
+const XP_FLOORS := [0, 30, 115, 228, 369, 538, 735, 961, 1214, 1495]
 const STAT_NAMES := ["Strength", "Constitution", "Endurance", "Dexterity", "Reflexes", "Intelligence", "Wisdom", "Spirit", "Durability"]
 const STAT_HELP := [
 	"Raises attack power and contributes to Strength.",
@@ -17,7 +18,7 @@ const STAT_HELP := [
 const MAX_GOLD := 1000000000
 
 static func fresh() -> Dictionary:
-	return {"xp": 0, "gold": 0, "spider_kills": 0, "allocated": [0, 0, 0, 0, 0, 0, 0, 0, 0]}
+	return {"xp": 0, "gold": 0, "spider_kills": 0, "allocated": [0, 0, 0, 0, 0, 0, 0, 0, 0], "talents": Talents.fresh()}
 
 static func level(xp: int) -> int:
 	var result := 1
@@ -65,9 +66,9 @@ static func valid(data: Variant) -> bool:
 	if data.xp > XP_FLOORS[MAX_LEVEL - 1] or not data.get("allocated") is Array or data.allocated.size() != 9:
 		return false
 	for value in data.allocated:
-		if not whole(value) or value < 0 or value > 28:
+		if not whole(value) or value < 0 or value > (MAX_LEVEL - 1) * 4:
 			return false
-	return unspent(data) >= 0
+	return unspent(data) >= 0 and Talents.valid(data.get("talents"), level(int(data.xp)))
 
 static func whole(value: Variant) -> bool:
 	return (value is int or value is float) and is_finite(float(value)) and float(value) == floorf(float(value))

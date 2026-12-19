@@ -1,6 +1,7 @@
 extends RefCounted
 ## Normal internal encounter. Default training loadout is isolated from earned entry.
 
+const Talents = preload("res://scripts/warrior_talents.gd")
 const Build = preload("res://scripts/character_build.gd")
 const Effects = preload("res://scripts/timed_effects.gd")
 const Phase = preload("res://scripts/broodmother_phase.gd")
@@ -19,9 +20,10 @@ var stats := {"max_health": HERO_HP, "max_mana": HERO_MANA, "armor": HERO_ARMOR,
 	"attack_power": HERO_AP, "strength": 80.0, "mana_regen": 2.0,
 	"slam_cost": 10.0, "slam_cooldown": 3.5, "attack_interval": 2.0,
 	"attack_windup": .55, "crit_chance": 0.0, "crit_power": 0.0,
-	"dodge_chance": 0.0, "block_chance": 0.0}
+	"dodge_chance": 0.0, "block_chance": 0.0, "damage_multiplier": 1.0, "talents": {}, "level": 1}
 var entry_resources := {"health": HERO_HP, "mana": HERO_MANA, "slam_remaining": 0.0}
 var effects := Effects.new()
+var skill_cooldowns := Talents.cooldowns()
 var schedule_rng := RandomNumberGenerator.new()
 var windup_target := -1
 var phase := Phase.new()
@@ -73,6 +75,7 @@ func reset() -> void:
 	attack_cooldown = 0
 	attack_windup = 0
 	slam_cooldown = entry_resources.slam_remaining
+	skill_cooldowns = entry_resources.get("skill_cooldowns", Talents.cooldowns()).duplicate(true)
 	potion_cooldown = 0
 	potions = 0 if earned else 3
 	spells.clear()
@@ -134,6 +137,9 @@ func reach() -> float:
 	return 265.0 if target == 0 else 145.0 # Target edge + melee reach.
 
 func slam() -> void:
+	if earned and stats.talents.slam == 0:
+		message = "Shield Slam is not learned."
+		return
 	if not phase.active or not target_exists():
 		message = "Select a visible target."
 		return
@@ -145,7 +151,18 @@ func slam() -> void:
 		return
 	slam_cooldown = stats.slam_cooldown
 	mana -= stats.slam_cost
-	strike(target, Stats.shield_slam(stats.attack_power) * rng.randf_range(.955, 1.045))
+	var improved: int = int(stats.talents.get("improved_slam", 0))
+	var factor := 1.0 + .16 * improved if target == 0 else 1.0
+	strike(target, Stats.shield_slam(stats.attack_power) * factor * rng.randf_range(.955, 1.045))
+	if earned and improved > 0 and target > 0 and target_exists():
+		effects.apply(str(target), "slam_stun", 1.99 + stats.level * .01 + 2 * stats.talents.aggressive, {"stun": 1})
+		for unit in entities:
+			if unit.id == target:
+				unit.windup = 0
+	if improved >= 3 and stats.talents.aggressive > 0:
+		effects.apply("hero", "slam_power", 1, {"crit_power_bonus": 100})
+	elif improved >= 3 and stats.talents.defensive > 0:
+		effects.apply("hero", "slam_reflection", 1.5, {"reflect": 1})
 
 func drink_potion() -> void:
 	if earned or phase.result != "" or potions == 0 or potion_cooldown > 0:
@@ -162,6 +179,8 @@ func step(delta: float, movement: Vector2 = Vector2.ZERO) -> void:
 	if not phase.result.is_empty() or delta <= 0:
 		return
 	effects.advance(delta)
+	for id in skill_cooldowns:
+		skill_cooldowns[id] = maxf(0, skill_cooldowns[id] - delta)
 	if movement != Vector2.ZERO:
 		cancel_attack()
 		destination = bounded(hero + movement.normalized() * HERO_SPEED * delta)
@@ -208,7 +227,7 @@ func step(delta: float, movement: Vector2 = Vector2.ZERO) -> void:
 				spells.begin_web(boss, hero, event.type == "return_web")
 				boss_windup = 0
 	phase.events.clear()
-	health -= Damage.spell_damage(spells.step(delta, hero, phase.phase), stats.get("spell_resistance", 0.0))
+	health -= Damage.spell_damage(spells.step(delta, hero, phase.phase), stats.get("spell_resistance", 0.0)) * stats.damage_multiplier
 	if not spells.notice.is_empty():
 		message = spells.notice
 		spells.notice = ""
@@ -251,22 +270,22 @@ func _step_attacks(delta: float) -> void:
 		if boss_windup > 0:
 			boss_windup = maxf(0, boss_windup - delta)
 			if boss_windup == 0 and hero.distance_to(boss) <= 265:
-				_receive_physical(rng.randi_range(23, 27) + 5.58875)
+				_receive_physical(rng.randi_range(23, 27) + 5.58875, 0)
 		elif hero.distance_to(boss) > 250:
 			boss = boss.move_toward(hero, minf(280 * delta, hero.distance_to(boss) - 250))
 		elif boss_cooldown == 0:
 			boss_windup = .5
 			boss_cooldown = 1.4
-	for unit in entities:
+	for unit in entities.duplicate():
 		if health <= 0:
 			break
-		if unit.kind == "egg":
+		if unit.kind == "egg" or effects.factors(str(unit.id)).stunned:
 			continue
 		unit.cooldown = maxf(0, unit.cooldown - delta)
 		if unit.windup > 0:
 			unit.windup = maxf(0, unit.windup - delta)
 			if unit.windup == 0 and hero.distance_to(unit.position) <= 130:
-				_receive_physical(rng.randi_range(13, 15) + 3.856)
+				_receive_physical(rng.randi_range(13, 15) + 3.856, unit.id)
 		elif hero.distance_to(unit.position) > 115:
 			var speed := 210.0 if unit.kind == "add" else 300.0
 			unit.position = unit.position.move_toward(hero, minf(speed * delta, hero.distance_to(unit.position) - 115))
@@ -274,16 +293,19 @@ func _step_attacks(delta: float) -> void:
 			unit.windup = .5
 			unit.cooldown = 1.8 if unit.kind == "add" else 1.7
 
-func _receive_physical(raw: float) -> void:
+func _receive_physical(raw: float, source_id: int = 0) -> void:
 	if earned and rng.randf() * 100 < stats.dodge_chance:
 		return
 	var blocked: bool = earned and rng.randf() * 100 < stats.block_chance
-	health -= Damage.physical_damage(raw * effects.factors("hero").physical_multiplier, stats.armor, blocked)
+	var damage := Damage.physical_damage(raw * effects.factors("hero").physical_multiplier * stats.damage_multiplier, stats.armor, blocked)
+	health -= damage
+	if health > 0 and effects.factors("hero").reflect > 0:
+		strike(source_id, damage, false)
 
-func strike(id: int, raw_damage: float) -> void:
+func strike(id: int, raw_damage: float, can_crit: bool = true) -> void:
 	if not phase.active or raw_damage <= 0:
 		return
-	var critical: float = stats.crit_power + effects.factors("hero").crit_power_bonus if earned and rng.randf() * 100 < stats.crit_chance else 0.0
+	var critical: float = stats.crit_power + effects.factors("hero").crit_power_bonus if can_crit and earned and rng.randf() * 100 < stats.crit_chance else 0.0
 	if id == 0:
 		if phase.phase == 2:
 			return
@@ -303,6 +325,7 @@ func strike(id: int, raw_damage: float) -> void:
 				message = "An egg was destroyed. This attempt no longer qualifies for VX."
 			elif unit.kind == "hatchling":
 				phase.hatchling_killed()
+			effects.clear_actor(str(unit.id))
 			entities.erase(unit)
 			if target == id:
 				target = -1

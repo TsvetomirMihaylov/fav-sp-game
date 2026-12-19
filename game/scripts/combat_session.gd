@@ -1,6 +1,7 @@
 extends RefCounted
 ## First ordinary encounter. Rewards are committed by the campaign controller.
 
+const Talents = preload("res://scripts/warrior_talents.gd")
 const Damage = preload("res://scripts/damage_rules.gd")
 const Stats = preload("res://scripts/warrior_stats.gd")
 const Difficulty = preload("res://scripts/difficulty_rules.gd")
@@ -15,6 +16,10 @@ const LEASH := 350.0
 
 const Effects = preload("res://scripts/timed_effects.gd")
 var effects := Effects.new()
+var skill_cooldowns := Talents.cooldowns()
+var whirl_windup := 0.0
+var charge_target_id := ""
+var charge_hits: Array[String] = []
 const Navigation = preload("res://scripts/local_navigation.gd")
 const Actor = preload("res://scripts/enemy_actor.gd")
 var primary := Actor.new("enemy_1", "spider", "normal", SPAWN)
@@ -117,6 +122,7 @@ func select_target(id: String) -> bool:
 		return false
 	if target_id != id:
 		cancel_attack()
+		cancel_charge()
 	target_id = id
 	selected = true
 	auto_attack = true
@@ -132,6 +138,7 @@ func restore(data: Dictionary, record: Dictionary = {}) -> void:
 	health = data.health
 	mana = data.mana
 	slam_remaining = data.slam_remaining
+	skill_cooldowns = data.get("skill_cooldowns", Talents.cooldowns()).duplicate(true)
 	if not record.is_empty():
 		cycle = int(record.cycle)
 	for enemy in actors.values():
@@ -144,10 +151,10 @@ func snapshot() -> Dictionary:
 	if not effects.is_empty():
 		return {}
 	return {"health": health, "mana": mana, "slam_remaining": slam_remaining,
-		"spider_defeated": actors.values().all(func(enemy): return enemy.health <= 0)}
+		"skill_cooldowns": skill_cooldowns.duplicate(true), "spider_defeated": actors.values().all(func(enemy): return enemy.health <= 0)}
 
 func can_save() -> bool:
-	return effects.is_empty() and health > 0 and hero_windup <= 0 and actors.values().all(func(enemy): return enemy.phase in ["idle", "dead"])
+	return effects.is_empty() and charge_target_id.is_empty() and whirl_windup <= 0 and health > 0 and hero_windup <= 0 and actors.values().all(func(enemy): return enemy.phase in ["idle", "dead"])
 
 func select_spider() -> void:
 	select_target(primary.id)
@@ -162,6 +169,10 @@ func needs_approach(position: Vector2) -> bool:
 	return auto_attack and selected and enemy != null and enemy.health > 0 and enemy.phase != "returning" and position.distance_to(enemy.position) > stats.attack_range - 8
 
 func cast_slam(position: Vector2) -> String:
+	if stats.talents.slam == 0:
+		return "Learn Shield Slam in Talents first."
+	if not charge_target_id.is_empty():
+		return "Finish the charge first."
 	var enemy = target()
 	if health <= 0:
 		return "You are defeated. Return to camp to retry."
@@ -180,7 +191,72 @@ func cast_slam(position: Vector2) -> String:
 	var base: float = Stats.shield_slam(stats.attack_power)
 	var varied: float = rng.randf_range(base * .955, base * 1.045)
 	_hit_enemy(enemy, varied, "Shield Slam")
+	if stats.talents.improved_slam > 0 and enemy.health > 0:
+		enemy.windup = 0
+		enemy.phase = "chasing"
+		apply_effect(enemy.id, "slam_stun", 1.99 + stats.level * .01 + 2 * stats.talents.aggressive, {"stun": 1})
+	if stats.talents.improved_slam >= 3:
+		if stats.talents.aggressive > 0:
+			apply_effect("hero", "slam_power", 1, {"crit_power_bonus": 100})
+		elif stats.talents.defensive > 0:
+			apply_effect("hero", "slam_reflection", 1.5, {"reflect": 1})
 	return ""
+
+func cast_skill(id: String, position: Vector2) -> String:
+	if not Talents.COOLDOWNS.has(id) or stats.talents.get(id, 0) <= 0:
+		return "Learn this skill in Talents first."
+	if health <= 0 or not charge_target_id.is_empty() or whirl_windup > 0:
+		return "Finish your current action first."
+	if skill_cooldowns[id] > 0 or mana < Talents.COSTS[id]:
+		return "This skill needs mana and a ready cooldown."
+	var enemy = target()
+	if id != "whirl":
+		if enemy == null or enemy.health <= 0 or enemy.phase == "returning":
+			return "Select a living target first."
+		if position.distance_to(enemy.position) > (750.0 if id == "charge" else 200.0):
+			return "Move closer to the target."
+		if id == "charge" and navigate(position, enemy.position, 1, "hero", stats.attack_range - 8).is_equal_approx(position) and position.distance_to(enemy.position) > stats.attack_range:
+			return "No clear route to that target."
+	mana -= Talents.COSTS[id]
+	skill_cooldowns[id] = Talents.COOLDOWNS[id]
+	cancel_attack()
+	if id == "whirl":
+		whirl_windup = .25
+	elif id == "charge":
+		charge_target_id = enemy.id
+		charge_hits.clear()
+	else:
+		_hit_enemy(enemy, (14 + 1.25 * stats.attack_power) * rng.randf_range(.955, 1.045), "Bellow")
+		apply_effect(enemy.id, "bellow", 15, {"attack_reduction": .12, "movement_reduction": .15, "attack_speed_reduction": .2})
+	return ""
+
+func cancel_charge() -> void:
+	charge_target_id = ""
+	charge_hits.clear()
+
+func charge_move(position: Vector2, delta: float) -> Vector2:
+	var enemy = actors.get(charge_target_id)
+	if health <= 0 or enemy == null or enemy.health <= 0 or enemy.phase == "returning":
+		cancel_charge()
+		return position
+	var next := navigate(position, enemy.position, 1120 * delta, "hero", stats.attack_range - 8)
+	for other in actors.values():
+		if other != enemy and other.health > 0 and other.phase != "returning" and not other.id in charge_hits and other.position.distance_to(next) <= 100:
+			charge_hits.append(other.id)
+			_hit_enemy(other, .45 * (40 + 2.2 * stats.attack_power) * (1 + .25 * stats.talents.improved_charge), "Charge sweep")
+	if next.distance_to(enemy.position) <= stats.attack_range:
+		_hit_enemy(enemy, (40 + 2.2 * stats.attack_power) * (1 + .25 * stats.talents.improved_charge) * rng.randf_range(.955, 1.045), "Charge")
+		if enemy.health > 0:
+			enemy.windup = 0
+			enemy.phase = "chasing"
+			var pushed: Vector2 = enemy.position + next.direction_to(enemy.position) * 70
+			pushed = pushed.clamp(Navigation.BOUNDS.position, Navigation.BOUNDS.end - Vector2.ONE)
+			enemy.position = constrain_move(enemy.position, pushed, enemy.id)
+			apply_effect(enemy.id, "charge_stun", 1.25 if stats.talents.improved_charge > 0 else .25, {"stun": 1})
+		cancel_charge()
+	elif next.is_equal_approx(position):
+		cancel_charge()
+	return next
 
 func rest(position: Vector2) -> String:
 	if not can_save():
@@ -192,6 +268,9 @@ func rest(position: Vector2) -> String:
 
 func reset() -> void:
 	effects.clear()
+	skill_cooldowns = Talents.cooldowns()
+	whirl_windup = 0
+	cancel_charge()
 	health = stats.max_health
 	mana = stats.max_mana
 	slam_remaining = 0
@@ -209,6 +288,14 @@ func step(delta: float, position: Vector2) -> void:
 	if health <= 0:
 		return
 	effects.advance(delta)
+	for id in skill_cooldowns:
+		skill_cooldowns[id] = maxf(0, skill_cooldowns[id] - delta)
+	if whirl_windup > 0:
+		whirl_windup = maxf(0, whirl_windup - delta)
+		if whirl_windup == 0:
+			for enemy in actors.values():
+				if enemy.health > 0 and enemy.phase != "returning" and position.distance_to(enemy.position) <= 175:
+					_hit_enemy(enemy, (14 + 1.4 * stats.attack_power) * rng.randf_range(.955, 1.045), "Whirlslash")
 	slam_remaining = maxf(0, slam_remaining - delta)
 	attack_remaining = maxf(0, attack_remaining - delta)
 	mana = minf(stats.max_mana, mana + stats.mana_regen * delta)
@@ -250,6 +337,9 @@ func _step_enemy(enemy: RefCounted, delta: float, position: Vector2) -> void:
 			enemy.health = enemy.max_health
 			enemy.attack_remaining = 0
 		return
+	var modifiers := effects.factors(enemy.id)
+	if modifiers.stunned:
+		return
 	var distance := position.distance_to(enemy.position)
 	enemy.attack_remaining = maxf(0, enemy.attack_remaining - delta)
 	if enemy.windup > 0:
@@ -262,10 +352,10 @@ func _step_enemy(enemy: RefCounted, delta: float, position: Vector2) -> void:
 			enemy.phase = "chasing"
 	elif enemy.phase == "chasing":
 		if distance > SPIDER_RANGE - 8 + .01:
-			enemy.position = navigate(enemy.position, position, SPIDER_SPEED * delta, enemy.id, SPIDER_RANGE - 8)
+			enemy.position = navigate(enemy.position, position, SPIDER_SPEED * modifiers.movement_multiplier * delta, enemy.id, SPIDER_RANGE - 8)
 		elif enemy.attack_remaining == 0:
 			enemy.windup = enemy.windup_duration
-			enemy.attack_remaining = enemy.interval
+			enemy.attack_remaining = enemy.interval / modifiers.attack_speed_multiplier
 			enemy.phase = "attacking"
 
 func navigate(from: Vector2, goal: Vector2, movement: float, moving_id: String = "hero", stop_distance: float = 0) -> Vector2:
@@ -326,10 +416,10 @@ func constrain_move(from: Vector2, desired: Vector2, moving_id: String = "hero")
 func _hit_spider(raw: float, ability: String) -> void:
 	_hit_enemy(primary, raw, ability)
 
-func _hit_enemy(enemy: RefCounted, raw: float, ability: String) -> void:
+func _hit_enemy(enemy: RefCounted, raw: float, ability: String, can_crit: bool = true) -> void:
 	if enemy.health <= 0:
 		return
-	var critical: bool = rng.randf() * 100.0 < stats.crit_chance
+	var critical: bool = can_crit and rng.randf() * 100.0 < stats.crit_chance
 	var attacker := effects.factors("hero")
 	var defender := effects.factors(enemy.id)
 	if ability == "Attack":
@@ -356,11 +446,15 @@ func _hit_hero(enemy: RefCounted = null) -> void:
 		return
 	var blocked: bool = rng.randf() * 100.0 < stats.block_chance
 	var raw: float = (rng.randi_range(enemy.damage_min, enemy.damage_max) + enemy.damage_bonus) * enemy.enrage
-	raw *= effects.factors(enemy.id).attack_multiplier * effects.factors("hero").physical_multiplier
+	raw *= effects.factors(enemy.id).attack_multiplier * effects.factors("hero").physical_multiplier * stats.damage_multiplier
 	var damage: int = Damage.physical_damage(raw, stats.armor, blocked)
 	health = maxf(0, health - damage)
 	events.append({"text": "%s%d" % ["Block · " if blocked else "−", damage], "target": "hero", "source_id": enemy.id})
+	if effects.factors("hero").reflect > 0:
+		_hit_enemy(enemy, damage, "Reflection", false)
 	if health == 0:
+		whirl_windup = 0
+		cancel_charge()
 		effects.clear()
 		cancel_attack()
 		for actor in actors.values():

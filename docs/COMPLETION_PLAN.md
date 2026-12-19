@@ -12,7 +12,8 @@ Confirmed user decisions:
 4. After the ordinary campaign sequence, implement UVX, then Champion. Nightmare and advanced progression prerequisites must exist when those features require them. All previously requested advanced modes remain required.
 5. Gameplay, builds and challenge take priority over elaborate graphics. Remove Warcraft lobby, networking, accounts and loading-code requirements; preserve meaningful mechanics and document deliberate solo adaptations.
 6. Deliver an installable offline Windows10/11 x64 game, with everything required included. The player needs no Warcraft, Godot, Python, Node or repository.
-7. The user can provide original-game recollections, possibly saves, and QA of our builds. Exact original-runtime recording capability is not established. Do not treat memory as measured evidence or demand that the user reverse-engineer the map.
+7. Pure solo has no threat scores, threat modifiers or taunts. Replace threat-only mechanics with explicit useful solo damage, defense or control effects. Detection, pursuit, target choice and retreat remain enemy behavior. Companion threat/roles are considered only in P12. Confirmed2026-12-20.
+8. The user can provide original-game recollections, possibly saves, and QA of our builds. Exact original-runtime recording capability is not established. Do not treat memory as measured evidence or demand that the user reverse-engineer the map.
 
 **Latest clarification,2026-12-18:** this is a source-informed recreation, **not a1:1 reconstruction**. Preserve the general atmosphere, leveling/item progression and challenging boss fights. The user recommends using boss-item required levels as approximate encounter-level anchors, Legendary about+1 and Heartcore a further+1; inspect map unit levels/XP rewards and talent trees to derive suitable builds. These are preparation/balance heuristics, not mandatory player level gates. Infer legal builds from available rarity/stats and validate them through play. Do not demand original-runtime traces or resolve obscure engine quirks when an explicit, reasonable standalone design achieves the intended experience.
 
@@ -118,6 +119,8 @@ Do not mark P02 complete after step1: shared arithmetic alone does not provide a
 Exit: existing ordinary fights use the shared character/stat/damage contracts; boss integration can consume the same character without a training loadout. Regression behavior is accounted for. A small real multi-actor encounter demonstrates targeting, movement, cleanup and consistent effects.
 
 ### P03 — Finish the pre-Broodmother Warrior build and economy
+
+Status: active2026-12-20. Talent/skill slice implemented: legal points/ranks, canonical stance tradeoffs, Q/1/2/3 skills, solo Improved Charge, free early camp respec, schema8 and reviewed level10 growth. See [Warrior build contract](warrior-build.md). Next active: inventory/equipment ownership and a curated Tol’Calm shop, then supplies and an earned preparation budget. P03 remains incomplete.
 
 Depends on: P01 and P02.
 
@@ -323,7 +326,7 @@ QA reports should include build version, Windows version, character/difficulty, 
 |P00 baseline stabilization|complete|Verified0.7 milestone, action-bar fix, current docs and installer|
 |P01 dependency/coverage inventory|complete at planning depth|[Coverage ledger](content-coverage.md),155 encounter templates,18 selectable classes, separate story/travel order and [first-boss build inputs](first-boss-preparation.md)|
 |P02 shared contracts|complete|Verified0.8 package; playable group combat, schema7 per-actor transactions and internal earned-character boss lifecycle|
-|P03 pre-boss build/economy|not started|Earned skills, inventory, lawful gear and consumables|
+|P03 pre-boss build/economy|active|Talent/skill implementation and verification first, then equipment/inventory/economy and earned preparation budget|
 |P04 opening route/run persistence|not started|Complete route and coherent run rules|
 |P05 Broodmother Normal|not started|Earned campaign victory and rewards|
 |P06 Broodmother Legendary, then Heartcore|not started|Both complete difficulty gates|

@@ -57,6 +57,7 @@ func return_character() -> Dictionary:
 		result.combat.health = session.health
 		result.combat.mana = session.mana
 		result.combat.slam_remaining = session.slam_cooldown
+		result.combat.skill_cooldowns = session.skill_cooldowns.duplicate(true)
 	# Failed/abandoned internal attempts roll back to the entry snapshot.
 	# Public death/travel policy and reward commit are deliberately P04/P05.
 	return result

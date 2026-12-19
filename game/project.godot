@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 config/name="TKoK"
-config/version="0.8.0-encounters"
+config/version="0.9.0-development"
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/use_custom_user_dir=true
