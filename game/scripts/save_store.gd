@@ -1,7 +1,7 @@
 extends RefCounted
 ## Standalone state only. Never replay Warcraft's load-time derived-stat mutations.
 
-const VERSION := 6
+const VERSION := 7
 const Campaign = preload("res://scripts/campaign.gd")
 const Progression = preload("res://scripts/progression.gd")
 const Build = preload("res://scripts/character_build.gd")
@@ -33,7 +33,7 @@ static func fresh_combat() -> Dictionary:
 		"slam_remaining": 0.0, "spider_defeated": false}
 
 static func migrate(data: Variant) -> Variant:
-	if data is Dictionary and _number(data.get("schema_version")) and (data.schema_version == 1 or data.schema_version == 2 or data.schema_version == 3 or data.schema_version == 4 or data.schema_version == 5):
+	if data is Dictionary and _number(data.get("schema_version")) and (data.schema_version == 1 or data.schema_version == 2 or data.schema_version == 3 or data.schema_version == 4 or data.schema_version == 5 or data.schema_version == 6):
 		var upgraded: Dictionary = data.duplicate(true)
 		upgraded.schema_version = VERSION
 		if data.schema_version < 3:
@@ -50,10 +50,17 @@ static func migrate(data: Variant) -> Variant:
 				upgraded.campaign.quests[id] = 0
 			for id in ["forest_glade", "cave_nursery"]:
 				upgraded.campaign.defeated[id] = false
-		else:
+		elif data.schema_version < 5:
 			upgraded.campaign = Campaign.fresh()
 		if data.schema_version < 5 and upgraded.get("combat") is Dictionary and upgraded.combat.get("spider_defeated") is bool:
 			upgraded.campaign.defeated.prototype_camp = upgraded.combat.spider_defeated
+		if not upgraded.get("campaign") is Dictionary or not upgraded.campaign.get("defeated") is Dictionary:
+			return data
+		upgraded.campaign.encounters = {}
+		for area in Campaign.ENCOUNTERS:
+			if not upgraded.campaign.defeated.get(area) is bool:
+				return data
+			upgraded.campaign.encounters[area] = Campaign.fresh_encounter(area, 0, upgraded.campaign.defeated[area])
 		return upgraded
 	return data
 

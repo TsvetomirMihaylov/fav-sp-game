@@ -19,6 +19,8 @@ const Navigation = preload("res://scripts/local_navigation.gd")
 const Actor = preload("res://scripts/enemy_actor.gd")
 var primary := Actor.new("enemy_1", "spider", "normal", SPAWN)
 var actors: Dictionary = {"enemy_1": primary}
+var encounter_id := "internal"
+var cycle := 0
 var target_id := ""
 var windup_target_id := ""
 
@@ -124,25 +126,28 @@ func target_position() -> Vector2:
 	var enemy = target()
 	return enemy.position if enemy != null else primary.position
 
-func restore(data: Dictionary) -> void:
-	if actors.size() != 1 or not effects.is_empty():
-		return # Schema6 cannot restore a group encounter.
+func restore(data: Dictionary, record: Dictionary = {}) -> void:
+	if not effects.is_empty() or (actors.size() > 1 and record.is_empty()):
+		return
 	health = data.health
 	mana = data.mana
 	slam_remaining = data.slam_remaining
-	if data.spider_defeated:
-		spider_health = 0
-		spider_phase = "dead"
+	if not record.is_empty():
+		cycle = int(record.cycle)
+	for enemy in actors.values():
+		var dead: bool = record.actors.get(enemy.id, false) if not record.is_empty() else data.spider_defeated
+		if dead:
+			enemy.health = 0
+			enemy.phase = "dead"
 
 func snapshot() -> Dictionary:
-	if actors.size() != 1 or not effects.is_empty():
-		return {} # Fail closed in release builds too; save validation rejects this.
+	if not effects.is_empty():
+		return {}
 	return {"health": health, "mana": mana, "slam_remaining": slam_remaining,
-		"spider_defeated": spider_health <= 0}
+		"spider_defeated": actors.values().all(func(enemy): return enemy.health <= 0)}
 
 func can_save() -> bool:
-	# Schema6 can represent one enemy only. Multi-actor fixtures cannot save.
-	return effects.is_empty() and actors.size() == 1 and health > 0 and spider_phase in ["idle", "dead"] and hero_windup <= 0
+	return effects.is_empty() and health > 0 and hero_windup <= 0 and actors.values().all(func(enemy): return enemy.phase in ["idle", "dead"])
 
 func select_spider() -> void:
 	select_target(primary.id)
@@ -341,7 +346,7 @@ func _hit_enemy(enemy: RefCounted, raw: float, ability: String) -> void:
 		enemy.windup = 0
 		if target_id == enemy.id:
 			cancel_attack()
-		events.append({"kind": "enemy_killed", "enemy": enemy.kind, "actor_id": enemy.id, "text": enemy.name + " defeated", "target": "world"})
+		events.append({"kind": "enemy_killed", "enemy": enemy.kind, "actor_id": enemy.id, "area": encounter_id, "cycle": cycle, "text": enemy.name + " defeated", "target": "world"})
 
 func _hit_hero(enemy: RefCounted = null) -> void:
 	if enemy == null:

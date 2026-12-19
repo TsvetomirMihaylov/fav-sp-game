@@ -11,8 +11,43 @@ const ENCOUNTERS := ["vormur_forest", "prototype_camp", "forest_glade", "cave_nu
 
 static func fresh() -> Dictionary:
 	return {"quests": {"elder": 0, "temple": 0, "portal": 0, "mail": 0, "herbs": 0, "proving": 0, "eggs": 0},
-		"gathering": Gathering.fresh(),
+		"gathering": Gathering.fresh(), "encounters": fresh_encounters(),
 		"defeated": {"vormur_forest": false, "prototype_camp": false, "forest_glade": false, "cave_nursery": false}}
+
+# Standalone population: two separated Gnolls in the herb glade.
+static func actor_ids(area: String) -> Array:
+	return ["enemy_1", "enemy_2"] if area == "forest_glade" else (["enemy_1"] if area in ENCOUNTERS else [])
+
+static func fresh_encounter(area: String, cycle: int = 0, cleared: bool = false) -> Dictionary:
+	var actors := {}
+	for id in actor_ids(area):
+		actors[id] = cleared
+	return {"cycle": cycle, "actors": actors}
+
+static func fresh_encounters() -> Dictionary:
+	var result := {}
+	for area in ENCOUNTERS:
+		result[area] = fresh_encounter(area)
+	return result
+
+static func cleared(record: Dictionary) -> bool:
+	return record.actors.values().all(func(dead): return dead == true)
+
+static func valid_encounters(data: Dictionary) -> bool:
+	if not data.get("encounters") is Dictionary or data.encounters.size() != ENCOUNTERS.size():
+		return false
+	for area in ENCOUNTERS:
+		var record: Variant = data.encounters.get(area)
+		if not record is Dictionary or not Progress.whole(record.get("cycle")) or record.cycle < 0 or record.cycle > 2147483647:
+			return false
+		if not record.get("actors") is Dictionary or record.actors.size() != actor_ids(area).size():
+			return false
+		for id in actor_ids(area):
+			if not record.actors.get(id) is bool:
+				return false
+		if data.defeated[area] != cleared(record):
+			return false
+	return true
 
 static func valid(data: Variant) -> bool:
 	if not data is Dictionary or not data.get("quests") is Dictionary or not data.get("defeated") is Dictionary:
@@ -25,6 +60,8 @@ static func valid(data: Variant) -> bool:
 	for id in ENCOUNTERS:
 		if not data.defeated.get(id) is bool:
 			return false
+	if not valid_encounters(data):
+		return false
 	var q: Dictionary = data.quests
 	if not Gathering.valid(data.get("gathering"), q) or q.proving > 1 or (q.proving > 0 and q.portal < 2) or (q.eggs > 0 and q.proving == 0):
 		return false

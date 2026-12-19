@@ -26,6 +26,8 @@ Interpretation of the new ordering: Warrior solo campaign and required modes →
 
 ## 2. Honest baseline and diagnosis
 
+The table and diagnosis below record the pre-P02 baseline. Current implementation and acceptance evidence are in the P02 checklist and task register.
+
 Baseline checkpoint:0.7.0 is committed/pushed in `55f8be4`, with the first P01 catalog in `fe2b43b`. No preexisting user edits were present. The0.7 Windows build and all eight installed suites/lifecycle checks passed under Wine; real Windows QA remains pending. Preserve this work; do not restart it.
 
 | Area | Working now | Missing before a complete RPG |
@@ -92,16 +94,16 @@ Exit: first-boss progression prerequisites and legal pre-boss gear/skills are kn
 
 ### P02 — Establish canonical character, combat and encounter interfaces
 
-Status: active2026-12-18. Depends on: P01's reviewed first-boss dependency list. Scope only systems needed by the first complete loop.
+Status: complete2026-12-20. Depends on: P01's reviewed first-boss dependency list. Scope only systems needed by the first complete loop.
 
-Execute in small, reviewable steps:
+Implemented checklist:
 
-1. **Complete:** extracted existing physical-damage arithmetic into `damage_rules.gd`; ordinary and boss callers share it, with existing results preserved.
-2. **Initial migration complete:** `character_build.gd` rebuilds from canonical progression across load, leveling, allocation and save validation; schema6 is preserved. Talent/equipment composition remains P03. See [shared contracts](shared-combat-contract.md).
-3. **In progress:** encounter-owned actor IDs, target locking, independent attack timers, compatibility adapters and swept collision implemented; isolated two-Gnoll scene verified. Navigation around live blockers, alternate attack-range approaches and collision-safe retreat are now verified. Campaign-safe per-actor persistence/rewards remain before exposing groups. See `shared-combat-contract.md`.
-4. **Initial lifecycle complete:** actor-local timed effects replace on refresh, expire before tick hit resolution and clean up on death/retreat/reset; damage integration and snapshot semantics tested. Public talents/consumables remain P03. Existing attack/cooldown scheduling is retained; late effects/procs are added as needed.
-5. **Next active:** persist encounter cycles and per-actor defeat/reward transactions with schema migration; integrate group outcomes/UI. Separate combat/reward RNG and duplicate-event guards already work for current single-enemy campaigns. Adapt the boss behind internal fixtures before public campaign entry.
-6. Run existing regressions plus multi-actor/cleanup/save-failure scenarios, inspect the playable ordinary loop, update the ledger and package at the completed P02 gate.
+1. Shared physical and fractional spell-damage arithmetic, preserving ordinary/legacy fixture results.
+2. Canonical progression-to-stats rebuild across entry, leveling, allocation, validation and earned boss entry. Talents/equipment extend it in P03.
+3. Stable actors/targets, independent timers, routed movement/collision and generic group UI; the herb glade now contains two Gnolls.
+4. Actor-local effect snapshots/refresh/expiry and cleanup. Persistent consumable serialization remains P03.
+5. Schema7 area/cycle/actor reward receipts, schema1–6 migration, partial clears, atomic rest/recovery, separate reward/combat/scheduling RNG, and internal earned-character boss lifecycle without training resources.
+6. All12 Godot suites pass on Linux and the installed Windows build under Wine;48 Python tests pass. Rendered group view inspected; installer/reinstall/downgrade/save-preserving uninstall and artifact checks pass. Real Windows QA remains pending. See [shared contracts](shared-combat-contract.md) and [0.8 QA](qa-0.8.md).
 
 Do not mark P02 complete after step1: shared arithmetic alone does not provide actors, canonical builds, movement or earned-character boss integration.
 
@@ -320,13 +322,13 @@ QA reports should include build version, Windows version, character/difficulty, 
 |Planning audit and user scope decisions|complete|This plan; Warrior first, pure solo first, user memory/QA available|
 |P00 baseline stabilization|complete|Verified0.7 milestone, action-bar fix, current docs and installer|
 |P01 dependency/coverage inventory|complete at planning depth|[Coverage ledger](content-coverage.md),155 encounter templates,18 selectable classes, separate story/travel order and [first-boss build inputs](first-boss-preparation.md)|
-|P02 shared contracts|active|Shared damage and canonical progression rebuild migrated; next actor IDs, targeting and multi-enemy movement|
+|P02 shared contracts|complete|Verified0.8 package; playable group combat, schema7 per-actor transactions and internal earned-character boss lifecycle|
 |P03 pre-boss build/economy|not started|Earned skills, inventory, lawful gear and consumables|
 |P04 opening route/run persistence|not started|Complete route and coherent run rules|
 |P05 Broodmother Normal|not started|Earned campaign victory and rewards|
 |P06 Broodmother Legendary, then Heartcore|not started|Both complete difficulty gates|
 |P07–P13|not started|Later campaign, modes, classes, companions and final release as above|
 
-Planning/P00/P01 are complete at their stated boundaries. The plan was read back; execute the P02 checklist above, then P03/P04; do not add another isolated quest or arena feature merely because it is easy. Keep this register current as tasks finish and break each newly active task into concrete implementation checks. Replan only when source evidence or a user decision changes dependencies, preserving completed work and recording the reason.
+Planning/P00/P01/P02 are complete at their stated boundaries. Next execute P03, then P04; do not add another isolated quest or arena feature merely because it is easy. Keep this register current as tasks finish and break each newly active task into concrete implementation checks. Replan only when source evidence or a user decision changes dependencies, preserving completed work and recording the reason.
 
 No honest completion date or percentage is available yet: the full content catalog, late-game mechanics and balance/QA effort are not resolved. Report verified gates and remaining blockers; provide estimates after representative complete boss/system work establishes a real baseline.

@@ -18,6 +18,8 @@ The user does not want a separate practice mode. Its title entry has been remove
 
 `scripts/save_store.gd` stores plain versioned JSON at `user://saves/journey.json`, with a previous valid copy at `journey.backup.json`. With the configured custom user directory, this is `%APPDATA%/TKoK/saves` on Windows and normally `~/.local/share/TKoK/saves` on Linux. No Warcraft installation, account, network or save code is involved. See the [standalone contract](../docs/standalone-decisions.md) and [Godot data path documentation](https://docs.godotengine.org/en/4.5/tutorials/io/data_paths.html).
 
+Version7 adds per-actor defeat/reward receipts and spawn cycles. Partial group clears survive Continue; rest/recovery commits a new cycle before respawning. Schema6 cleared areas migrate as fully cleared without extra rewards. The herb glade now has two individually selectable Gnolls.
+
 Version6 adds persistent pickup/delivery state, collection quests and two areas; version5 journeys retain their existing progress. Version5 adds saved quest stages and defeated enemies per area. Versions1–4 migrate without retroactive quest rewards; version4 preserves earned progression. Version4 stored name/class, solo mode, difficulty, area/position, HP/mana, Slam cooldown, the defeated enemy, XP, gold, kill count and allocated attributes. Versions1–3 receive fresh progression without retroactive rewards. Version3 difficulty and combat state are retained; unsupported non-Normal journeys are preserved until their campaign support is ready. Version1 shell saves migrate in memory to Normal, retaining identity/position with fresh resources. Version2 combat saves also become Normal and retain their resources/cooldown/victory. Derived stats rebuild once and engine handles are never saved. Saving is blocked during an active/retreating fight or after defeat. Autosave waits until combat ends; closing with an unsuccessful save offers quitting without saving. Outside combat, resources and victory survive Continue, preventing a free refill/reset. Future progression additions will need migrations. Recovery prefers a valid primary; missing/corrupt primary uses the backup. Newer schema files are never silently downgraded. Save errors are visible and do not claim success.
 
 ## Verification
@@ -34,6 +36,10 @@ From the repository root:
 .tools/godot/Godot_v4.5.1-stable_linux.x86_64 --headless --path game --script res://tests/test_progression.gd
 .tools/godot/Godot_v4.5.1-stable_linux.x86_64 --headless --path game --script res://tests/test_campaign.gd
 .tools/godot/Godot_v4.5.1-stable_linux.x86_64 --headless --path game --script res://tests/test_gathering.gd
+.tools/godot/Godot_v4.5.1-stable_linux.x86_64 --headless --path game --script res://tests/test_actors.gd
+.tools/godot/Godot_v4.5.1-stable_linux.x86_64 --headless --path game --script res://tests/test_navigation.gd
+.tools/godot/Godot_v4.5.1-stable_linux.x86_64 --headless --path game --script res://tests/test_effects.gd
+.tools/godot/Godot_v4.5.1-stable_linux.x86_64 --headless --path game --script res://tests/test_encounters.gd
 python3 -m unittest discover -s tests -q
 ```
 

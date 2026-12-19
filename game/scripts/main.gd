@@ -171,8 +171,11 @@ func _continue_game() -> void:
 func _enter_game(data: Dictionary) -> void:
 	state = data.duplicate(true)
 	combat = CombatSession.new(-1, state.difficulty, Campaign.enemy(state.location.area_id))
+	combat.encounter_id = state.location.area_id
 	combat.stats = Build.stats(state.progression)
-	combat.restore(state.combat)
+	if state.location.area_id == "forest_glade":
+		combat.add_enemy("enemy_2", "gnoll", state.difficulty, Vector2(940, 490))
+	combat.restore(state.combat, state.campaign.encounters.get(state.location.area_id, {}))
 	floating.clear()
 	pending_object = ""
 	active_object = ""
@@ -273,11 +276,12 @@ func _command_click(point: Vector2) -> void:
 			pending_object = entry[0]
 			destination = entry[2]
 			return
-	if point.distance_to(combat.spider_position) <= 35 and combat.spider_health > 0:
-		combat.select_spider()
-	else:
-		combat.cancel_attack()
-		destination = _bounded(point)
+	for enemy in combat.actors.values():
+		if point.distance_to(enemy.position) <= 35 and enemy.health > 0:
+			combat.select_target(enemy.id)
+			return
+	combat.cancel_attack()
+	destination = _bounded(point)
 
 func _process(delta: float) -> void:
 	if not playing or paused:
@@ -334,12 +338,29 @@ func _cast_slam() -> void:
 func _rest() -> void:
 	if not playing or paused:
 		return
-	var error: String = combat.rest(actor)
-	status.text = error if not error.is_empty() else "Rested. Health and mana restored; enemies have returned to the area."
-	if error.is_empty():
-		_save_game()
-	_update_hud()
-	queue_redraw()
+	if not combat.can_save() or actor.distance_to(combat.CAMP) > 110:
+		status.text = "Escape the fight and return to the campfire before resting."
+		return
+	_restart_encounter(false)
+
+func _restart_encounter(recover: bool) -> void:
+	# Commit the new spawn cycle and retained rewards before changing the world.
+	var candidate := state.duplicate(true)
+	var area: String = state.location.area_id
+	if area in Campaign.ENCOUNTERS:
+		var cycle: int = int(candidate.campaign.encounters[area].cycle) + 1
+		candidate.campaign.encounters[area] = Campaign.fresh_encounter(area, cycle)
+		candidate.campaign.defeated[area] = false
+	candidate.location.x = 270.0 if recover else actor.x
+	candidate.location.y = 380.0 if recover else actor.y
+	candidate.combat = {"health": combat.stats.max_health, "mana": combat.stats.max_mana,
+		"slam_remaining": 0.0, "spider_defeated": area not in Campaign.ENCOUNTERS}
+	var saved := store.save_game(candidate)
+	if not saved.ok:
+		status.text = saved.error
+		return
+	_enter_game(candidate)
+	status.text = "Rested. Health and mana restored; enemies have returned. Your progress is retained."
 
 func _drain_events() -> void:
 	for event in combat.events:
@@ -349,7 +370,7 @@ func _drain_events() -> void:
 		if event.target == "world":
 			status.text = event.text
 		else:
-			floating.append({"text": event.text, "point": actor if event.target == "hero" else combat.spider_position,
+			floating.append({"text": event.text, "point": actor if event.target == "hero" else combat.actors.get(event.get("target_id", event.target), combat.primary).position,
 				"life": 1.3, "hero": event.target == "hero"})
 	combat.events.clear()
 
@@ -360,25 +381,27 @@ func _update_hud() -> void:
 	slam_button.text = "Q · Slam · %.1fs" % combat.slam_remaining if combat.slam_remaining > 0 else "Q · Slam (10 mana)"
 
 func _reward_enemy(event: Dictionary) -> void:
-	# Schema6 has one committed defeat flag per area. Refuse group/foreign events
-	# until per-actor persistence exists; a repeated delivery cannot award twice.
 	var area: String = state.location.area_id
-	if combat.actors.size() != 1 or area not in Campaign.ENCOUNTERS:
+	if area not in Campaign.ENCOUNTERS:
 		return
-	if event.get("actor_id") != combat.primary.id or event.get("enemy") != combat.enemy_id or combat.primary.health > 0:
+	var record: Dictionary = state.campaign.encounters[area]
+	var id: String = event.get("actor_id", "")
+	var enemy = combat.actors.get(id)
+	if enemy == null or event.get("area") != area or event.get("cycle", -1) != record.cycle or event.get("enemy") != enemy.kind or enemy.health > 0:
 		return
-	if state.campaign.defeated[area]:
+	if not record.actors.has(id) or record.actors[id]:
 		return
-	# Mark pending defeat before saving: effects may temporarily prevent a save.
-	state.campaign.defeated[area] = true
+	# Defeat is the reward receipt; both are written with progression in one file.
+	record.actors[id] = true
+	state.campaign.defeated[area] = Campaign.cleared(record)
 	var old_level := Progression.level(int(state.progression.xp))
-	var reward := Progression.apply_kill(state.progression, combat.enemy_id, combat.reward_rng.randf_range(.8, 1.2))
+	var reward := Progression.apply_kill(state.progression, enemy.kind, combat.reward_rng.randf_range(.8, 1.2))
 	var level := Progression.level(int(state.progression.xp))
 	if level > old_level:
 		combat.stats = Build.stats(state.progression)
 		combat.health = combat.stats.max_health
 		combat.mana = combat.stats.max_mana
-	var earned := "%s defeated · +%d XP · +%d gold" % [combat.enemy_name, reward.xp, reward.gold]
+	var earned := "%s defeated · +%d XP · +%d gold" % [enemy.name, reward.xp, reward.gold]
 	if level > old_level:
 		earned += " · Level %d! Press C to assign attributes." % level
 	if _save_game():
@@ -386,7 +409,7 @@ func _reward_enemy(event: Dictionary) -> void:
 
 func _sync_encounter(data: Dictionary) -> void:
 	if data.location.area_id in Campaign.ENCOUNTERS:
-		data.campaign.defeated[data.location.area_id] = data.combat.spider_defeated
+		data.campaign.defeated[data.location.area_id] = Campaign.cleared(data.campaign.encounters[data.location.area_id])
 
 func _candidate() -> Dictionary:
 	var candidate := state.duplicate(true)
@@ -560,15 +583,7 @@ func _defeat_menu() -> void:
 	_button("Return to title", _show_title)
 
 func _retry() -> void:
-	combat.reset()
-	actor = Vector2(270, 380)
-	destination = actor
-	accumulator = 0
-	floating.clear()
-	_resume_game()
-	if _save_game():
-		status.text = "Returned to camp. Your character progress is retained."
-	_update_hud()
+	_restart_encounter(true)
 
 func _bounded(point: Vector2) -> Vector2:
 	return point.clamp(SaveStore.BOUNDS.position, SaveStore.BOUNDS.end - Vector2.ONE)
@@ -606,7 +621,8 @@ func _draw() -> void:
 			draw_arc(point, 23, 0, TAU, 24, Color("d9c58f"), 2)
 			draw_string(ThemeDB.fallback_font, point + Vector2(-72, -31), entry[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("e4dfcd"))
 		if combat.enemy_id != "none":
-			_draw_spider()
+			for enemy in combat.actors.values():
+				_draw_enemy(enemy)
 		if actor.distance_to(destination) > 5:
 			draw_arc(destination, 10, 0, TAU, 24, Color("bba46f"), 2)
 		draw_ellipse_shadow(actor + Vector2(0, 16))
@@ -625,29 +641,29 @@ func _draw_bar(point: Vector2, width: float, ratio: float, color: Color) -> void
 	draw_rect(Rect2(point, Vector2(width, 6)), Color("121c1d"))
 	draw_rect(Rect2(point, Vector2(width * clampf(ratio, 0, 1), 6)), color)
 
-func _draw_spider() -> void:
-	var p: Vector2 = combat.spider_position
-	if combat.spider_health <= 0:
+func _draw_enemy(enemy: RefCounted) -> void:
+	var p: Vector2 = enemy.position
+	if enemy.health <= 0:
 		draw_circle(p, 18, Color("3b3830"))
 		draw_string(ThemeDB.fallback_font, p + Vector2(-38, -30), "Defeated", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("aeaa97"))
 		return
-	if combat.selected:
+	if combat.selected and combat.target_id == enemy.id:
 		draw_arc(p, 30, 0, TAU, 32, Color("dec584"), 2)
-	if combat.spider_windup > 0:
+	if enemy.windup > 0:
 		draw_circle(p, CombatSession.SPIDER_RANGE, Color(1, .45, .15, .12))
 		draw_arc(p, CombatSession.SPIDER_RANGE, 0, TAU, 48, Color("d58c4d"), 2)
-	if combat.enemy_id == "gnoll":
+	if enemy.kind == "gnoll":
 		draw_circle(p, 20, Color("ad805c"))
 		draw_line(p + Vector2(15, 4), p + Vector2(35, -22), Color("a0a9a5"), 7)
-	for side in ([-1, 1] if combat.enemy_id == "spider" else []):
+	for side in ([-1, 1] if enemy.kind == "spider" else []):
 		for leg in range(4):
 			var joint := p + Vector2(side * 28, (leg - 1.5) * 12)
 			draw_polyline(PackedVector2Array([p, joint, joint + Vector2(side * 7, 12)]), Color("967b65"), 3, true)
 	draw_circle(p, 19, Color("786655"))
 	draw_circle(p + Vector2(-7, -5), 3, Color("f3b774"))
 	draw_circle(p + Vector2(7, -5), 3, Color("f3b774"))
-	_draw_bar(p + Vector2(-35, -39), 70, combat.spider_health / combat.spider_max_health, Color("ca8060"))
-	draw_string(ThemeDB.fallback_font, p + Vector2(-55, -49), "%s · %d HP" % [combat.enemy_name, combat.spider_health], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("e4dfcd"))
+	_draw_bar(p + Vector2(-35, -39), 70, enemy.health / enemy.max_health, Color("ca8060"))
+	draw_string(ThemeDB.fallback_font, p + Vector2(-55, -49), "%s · %d HP" % [enemy.name, enemy.health], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("e4dfcd"))
 
 func draw_ellipse_shadow(center: Vector2) -> void:
 	draw_set_transform(center, 0, Vector2(1.0, 0.45))

@@ -1,6 +1,8 @@
 extends RefCounted
-## Normal-only combat rehearsal. Training loadout is not a campaign character.
+## Normal internal encounter. Default training loadout is isolated from earned entry.
 
+const Build = preload("res://scripts/character_build.gd")
+const Effects = preload("res://scripts/timed_effects.gd")
 const Phase = preload("res://scripts/broodmother_phase.gd")
 const Damage = preload("res://scripts/damage_rules.gd")
 const Stats = preload("res://scripts/warrior_stats.gd")
@@ -12,6 +14,16 @@ const HERO_AP := 180.0
 const BOSS_HP := 4097.0 # int(2650 * 1.3 * 1.175 + 8 * 6.25), Normal solo K8N.
 const HERO_SPEED := 300.0
 
+var earned := false
+var stats := {"max_health": HERO_HP, "max_mana": HERO_MANA, "armor": HERO_ARMOR,
+	"attack_power": HERO_AP, "strength": 80.0, "mana_regen": 2.0,
+	"slam_cost": 10.0, "slam_cooldown": 3.5, "attack_interval": 2.0,
+	"attack_windup": .55, "crit_chance": 0.0, "crit_power": 0.0,
+	"dodge_chance": 0.0, "block_chance": 0.0}
+var entry_resources := {"health": HERO_HP, "mana": HERO_MANA, "slam_remaining": 0.0}
+var effects := Effects.new()
+var schedule_rng := RandomNumberGenerator.new()
+var windup_target := -1
 var phase := Phase.new()
 var rng := RandomNumberGenerator.new()
 var hero := Phase.ENTRY
@@ -34,28 +46,38 @@ var entities: Array[Dictionary] = []
 var next_id := 1
 var message := "Click Broodmother to engage. Preserve eggs for VX."
 
-func _init(seed_value: int = -1) -> void:
+func _init(seed_value: int = -1, progression: Dictionary = {}, resources: Dictionary = {}) -> void:
 	if seed_value < 0:
 		rng.randomize()
+		schedule_rng.randomize()
 	else:
 		rng.seed = seed_value
+		schedule_rng.seed = seed_value ^ 0xB055
+
+	if not progression.is_empty():
+		earned = true
+		stats = Build.stats(progression)
+		entry_resources = resources.duplicate(true)
+		reset()
 
 func reset() -> void:
 	phase = Phase.new()
 	hero = Phase.ENTRY
 	destination = hero
-	health = HERO_HP
-	mana = HERO_MANA
+	health = entry_resources.health
+	mana = entry_resources.mana
 	boss = Phase.BOSS_START
 	boss_health = BOSS_HP
 	boss_windup = 0
 	boss_cooldown = 0
 	attack_cooldown = 0
 	attack_windup = 0
-	slam_cooldown = 0
+	slam_cooldown = entry_resources.slam_remaining
 	potion_cooldown = 0
-	potions = 3
+	potions = 0 if earned else 3
 	spells.clear()
+	effects.clear()
+	windup_target = -1
 	target = -1
 	auto_attack = false
 	entities.clear()
@@ -70,6 +92,7 @@ func engage() -> void:
 func cancel_attack() -> void:
 	auto_attack = false
 	attack_windup = 0
+	windup_target = -1
 
 func click(point: Vector2) -> void:
 	if not phase.result.is_empty():
@@ -85,6 +108,8 @@ func click(point: Vector2) -> void:
 	if chosen < 0 and point.distance_to(boss) <= 165 and phase.phase != 2:
 		chosen = 0
 	if chosen >= 0:
+		if chosen != target:
+			cancel_attack()
 		target = chosen
 		auto_attack = true
 		engage()
@@ -115,15 +140,15 @@ func slam() -> void:
 	if hero.distance_to(target_position()) > reach() + 15:
 		message = "Move closer for Shield Slam."
 		return
-	if slam_cooldown > 0 or mana < 10:
+	if slam_cooldown > 0 or mana < stats.slam_cost:
 		message = "Shield Slam needs mana and a ready cooldown."
 		return
-	slam_cooldown = 3.5
-	mana -= 10
-	strike(target, Stats.shield_slam(HERO_AP) * rng.randf_range(.955, 1.045))
+	slam_cooldown = stats.slam_cooldown
+	mana -= stats.slam_cost
+	strike(target, Stats.shield_slam(stats.attack_power) * rng.randf_range(.955, 1.045))
 
 func drink_potion() -> void:
-	if phase.result != "" or potions == 0 or potion_cooldown > 0:
+	if earned or phase.result != "" or potions == 0 or potion_cooldown > 0:
 		return
 	if health >= HERO_HP and mana >= HERO_MANA:
 		return
@@ -136,6 +161,7 @@ func drink_potion() -> void:
 func step(delta: float, movement: Vector2 = Vector2.ZERO) -> void:
 	if not phase.result.is_empty() or delta <= 0:
 		return
+	effects.advance(delta)
 	if movement != Vector2.ZERO:
 		cancel_attack()
 		destination = bounded(hero + movement.normalized() * HERO_SPEED * delta)
@@ -151,7 +177,7 @@ func step(delta: float, movement: Vector2 = Vector2.ZERO) -> void:
 		return
 	for field in ["slam_cooldown", "potion_cooldown", "attack_cooldown", "boss_cooldown"]:
 		set(field, maxf(0, get(field) - delta))
-	mana = minf(HERO_MANA, mana + 2.0 * delta)
+	mana = minf(stats.max_mana, mana + stats.mana_regen * delta)
 	phase.step(delta)
 	for event in phase.events:
 		match event.type:
@@ -172,17 +198,17 @@ func step(delta: float, movement: Vector2 = Vector2.ZERO) -> void:
 			"hatch":
 				_hatch()
 			"adds":
-				var slot := rng.randi_range(0, 3)
+				var slot := schedule_rng.randi_range(0, 3)
 				_spawn("add", Phase.ADD_POINTS[slot], 165, 13)
-				if rng.randf() < .5:
-					_spawn("add", Phase.ADD_POINTS[(slot + rng.randi_range(1, 3)) % 4], 165, 13)
+				if schedule_rng.randf() < .5:
+					_spawn("add", Phase.ADD_POINTS[(slot + schedule_rng.randi_range(1, 3)) % 4], 165, 13)
 			"acid":
 				spells.launch_acid(boss)
 			"web", "return_web":
 				spells.begin_web(boss, hero, event.type == "return_web")
 				boss_windup = 0
 	phase.events.clear()
-	health -= spells.step(delta, hero, phase.phase)
+	health -= Damage.spell_damage(spells.step(delta, hero, phase.phase), stats.get("spell_resistance", 0.0))
 	if not spells.notice.is_empty():
 		message = spells.notice
 		spells.notice = ""
@@ -213,18 +239,19 @@ func _hatch() -> void:
 func _step_attacks(delta: float) -> void:
 	if attack_windup > 0:
 		attack_windup = maxf(0, attack_windup - delta)
-		if attack_windup == 0 and target_exists() and hero.distance_to(target_position()) <= reach():
-			strike(target, rng.randi_range(82, 85))
+		if attack_windup == 0 and target == windup_target and target_exists() and hero.distance_to(target_position()) <= reach():
+			strike(target, (rng.randi_range(2, 5) + stats.strength) * effects.factors("hero").attack_multiplier)
 	elif auto_attack and target_exists() and attack_cooldown == 0 and hero.distance_to(target_position()) <= reach():
-		attack_windup = .55
-		attack_cooldown = 2.0
+		windup_target = target
+		attack_windup = stats.attack_windup
+		attack_cooldown = stats.attack_interval
 	if not phase.active:
 		return
 	if phase.phase != 2 and not spells.casting_web():
 		if boss_windup > 0:
 			boss_windup = maxf(0, boss_windup - delta)
 			if boss_windup == 0 and hero.distance_to(boss) <= 265:
-				health -= Damage.physical_damage(rng.randi_range(23, 27) + 5.58875, HERO_ARMOR)
+				_receive_physical(rng.randi_range(23, 27) + 5.58875)
 		elif hero.distance_to(boss) > 250:
 			boss = boss.move_toward(hero, minf(280 * delta, hero.distance_to(boss) - 250))
 		elif boss_cooldown == 0:
@@ -239,7 +266,7 @@ func _step_attacks(delta: float) -> void:
 		if unit.windup > 0:
 			unit.windup = maxf(0, unit.windup - delta)
 			if unit.windup == 0 and hero.distance_to(unit.position) <= 130:
-				health -= Damage.physical_damage(rng.randi_range(13, 15) + 3.856, HERO_ARMOR)
+				_receive_physical(rng.randi_range(13, 15) + 3.856)
 		elif hero.distance_to(unit.position) > 115:
 			var speed := 210.0 if unit.kind == "add" else 300.0
 			unit.position = unit.position.move_toward(hero, minf(speed * delta, hero.distance_to(unit.position) - 115))
@@ -247,13 +274,20 @@ func _step_attacks(delta: float) -> void:
 			unit.windup = .5
 			unit.cooldown = 1.8 if unit.kind == "add" else 1.7
 
+func _receive_physical(raw: float) -> void:
+	if earned and rng.randf() * 100 < stats.dodge_chance:
+		return
+	var blocked: bool = earned and rng.randf() * 100 < stats.block_chance
+	health -= Damage.physical_damage(raw * effects.factors("hero").physical_multiplier, stats.armor, blocked)
+
 func strike(id: int, raw_damage: float) -> void:
 	if not phase.active or raw_damage <= 0:
 		return
+	var critical: float = stats.crit_power + effects.factors("hero").crit_power_bonus if earned and rng.randf() * 100 < stats.crit_chance else 0.0
 	if id == 0:
 		if phase.phase == 2:
 			return
-		boss_health = maxf(0, boss_health - Damage.physical_damage(raw_damage, 15))
+		boss_health = maxf(0, boss_health - Damage.physical_damage(raw_damage, 15, false, critical))
 		if boss_health == 0:
 			phase.boss_defeated()
 			_clear_combat()
@@ -262,7 +296,7 @@ func strike(id: int, raw_damage: float) -> void:
 	for unit in entities:
 		if unit.id != id:
 			continue
-		unit.hp = maxf(0, unit.hp - Damage.physical_damage(raw_damage, unit.armor))
+		unit.hp = maxf(0, unit.hp - Damage.physical_damage(raw_damage, unit.armor, false, critical))
 		if unit.hp == 0:
 			if unit.kind == "egg":
 				phase.egg_killed()
@@ -276,6 +310,8 @@ func strike(id: int, raw_damage: float) -> void:
 		return
 
 func finish(reason: String) -> void:
+	if not phase.result.is_empty():
+		return
 	health = maxf(0, health)
 	phase.end_attempt(reason)
 	_clear_combat()
@@ -284,6 +320,8 @@ func finish(reason: String) -> void:
 func _clear_combat() -> void:
 	entities.clear()
 	spells.clear()
+	effects.clear()
+	windup_target = -1
 	boss_windup = 0
 	attack_windup = 0
 	auto_attack = false

@@ -30,7 +30,7 @@ func _initialize() -> void:
 	plain._hit_spider(20, "Attack")
 	buffed._hit_spider(20, "Attack")
 	check(buffed.spider_health < plain.spider_health and buffed.stats == base, "effect changes resolved damage without mutating base stats")
-	check(not buffed.can_save() and buffed.snapshot().is_empty(), "schema6 cannot silently discard active effects")
+	check(not buffed.can_save() and buffed.snapshot().is_empty(), "active effects cannot be silently discarded by saving")
 	buffed.step(1, Vector2(230, 340))
 	check(buffed.effects.is_empty() and buffed.stats == base, "expiry leaves no stat residue")
 	buffed.reset()

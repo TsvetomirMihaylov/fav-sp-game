@@ -10,8 +10,8 @@ func _initialize() -> void:
 	check(fight.add_enemy("guard_2", "gnoll", "normal", Vector2(890, 430)), "second actor accepted")
 	check(not fight.add_enemy("guard_2", "spider", "normal", Vector2.ZERO), "duplicate ID rejected")
 	check(not fight.add_enemy("hero", "gnoll", "normal", Vector2.ZERO), "hero ID reserved")
-	check(not fight.can_save(), "group cannot be silently serialized as one enemy")
-	check(fight.snapshot().is_empty(), "group snapshot rejected in release as well as debug")
+	check(fight.can_save(), "idle groups may save resources alongside campaign actor ledger")
+	check(not fight.snapshot().spider_defeated, "resource snapshot reports aggregate clear state")
 	var combat_rng_before: int = fight.rng.state
 	fight.reward_rng.randf_range(.8, 1.2)
 	check(fight.rng.state == combat_rng_before, "reward rolls do not advance combat randomness")

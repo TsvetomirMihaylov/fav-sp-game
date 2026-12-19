@@ -1,10 +1,12 @@
-# Campaign foundation — 0.7.0
+# Campaign foundation — 0.8.0
+
+The [P02 combat milestone](shared-combat-contract.md) adds two selectable Gnolls in the herb glade, routed actor movement, effects infrastructure and schema7 partial-clear/reward receipts. Rest and recovery save a new cycle before respawning. Internal boss entry can consume the earned character without training resources; public boss gameplay remains P05.
 
 The [collection quest milestone](gathering-v8e.md) adds herb/egg pickups, partial deliveries, source level-gated rewards and cave access after accepting Proving Your Worth. Schema6 preserves earlier progress.
 
 The [opening quest milestone](opening-quests-v8e.md) adds four playable quests, safe Tol'Calm and Vormur Temple areas, forest combat, a restored portal and a persistent journal. Schema5 preserves old progression and adds quest/area state. The original 0.5.0 foundation below describes the earlier growth rules; the single-area limitation is superseded by this milestone.
 
-The user redirected development on 2026-12-07: build regular gameplay, not a separate practice mode. Finish **each boss on Normal, Legendary and Heartcore before moving to the next boss**. UVX and Champion follow that campaign work. The separate Broodmother menu entry is removed. Its encounter code remains a developer fixture for later campaign integration; its temporary Warrior is never a campaign character.
+The user redirected development on 2026-12-07: build regular gameplay, not a separate practice mode. Finish **each boss on Normal, Legendary and Heartcore before moving to the next boss**. UVX and Champion follow that campaign work. The separate Broodmother menu entry is removed. Its encounter code supports internal training and earned-character adapters for later campaign integration; the training Warrior never enters campaign state.
 
 ## What the player can do now
 
