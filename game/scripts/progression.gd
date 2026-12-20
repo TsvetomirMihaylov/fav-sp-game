@@ -1,5 +1,6 @@
 extends RefCounted
 ## First campaign growth slice. Source inputs and adaptations: docs/campaign.md.
+const Supplies = preload("res://scripts/supplies.gd")
 const Equipment = preload("res://scripts/equipment.gd")
 const Talents = preload("res://scripts/warrior_talents.gd")
 const MAX_LEVEL := 10
@@ -19,7 +20,7 @@ const STAT_HELP := [
 const MAX_GOLD := 1000000000
 
 static func fresh() -> Dictionary:
-	return {"xp": 0, "gold": 0, "spider_kills": 0, "allocated": [0, 0, 0, 0, 0, 0, 0, 0, 0], "talents": Talents.fresh(), "inventory": Equipment.fresh()}
+	return {"xp": 0, "gold": 0, "spider_kills": 0, "allocated": [0, 0, 0, 0, 0, 0, 0, 0, 0], "talents": Talents.fresh(), "inventory": Equipment.fresh(), "supplies": Supplies.stacks()}
 
 static func level(xp: int) -> int:
 	var result := 1
@@ -69,7 +70,7 @@ static func valid(data: Variant) -> bool:
 	for value in data.allocated:
 		if not whole(value) or value < 0 or value > (MAX_LEVEL - 1) * 4:
 			return false
-	return Equipment.valid(data.get("inventory"), level(int(data.xp))) and unspent(data) >= 0 and Talents.valid(data.get("talents"), level(int(data.xp)))
+	return Supplies.valid_stacks(data.get("supplies")) and Equipment.valid(data.get("inventory"), level(int(data.xp))) and unspent(data) >= 0 and Talents.valid(data.get("talents"), level(int(data.xp)))
 
 static func whole(value: Variant) -> bool:
 	return (value is int or value is float) and is_finite(float(value)) and float(value) == floorf(float(value))

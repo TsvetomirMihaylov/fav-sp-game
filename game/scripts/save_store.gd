@@ -1,7 +1,8 @@
 extends RefCounted
 ## Standalone state only. Never replay Warcraft's load-time derived-stat mutations.
 
-const VERSION := 9
+const VERSION := 10
+const Supplies = preload("res://scripts/supplies.gd")
 const Equipment = preload("res://scripts/equipment.gd")
 const Talents = preload("res://scripts/warrior_talents.gd")
 const Campaign = preload("res://scripts/campaign.gd")
@@ -24,7 +25,7 @@ static func new_character(hero_name: String, difficulty: String = "normal") -> D
 		"difficulty": difficulty,
 		"location": {"area_id": AREA, "x": 270.0, "y": 380.0},
 		"combat": {"health": Stats.starting().max_health, "mana": Stats.starting().max_mana,
-			"skill_cooldowns": Talents.cooldowns(), "slam_remaining": 0.0, "spider_defeated": true},
+			"supplies": Supplies.timers(), "skill_cooldowns": Talents.cooldowns(), "slam_remaining": 0.0, "spider_defeated": true},
 		"campaign": Campaign.fresh(),
 		"progression": Progression.fresh(),
 	}
@@ -32,10 +33,10 @@ static func new_character(hero_name: String, difficulty: String = "normal") -> D
 static func fresh_combat() -> Dictionary:
 	var stats := Stats.starting()
 	return {"health": stats.max_health, "mana": stats.max_mana,
-		"skill_cooldowns": Talents.cooldowns(), "slam_remaining": 0.0, "spider_defeated": false}
+		"supplies": Supplies.timers(), "skill_cooldowns": Talents.cooldowns(), "slam_remaining": 0.0, "spider_defeated": false}
 
 static func migrate(data: Variant) -> Variant:
-	if data is Dictionary and _number(data.get("schema_version")) and (data.schema_version == 1 or data.schema_version == 2 or data.schema_version == 3 or data.schema_version == 4 or data.schema_version == 5 or data.schema_version == 6 or data.schema_version == 7 or data.schema_version == 8):
+	if data is Dictionary and _number(data.get("schema_version")) and (data.schema_version == 1 or data.schema_version == 2 or data.schema_version == 3 or data.schema_version == 4 or data.schema_version == 5 or data.schema_version == 6 or data.schema_version == 7 or data.schema_version == 8 or data.schema_version == 9):
 		var upgraded: Dictionary = data.duplicate(true)
 		upgraded.schema_version = VERSION
 		if data.schema_version < 3:
@@ -69,7 +70,10 @@ static func migrate(data: Variant) -> Variant:
 		if data.schema_version < 8:
 			upgraded.progression.talents = Talents.fresh()
 			upgraded.combat.skill_cooldowns = Talents.cooldowns()
-		upgraded.progression.inventory = Equipment.fresh()
+		if data.schema_version < 9:
+			upgraded.progression.inventory = Equipment.fresh()
+		upgraded.progression.supplies = Supplies.stacks()
+		upgraded.combat.supplies = Supplies.timers()
 		return upgraded
 	return data
 
@@ -109,6 +113,8 @@ static func validate(data: Variant) -> String:
 	for id in Talents.COOLDOWNS:
 		if not _number(combat.skill_cooldowns.get(id)) or combat.skill_cooldowns[id] < 0 or combat.skill_cooldowns[id] > Talents.COOLDOWNS[id]:
 			return "Saved skill cooldowns are invalid."
+	if not Supplies.valid_timers(combat.get("supplies")):
+		return "Saved supply timers are invalid."
 	var stats := Build.stats(data.progression)
 	for key in ["health", "mana", "slam_remaining"]:
 		if not _number(combat.get(key)) or combat[key] < 0:
@@ -152,6 +158,8 @@ func _read(path: String) -> Dictionary:
 		item.quality = int(item.quality)
 	for slot in Equipment.SLOTS:
 		data.progression.inventory.equipped[slot] = int(data.progression.inventory.equipped[slot])
+	for id in Supplies.DEFINITIONS:
+		data.progression.supplies[id] = int(data.progression.supplies[id])
 	for id in Talents.DEFINITIONS:
 		data.progression.talents[id] = int(data.progression.talents[id])
 	for i in range(9):

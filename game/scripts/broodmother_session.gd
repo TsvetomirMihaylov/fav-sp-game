@@ -1,6 +1,7 @@
 extends RefCounted
 ## Normal internal encounter. Default training loadout is isolated from earned entry.
 
+const Supplies = preload("res://scripts/supplies.gd")
 const Talents = preload("res://scripts/warrior_talents.gd")
 const Build = preload("res://scripts/character_build.gd")
 const Effects = preload("res://scripts/timed_effects.gd")
@@ -23,6 +24,9 @@ var stats := {"max_health": HERO_HP, "max_mana": HERO_MANA, "armor": HERO_ARMOR,
 	"dodge_chance": 0.0, "block_chance": 0.0, "damage_multiplier": 1.0, "talents": {}, "level": 1}
 var entry_resources := {"health": HERO_HP, "mana": HERO_MANA, "slam_remaining": 0.0}
 var effects := Effects.new()
+var owned_supplies := Supplies.stacks()
+var entry_supplies := Supplies.stacks()
+var supply_timers := Supplies.timers()
 var skill_cooldowns := Talents.cooldowns()
 var schedule_rng := RandomNumberGenerator.new()
 var windup_target := -1
@@ -59,6 +63,7 @@ func _init(seed_value: int = -1, progression: Dictionary = {}, resources: Dictio
 	if not progression.is_empty():
 		earned = true
 		stats = Build.stats(progression)
+		entry_supplies = progression.supplies.duplicate(true)
 		entry_resources = resources.duplicate(true)
 		reset()
 
@@ -74,6 +79,8 @@ func reset() -> void:
 	boss_cooldown = 0
 	attack_cooldown = 0
 	attack_windup = 0
+	owned_supplies = entry_supplies.duplicate(true)
+	supply_timers = entry_resources.get("supplies", Supplies.timers()).duplicate(true)
 	slam_cooldown = entry_resources.slam_remaining
 	skill_cooldowns = entry_resources.get("skill_cooldowns", Talents.cooldowns()).duplicate(true)
 	potion_cooldown = 0
@@ -164,6 +171,19 @@ func slam() -> void:
 	elif improved >= 3 and stats.talents.defensive > 0:
 		effects.apply("hero", "slam_reflection", 1.5, {"reflect": 1})
 
+func use_supply(id: String) -> bool:
+	if not earned or not phase.result.is_empty():
+		return false
+	var resources := {"health": health, "mana": mana, "supplies": supply_timers}
+	var error := Supplies.use(id, owned_supplies, resources, stats)
+	if not error.is_empty():
+		message = error
+		return false
+	health = resources.health
+	mana = resources.mana
+	message = Supplies.DEFINITIONS[id].name + " used."
+	return true
+
 func drink_potion() -> void:
 	if earned or phase.result != "" or potions == 0 or potion_cooldown > 0:
 		return
@@ -178,6 +198,7 @@ func drink_potion() -> void:
 func step(delta: float, movement: Vector2 = Vector2.ZERO) -> void:
 	if not phase.result.is_empty() or delta <= 0:
 		return
+	mana = Supplies.step(delta, supply_timers, mana, stats.max_mana)
 	effects.advance(delta)
 	for id in skill_cooldowns:
 		skill_cooldowns[id] = maxf(0, skill_cooldowns[id] - delta)

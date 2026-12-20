@@ -5,6 +5,7 @@ const SaveStore = preload("res://scripts/save_store.gd")
 const CombatSession = preload("res://scripts/combat_session.gd")
 const Difficulty = preload("res://scripts/difficulty_rules.gd")
 const Progression = preload("res://scripts/progression.gd")
+const Supplies = preload("res://scripts/supplies.gd")
 const Equipment = preload("res://scripts/equipment.gd")
 const Talents = preload("res://scripts/warrior_talents.gd")
 const Build = preload("res://scripts/character_build.gd")
@@ -262,6 +263,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_inventory_menu()
 		elif event.keycode == KEY_T and combat.health > 0:
 			_talent_menu()
+		elif not paused and event.keycode in [KEY_4, KEY_5, KEY_6]:
+			_use_supply(["health", "mana", "spirit"][[KEY_4, KEY_5, KEY_6].find(event.keycode)])
 		elif not paused and event.keycode in [KEY_1, KEY_2, KEY_3]:
 			_cast_skill(["charge", "bellow", "whirl"][[KEY_1, KEY_2, KEY_3].find(event.keycode)])
 		elif event.keycode == KEY_J and combat.health > 0:
@@ -381,7 +384,7 @@ func _restart_encounter(recover: bool) -> void:
 	candidate.location.x = 270.0 if recover else actor.x
 	candidate.location.y = 380.0 if recover else actor.y
 	candidate.combat = {"health": combat.stats.max_health, "mana": combat.stats.max_mana,
-		"skill_cooldowns": Talents.cooldowns(), "slam_remaining": 0.0, "spider_defeated": area not in Campaign.ENCOUNTERS}
+		"supplies": combat.supply_timers.duplicate(true), "skill_cooldowns": Talents.cooldowns(), "slam_remaining": 0.0, "spider_defeated": area not in Campaign.ENCOUNTERS}
 	var saved := store.save_game(candidate)
 	if not saved.ok:
 		status.text = saved.error
@@ -405,6 +408,11 @@ func _update_hud() -> void:
 	var level := Progression.level(int(state.progression.xp))
 	identity.text = "%s · Warrior Lv %d · Normal · Gold %d · XP %d%s" % [state.hero.name, level, state.progression.gold, state.progression.xp, " / %d" % Progression.XP_FLOORS[level] if level < Progression.MAX_LEVEL else " (current level cap)"]
 	combat_hud.text = "HP %d / %d    Mana %d / %d    AP %.2f    Armor %.2f" % [combat.health, combat.stats.max_health, combat.mana, combat.stats.max_mana, combat.stats.attack_power, combat.stats.armor]
+	combat_hud.text += "    4 HP:%d  5 MP:%d  6 Spirit:%d" % [state.progression.supplies.health, state.progression.supplies.mana, state.progression.supplies.spirit]
+	if combat.supply_timers.potion > 0:
+		combat_hud.text += "  Potions %.1fs" % combat.supply_timers.potion
+	if combat.supply_timers.spirit_remaining > 0:
+		combat_hud.text += "  Spirit %ds" % combat.supply_timers.spirit_remaining
 	slam_button.text = "Q · Slam · %.1fs" % combat.slam_remaining if combat.slam_remaining > 0 else "Q · Slam"
 	slam_button.disabled = combat.stats.talents.slam == 0
 	for id in skill_buttons:
@@ -723,7 +731,8 @@ func _inventory_menu() -> void:
 	var inventory: Dictionary = state.progression.inventory
 	menu_items.add_child(_label("Equipment · %d/%d owned · %d in reserve · %d gold" % [inventory.items.size(), Equipment.CAPACITY, inventory.pending.size(), state.progression.gold], 23))
 	menu_items.add_child(_label("Change gear outside combat. Sell near the Tol'Calm merchant. Empty offhand uses your class shield.", 15))
-	var rows := _scroll_rows(Vector2(784, 340))
+	_supply_buttons(false)
+	var rows := _scroll_rows(Vector2(784, 290))
 	if inventory.items.is_empty():
 		rows.add_child(_label("No equipment yet. Visit the Tol'Calm merchant or defeat ordinary enemies.", 16))
 	for item in inventory.items:
@@ -774,7 +783,8 @@ func _shop_menu() -> void:
 	menu.custom_minimum_size.x = 840
 	menu_items.add_child(_label("Tol'Calm outfitter · %d gold" % state.progression.gold, 25))
 	menu_items.add_child(_label("Reliable level-one equipment. Purchases enter your inventory; equip them with I.", 16))
-	var rows := _scroll_rows(Vector2(784, 340))
+	_supply_buttons(true)
+	var rows := _scroll_rows(Vector2(784, 290))
 	for definition in Equipment.catalog():
 		var item := {"definition": definition, "quality": 0}
 		var info := _label(Equipment.describe(item), 16)
@@ -788,6 +798,62 @@ func _shop_menu() -> void:
 		rows.add_child(button)
 	_button("Inventory / Sell · I", _inventory_menu)
 	_button("Return to game", _resume_game)
+
+func _supply_buttons(buying: bool) -> void:
+	var row := HBoxContainer.new()
+	menu_items.add_child(row)
+	for id in Supplies.DEFINITIONS:
+		var d: Dictionary = Supplies.DEFINITIONS[id]
+		var button := Button.new()
+		button.custom_minimum_size = Vector2(250, 32)
+		button.text = ("Buy %s · %dg" % [d.name, d.price]) if buying else ("%s · Use %s (%d)" % [d.key, id.capitalize(), state.progression.supplies[id]])
+		button.tooltip_text = d.help
+		button.disabled = (state.progression.gold < d.price or state.progression.supplies[id] >= Supplies.STACK_LIMIT) if buying else state.progression.supplies[id] == 0
+		button.pressed.connect(func(): _buy_supply(id) if buying else _use_supply(id))
+		row.add_child(button)
+
+func _buy_supply(id: String) -> void:
+	if not _near_merchant() or not Supplies.DEFINITIONS.has(id):
+		return
+	var price: int = Supplies.DEFINITIONS[id].price
+	if state.progression.gold < price or state.progression.supplies[id] >= Supplies.STACK_LIMIT:
+		return
+	var candidate := _candidate()
+	candidate.progression.gold -= price
+	candidate.progression.supplies[id] += 1
+	if _commit_build(candidate, "shop"):
+		status.text = "Supply purchased and saved. Use 4/5/6 or the inventory buttons."
+
+func _use_supply(id: String) -> void:
+	if not playing or combat.health <= 0:
+		return
+	var owned: Dictionary = state.progression.supplies.duplicate(true)
+	var resources := {"health": combat.health, "mana": combat.mana, "supplies": combat.supply_timers.duplicate(true)}
+	var error := Supplies.use(id, owned, resources, combat.stats)
+	if not error.is_empty():
+		status.text = error
+		return
+	if combat.can_save():
+		var candidate := _candidate()
+		candidate.progression.supplies = owned
+		candidate.combat.health = resources.health
+		candidate.combat.mana = resources.mana
+		candidate.combat.supplies = resources.supplies
+		var saved := store.save_game(candidate)
+		if not saved.ok:
+			status.text = saved.error
+			return
+		state = candidate
+	else:
+		# During combat, consumption belongs to the pending encounter transaction.
+		state.progression.supplies = owned
+	combat.health = resources.health
+	combat.mana = resources.mana
+	combat.supply_timers = resources.supplies
+	_update_hud()
+	if paused:
+		_inventory_menu()
+	status.text = Supplies.DEFINITIONS[id].name + " used."
 
 func _buy_equipment(definition: String) -> void:
 	if not _near_merchant() or not Equipment.catalog().has(definition):

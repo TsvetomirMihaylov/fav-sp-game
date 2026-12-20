@@ -90,7 +90,7 @@ def main():
     run(installed / "TKoK.exe", "--headless", "--quit-after", "5")
     for test in sorted(path.name for path in (ROOT / "game/tests").glob("test_*.gd")):
         script = "Z:" + str(ROOT / "game/tests" / test)
-        flags = [] if args.render and test in ("test_shell.gd", "test_broodmother.gd", "test_progression.gd", "test_campaign.gd", "test_gathering.gd", "test_encounters.gd") else ["--headless"]
+        flags = [] if args.render and test in ("test_shell.gd", "test_broodmother.gd", "test_progression.gd", "test_campaign.gd", "test_gathering.gd", "test_encounters.gd", "test_talents.gd", "test_equipment.gd", "test_supplies.gd") else ["--headless"]
         output = run(installed / "TKoK.exe", *flags, "--script", script)
         assert "PASS:" in output, output
         print(f"PASS: installed Windows executable / {test}", flush=True)

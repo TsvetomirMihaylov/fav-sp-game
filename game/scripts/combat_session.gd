@@ -1,6 +1,7 @@
 extends RefCounted
 ## First ordinary encounter. Rewards are committed by the campaign controller.
 
+const Supplies = preload("res://scripts/supplies.gd")
 const Talents = preload("res://scripts/warrior_talents.gd")
 const Damage = preload("res://scripts/damage_rules.gd")
 const Stats = preload("res://scripts/warrior_stats.gd")
@@ -16,6 +17,7 @@ const LEASH := 350.0
 
 const Effects = preload("res://scripts/timed_effects.gd")
 var effects := Effects.new()
+var supply_timers := Supplies.timers()
 var skill_cooldowns := Talents.cooldowns()
 var whirl_windup := 0.0
 var charge_target_id := ""
@@ -140,6 +142,7 @@ func restore(data: Dictionary, record: Dictionary = {}) -> void:
 		return
 	health = data.health
 	mana = data.mana
+	supply_timers = data.get("supplies", Supplies.timers()).duplicate(true)
 	slam_remaining = data.slam_remaining
 	skill_cooldowns = data.get("skill_cooldowns", Talents.cooldowns()).duplicate(true)
 	if not record.is_empty():
@@ -154,7 +157,7 @@ func snapshot() -> Dictionary:
 	if not effects.is_empty():
 		return {}
 	return {"health": health, "mana": mana, "slam_remaining": slam_remaining,
-		"skill_cooldowns": skill_cooldowns.duplicate(true), "spider_defeated": actors.values().all(func(enemy): return enemy.health <= 0)}
+		"supplies": supply_timers.duplicate(true), "skill_cooldowns": skill_cooldowns.duplicate(true), "spider_defeated": actors.values().all(func(enemy): return enemy.health <= 0)}
 
 func can_save() -> bool:
 	return effects.is_empty() and charge_target_id.is_empty() and whirl_windup <= 0 and health > 0 and hero_windup <= 0 and actors.values().all(func(enemy): return enemy.phase in ["idle", "dead"])
@@ -290,6 +293,7 @@ func reset() -> void:
 func step(delta: float, position: Vector2) -> void:
 	if health <= 0:
 		return
+	mana = Supplies.step(delta, supply_timers, mana, stats.max_mana)
 	effects.advance(delta)
 	for id in skill_cooldowns:
 		skill_cooldowns[id] = maxf(0, skill_cooldowns[id] - delta)

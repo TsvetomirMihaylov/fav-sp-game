@@ -1,4 +1,4 @@
-# Campaign foundation — 0.8.0
+# Campaign foundation — 0.9 development
 
 The [P02 combat milestone](shared-combat-contract.md) adds two selectable Gnolls in the herb glade, routed actor movement, effects infrastructure and schema7 partial-clear/reward receipts. Rest and recovery save a new cycle before respawning. Internal boss entry can consume the earned character without training resources; public boss gameplay remains P05.
 
@@ -12,13 +12,13 @@ The user redirected development on 2026-12-07: build regular gameplay, not a sep
 
 Create a level-one Warrior in Tol'Calm on Normal. Speak with the Royal Guard and Elder, accept the Temple journey and deliveries, fight the forest Gnoll Fighter to earn levels, reach Vormur Temple, restore its portal and report back for rewards. J opens the journal; C assigns earned attributes. The existing Spider encounter remains at the cave approach.
 
-This is an opening quest milestone, **not the complete campaign or a finished Broodmother progression loop**. Areas use compact placeholder terrain. Equipment, talents, shops, remaining opening quests and the full cave/boss route are still unfinished. Growth currently ends at level eight; gold has no spending interface yet.
+This is an opening quest milestone, **not the complete campaign or a finished Broodmother progression loop**. Areas use compact placeholder terrain. [Talents and skills](warrior-build.md), [owned equipment and shops](equipment-economy.md), and [purchased supplies](supplies.md) are implemented. Growth ends at level10. Preparation pacing, remaining opening quests and the full cave/boss route are unfinished.
 
 ## Source inputs and explicit standalone choices
 
-- The first eight level floors are `0,30,115,228,369,538,735,961`, from the recovered EMA table in `data/source/v8e/progression.json`. We deliberately adopt this early table for standalone progression. EMA is a save-data lookup, **not a measured Warcraft native XP curve**. Later levels are not implemented by extrapolating it.
+- The ten level floors are `0,30,115,228,369,538,735,961,1214,1495`, from the recovered EMA table in `data/source/v8e/progression.json`. We deliberately adopt this early table for standalone progression. EMA is a save-data lookup, **not a measured Warcraft native XP curve**. Levels9/10 use the next reviewed entries; nothing beyond10 is extrapolated. P03 is auditing the amount of ordinary combat needed.
 - Spider uses recovered base XP3/gold2, level5. TWP supplies variation in [.8,1.2], the upper-clamped level factor `1+.18*min(3,5-hero_level)`, and truncation after adding .4999. Normal/solo uses OV1 and no party, account, event or bonus multipliers. At level1 and variation1, the award is5XP/2gold; at level8,1XP/2gold before the current XP cap. See `docs/progression-v8e.md` and `docs/slice-units-v8e.md`.
-- Warrior automatic substats are `base + level*growth` for levels1–8, using recovered CWL inputs. Each additional level adds one to the three attribute accumulators, one armor and four allocatable points. Canonical recomputation combines these inputs with allocated substats once; it does not replay native callbacks or saved derived bonuses. The existing explicit armor/attribute conversion choices remain in effect.
+- Warrior automatic substats are `base + level*growth` for levels1–10, using recovered CWL inputs. Each additional level adds one to the three attribute accumulators, one armor and four allocatable points. Canonical recomputation combines these inputs with allocated substats once; it does not replay native callbacks or saved derived bonuses. The existing explicit armor/attribute conversion choices remain in effect.
 - Level2 with no allocated points yields STR12/AGI4/INT2,250HP and8.78armor. Level1 remains238HP. There is no imported2600HP training loadout or blanket enemy nerf.
 - Standalone level-up refills to the newly computed HP/mana maxima. Allocating a point preserves missing HP/mana while raising maxima; spending is blocked during combat and committed only after a successful save. These are explicit local resource rules, not claims about native event order.
 - Rest currently restores resources and repopulates the current area's ordinary encounter. Recovery at camp retains earned XP, gold and allocated points. This is a temporary Normal death/recovery rule; it must not be copied into Heartcore or challenge modes. Final source-informed death penalties remain required before those difficulties are exposed.

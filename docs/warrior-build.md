@@ -1,6 +1,6 @@
 # Pre-Broodmother Warrior build — P03 active
 
-The first implementation slice adds legal early talents and skills, schema8, and growth through level10. Inventory/equipment, vendors, consumables and the earned preparation budget remain P03 work. The original source is the fingerprinted8e script identified in `first-boss-preparation.md`; these are source-informed standalone mechanics, not a1:1 port.
+The first implementation slice adds legal early talents and skills, schema8, and growth through level10. [Equipment/vendors](equipment-economy.md) and [consumables](supplies.md) are also implemented; the earned preparation budget remains P03 work. The original source is the fingerprinted8e script identified in `first-boss-preparation.md`; these are source-informed standalone mechanics, not a1:1 port.
 
 ## Reviewed rules and deliberate adaptations
 
@@ -31,8 +31,8 @@ Improved Slam rank3 applies the source Aggressive +100 critical-power window for
 
 ## Persistence and UI
 
-Schema8 adds the canonical talent ranks and Charge/Bellow/Whirlslash cooldowns. Cooldowns continue while playing, freeze with pause and survive Save/Continue and talent changes. Existing camp rest resets combat skill cooldowns as before; purchased potion cooldown policy is a separate upcoming P03 contract. Active control/buffs/charge/Whirlslash windup prevent saving; no temporary effect is silently dropped. Enemy death, retreat, player death and reset clean up state.
+Schema8 adds the canonical talent ranks and Charge/Bellow/Whirlslash cooldowns. Cooldowns continue while playing, freeze with pause and survive Save/Continue and talent changes. Existing camp rest resets combat skill cooldowns as before; purchased potion cooldowns persist through rest under the [supplies contract](supplies.md). Active control/buffs/charge/Whirlslash windup prevent saving; no temporary effect is silently dropped. Enemy death, retreat, player death and reset clean up state.
 
 T opens a scrollable talent panel with costs, unlocks, constraints and effects. Q/1/2/3 activate Slam/Charge/Bellow/Whirlslash; the action bar shows learned/locked state and remaining cooldown. C continues to allocate attributes. Rendered panels and eight-button action bar have been inspected at the current window size.
 
-`test_talents.gd` checks budgets, level gates, prerequisites/exclusions, malformed saves, rebuild nonaccumulation, stance tradeoffs, Bellow isolation, Whirlslash timing/multiple hits, routed Charge/cancel, Improved Charge's solo effect, Improved Slam control/reflection, migration, group Continue, failed spending and no-healing reset cycles. Durable-target/lethal lifecycle fixtures are labeled; these are not boss viability claims. Remaining P03 gates: inventory/equipment ownership and sources, vendors/supplies, economic pacing and earned build preparation ledger.
+`test_talents.gd` checks budgets, level gates, prerequisites/exclusions, malformed saves, rebuild nonaccumulation, stance tradeoffs, Bellow isolation, Whirlslash timing/multiple hits, routed Charge/cancel, Improved Charge's solo effect, Improved Slam control/reflection, migration, group Continue, failed spending and no-healing reset cycles. Durable-target/lethal lifecycle fixtures are labeled; these are not boss viability claims. Remaining P03 gates: economic pacing and earned build preparation ledger, including meaningful build comparisons.

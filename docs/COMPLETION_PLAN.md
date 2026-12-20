@@ -120,7 +120,7 @@ Exit: existing ordinary fights use the shared character/stat/damage contracts; b
 
 ### P03 — Finish the pre-Broodmother Warrior build and economy
 
-Status: active2026-12-20. Talent/skill slice implemented: legal points/ranks, canonical stance tradeoffs, Q/1/2/3 skills, solo Improved Charge, free early camp respec, schema8 and reviewed level10 growth. See [Warrior build contract](warrior-build.md). Equipment/inventory slice is implemented and verified: canonical owned instances, curated tier0 Tol’Calm stock, buy/equip/sell, separate loot RNG and persistent reserve. See [equipment contract](equipment-economy.md). Next active: purchased consumables with persistent cooldowns/buffs, then an earned preparation budget. P03 remains incomplete.
+Status: active2026-12-20. Talent/skill slice implemented: legal points/ranks, canonical stance tradeoffs, Q/1/2/3 skills, solo Improved Charge, free early camp respec, schema8 and reviewed level10 growth. See [Warrior build contract](warrior-build.md). Equipment/inventory slice is implemented and verified: canonical owned instances, curated tier0 Tol’Calm stock, buy/equip/sell, separate loot RNG and persistent reserve. See [equipment contract](equipment-economy.md). Purchased consumables, persistent shared cooldowns and Spirit regeneration are implemented and verified; see [supplies](supplies.md). All15 game suites and48 Python tests pass. Next active: resolve preparation pacing and record an earned budget/build comparison. The unadjusted curve requires roughly296 Spider-equivalent kills including six quest rewards; this arithmetic audit is not a playable-route completion claim. P03 remains incomplete.
 
 Depends on: P01 and P02.
 
@@ -326,7 +326,7 @@ QA reports should include build version, Windows version, character/difficulty, 
 |P00 baseline stabilization|complete|Verified0.7 milestone, action-bar fix, current docs and installer|
 |P01 dependency/coverage inventory|complete at planning depth|[Coverage ledger](content-coverage.md),155 encounter templates,18 selectable classes, separate story/travel order and [first-boss build inputs](first-boss-preparation.md)|
 |P02 shared contracts|complete|Verified0.8 package; playable group combat, schema7 per-actor transactions and internal earned-character boss lifecycle|
-|P03 pre-boss build/economy|active|Talent/skill implementation and verification first, then equipment/inventory/economy and earned preparation budget|
+|P03 pre-boss build/economy|active|Talents, equipment, vendors and supplies implemented; preparation pacing and earned budget/build comparison remain|
 |P04 opening route/run persistence|not started|Complete route and coherent run rules|
 |P05 Broodmother Normal|not started|Earned campaign victory and rewards|
 |P06 Broodmother Legendary, then Heartcore|not started|Both complete difficulty gates|
