@@ -55,6 +55,18 @@ func _run() -> void:
 	check(with_gear.strength == without_gear.strength + 3 and with_gear.max_health == without_gear.max_health + 9, "equipment attributes feed derived HP once")
 	check(is_equal_approx(with_gear.attack_power - without_gear.attack_power, 8 + 3 * .8 + 3 * .3), "gear Strength composes baseline AP and Veteran once")
 	check(Build.stats(character.progression) == with_gear, "equipment and talent rebuild does not accumulate")
+	var ordered := Equipment.fresh()
+	for definition in definitions:
+		if definition != "sword_defensive":
+			Equipment.add(ordered, definition, 3 if ordered.next_id % 2 == 0 else 6)
+			ordered.equipped[definitions[definition].slot] = ordered.next_id - 1
+	var reverse := ordered.duplicate(true)
+	reverse.equipped = {}
+	var slots: Array = Equipment.SLOTS.duplicate()
+	slots.reverse()
+	for slot in slots:
+		reverse.equipped[slot] = ordered.equipped[slot]
+	check(Equipment.bonuses(ordered) == Equipment.bonuses(reverse), "canonical equipment sum is independent of saved dictionary order")
 	var folder := OS.get_cache_dir().path_join("tkok-equipment-%s" % Time.get_ticks_usec())
 	var store := Store.new(folder)
 	game = MainScene.instantiate()

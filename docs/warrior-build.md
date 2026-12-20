@@ -1,6 +1,6 @@
 # Pre-Broodmother Warrior build — P03 active
 
-The first implementation slice adds legal early talents and skills, schema8, and growth through level10. [Equipment/vendors](equipment-economy.md) and [consumables](supplies.md) are also implemented; the earned preparation budget remains P03 work. The original source is the fingerprinted8e script identified in `first-boss-preparation.md`; these are source-informed standalone mechanics, not a1:1 port.
+The first implementation slice adds legal early talents and skills, schema8, and growth through level10. [Equipment/vendors](equipment-economy.md) and [consumables](supplies.md) are also implemented; the [earned preparation audit](preparation-ledger.md) records acquisition and legal alternatives; final pacing/readiness remains P03 work. The original source is the fingerprinted8e script identified in `first-boss-preparation.md`; these are source-informed standalone mechanics, not a1:1 port.
 
 ## Reviewed rules and deliberate adaptations
 

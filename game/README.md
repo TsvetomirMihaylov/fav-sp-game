@@ -45,6 +45,7 @@ From the repository root:
 .tools/godot/Godot_v4.5.1-stable_linux.x86_64 --headless --path game --script res://tests/test_talents.gd
 .tools/godot/Godot_v4.5.1-stable_linux.x86_64 --headless --path game --script res://tests/test_equipment.gd
 .tools/godot/Godot_v4.5.1-stable_linux.x86_64 --headless --path game --script res://tests/test_supplies.gd
+.tools/godot/Godot_v4.5.1-stable_linux.x86_64 --headless --path game --script res://tests/test_preparation.gd
 python3 -m unittest discover -s tests -q
 ```
 

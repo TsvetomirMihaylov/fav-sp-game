@@ -22,7 +22,15 @@ The herb glade has two Gnoll Fighters. Click either to select it; escape and
 save after one kill to preserve a partial clear. Rest respawns the group only
 after the new encounter state is successfully saved.
 Each level grants four attribute points. Press C to assign them outside combat;
-hover each attribute for its effects. Current growth ends at level 8.
+hover each attribute for its effects. Current growth ends at level 10.
+T opens talents; Q/1/2/3 activate learned Slam/Charge/Bellow/Whirlslash.
+Early camp talent resets are free. Solo has no threat or taunts.
+I opens owned equipment and supplies. Buy equipment at the northern Tol'Calm
+outfitter, or find drops from ordinary enemies. Equip gear from inventory;
+sell unequipped spares near the outfitter.
+4/5/6 use health potions, mana potions and Spirit elixir. Health and mana
+potions share a cooldown. Rest, travel and Continue retain consumed stocks,
+potion cooldowns and remaining Spirit duration.
 
 The separate practice entry has been removed. This is the beginning of regular
 Normal gameplay. Four opening quests connect Tol'Calm, Vormur Forest and Vormur
@@ -30,11 +38,14 @@ Temple. Click people/exits or press E nearby; J opens the quest journal. Start
 with the Royal Guard. Priest Thadious at the temple requests six herb samples;
 the Cleric unlocks the cave mission after portal restoration. Priest Jarod in
 Tol'Calm then requests five eggs. Samples support partial delivery and never
-respawn. Rewards require level 3 (herbs) and 6 (eggs). Equipment, shops, the full opening route and campaign
+respawn. Rewards require level 3 (herbs) and 6 (eggs). The full opening route, preparation pacing and campaign
 boss integration are still being built. Other difficulty saves remain intact,
 but their campaign support is not available yet.
 
 Saves and backups are in %APPDATA%\TKoK\saves, separate from this folder.
+Schema10 adds purchased supplies and timers; schema9 adds equipment; schema8
+adds talent choices and skill cooldowns. Migration grants no free items or
+potions and spends the initial talent point on the already-learned Slam.
 Version4 saves retain earned progression; earlier saves gain fresh progression.
 Existing difficulty/resources are preserved. Version5 saves keep existing quests and receive unstarted collection quests.
 Version6 saves migrate to per-enemy encounter records. Previously cleared

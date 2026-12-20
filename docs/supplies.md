@@ -28,4 +28,4 @@ Internal earned boss sessions use these owned supplies and cannot access trainin
 
 `test_supplies.gd` checks amounts, shared/independent cooldowns, periodic timing/refresh/expiry, current-max-mana sampling, invalid records, atomic purchase/use failures, pause/rest/death/Continue, schema9 migration and earned boss ownership. Rendered shop and maximum-stack HUD were inspected. All15 game suites and48 Python tests pass after integration.
 
-Prices and mechanics are implemented; an earned preparation budget and resource/build comparison are still required by P03. The 200-gold supply test is explicitly a transaction fixture, not evidence that a fresh player can afford the final loadout.
+Prices and mechanics are implemented. The [earned preparation audit](preparation-ledger.md) now measures purchases and resource/build comparisons; its pacing/readiness gate remains open. The 200-gold supply test is explicitly a transaction fixture, not evidence that a fresh player can afford the final loadout.

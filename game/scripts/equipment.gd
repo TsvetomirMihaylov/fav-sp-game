@@ -78,7 +78,9 @@ static func sell_price(item: Dictionary) -> int:
 static func bonuses(data: Dictionary) -> Dictionary:
 	var result := {}
 	var definitions := catalog()
-	for uid in data.equipped.values():
+	# JSON object key order must not change floating-point stat composition.
+	for slot in SLOTS:
+		var uid: int = data.equipped[slot]
 		if uid == 0:
 			continue
 		var item := find_item(data, int(uid))

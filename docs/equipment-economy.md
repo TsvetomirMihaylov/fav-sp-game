@@ -1,6 +1,6 @@
 # Equipment and early economy — P03 active
 
-The development build now has owned item instances, equip/swap/unequip, a Tol'Calm outfitter, purchases/sales, ordinary enemy drops and a persistent overflow reserve. Owned [consumable stacks and potion/elixir use](supplies.md) are implemented. The final earned preparation budget remains unfinished. This is a functional acquisition contract, not proof that the full pre-Broodmother economy is balanced.
+The development build now has owned item instances, equip/swap/unequip, a Tol'Calm outfitter, purchases/sales, ordinary enemy drops and a persistent overflow reserve. Owned [consumable stacks and potion/elixir use](supplies.md) are implemented. An [earned preparation audit](preparation-ledger.md) now records acquisition and legal alternatives, but pacing/readiness remains unfinished. This is a functional acquisition contract, not proof that the full pre-Broodmother economy is balanced.
 
 ## Source-backed curated catalog
 
@@ -30,4 +30,4 @@ I opens inventory; the outfitter is in northern Tol'Calm. The panels list owners
 
 `test_equipment.gd` begins with a fresh Warrior, completes the Elder quest and35 real ordinary fights, then buys/equips a chainmail and sword using earned gold. That sequence proves legal acquisition and transactional behavior; **it is not the final preparation pacing target**. It also checks duplicate kill loot, failed purchase/unequip, ownership/slot/quality validation, JSON round-trip, canonical equipment-plus-talent composition, no-healing swaps, Continue, sales, full bag/reserve and migration. Rendered shop/inventory panels are inspected.
 
-Still required: repeatable income and quest budget, an actual recorded route to the intended preparation build with resource reserves, and meaningful comparison of legal talent/equipment choices. P04 expands the real opening population/quests; P05 validates the equipped character against the public Normal boss. Do not equate this shop or a fixture loadout with those completed gates.
+The [earned ledger](preparation-ledger.md) records real route acquisition, purchases/reserves and legal talent comparisons. Still required: replace the excessive repeated fights with an acceptable progression budget and demonstrate relevant build viability. P04 expands the real opening population/quests; P05 validates the equipped character against the public Normal boss. Do not equate this shop or a fixture loadout with those completed gates.
