@@ -17,7 +17,7 @@ const HERO_SPEED := 300.0
 
 var earned := false
 var stats := {"max_health": HERO_HP, "max_mana": HERO_MANA, "armor": HERO_ARMOR,
-	"attack_power": HERO_AP, "strength": 80.0, "mana_regen": 2.0,
+	"attack_power": HERO_AP, "weapon_damage": 0.0, "strength": 80.0, "mana_regen": 2.0,
 	"slam_cost": 10.0, "slam_cooldown": 3.5, "attack_interval": 2.0,
 	"attack_windup": .55, "crit_chance": 0.0, "crit_power": 0.0,
 	"dodge_chance": 0.0, "block_chance": 0.0, "damage_multiplier": 1.0, "talents": {}, "level": 1}
@@ -259,7 +259,7 @@ func _step_attacks(delta: float) -> void:
 	if attack_windup > 0:
 		attack_windup = maxf(0, attack_windup - delta)
 		if attack_windup == 0 and target == windup_target and target_exists() and hero.distance_to(target_position()) <= reach():
-			strike(target, (rng.randi_range(2, 5) + stats.strength) * effects.factors("hero").attack_multiplier)
+			strike(target, (rng.randi_range(2, 5) + stats.strength + stats.weapon_damage) * effects.factors("hero").attack_multiplier)
 	elif auto_attack and target_exists() and attack_cooldown == 0 and hero.distance_to(target_position()) <= reach():
 		windup_target = target
 		attack_windup = stats.attack_windup

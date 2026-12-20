@@ -1,7 +1,8 @@
 extends RefCounted
 ## Standalone state only. Never replay Warcraft's load-time derived-stat mutations.
 
-const VERSION := 8
+const VERSION := 9
+const Equipment = preload("res://scripts/equipment.gd")
 const Talents = preload("res://scripts/warrior_talents.gd")
 const Campaign = preload("res://scripts/campaign.gd")
 const Progression = preload("res://scripts/progression.gd")
@@ -34,7 +35,7 @@ static func fresh_combat() -> Dictionary:
 		"skill_cooldowns": Talents.cooldowns(), "slam_remaining": 0.0, "spider_defeated": false}
 
 static func migrate(data: Variant) -> Variant:
-	if data is Dictionary and _number(data.get("schema_version")) and (data.schema_version == 1 or data.schema_version == 2 or data.schema_version == 3 or data.schema_version == 4 or data.schema_version == 5 or data.schema_version == 6 or data.schema_version == 7):
+	if data is Dictionary and _number(data.get("schema_version")) and (data.schema_version == 1 or data.schema_version == 2 or data.schema_version == 3 or data.schema_version == 4 or data.schema_version == 5 or data.schema_version == 6 or data.schema_version == 7 or data.schema_version == 8):
 		var upgraded: Dictionary = data.duplicate(true)
 		upgraded.schema_version = VERSION
 		if data.schema_version < 3:
@@ -65,8 +66,10 @@ static func migrate(data: Variant) -> Variant:
 				upgraded.campaign.encounters[area] = Campaign.fresh_encounter(area, 0, upgraded.campaign.defeated[area])
 		if not upgraded.get("progression") is Dictionary or not upgraded.get("combat") is Dictionary:
 			return data
-		upgraded.progression.talents = Talents.fresh()
-		upgraded.combat.skill_cooldowns = Talents.cooldowns()
+		if data.schema_version < 8:
+			upgraded.progression.talents = Talents.fresh()
+			upgraded.combat.skill_cooldowns = Talents.cooldowns()
+		upgraded.progression.inventory = Equipment.fresh()
 		return upgraded
 	return data
 
@@ -143,6 +146,12 @@ func _read(path: String) -> Dictionary:
 	# JSON numbers arrive as floats. Canonical progression counters stay integers.
 	for key in ["xp", "gold", "spider_kills"]:
 		data.progression[key] = int(data.progression[key])
+	data.progression.inventory.next_id = int(data.progression.inventory.next_id)
+	for item in data.progression.inventory.items + data.progression.inventory.pending:
+		item.uid = int(item.uid)
+		item.quality = int(item.quality)
+	for slot in Equipment.SLOTS:
+		data.progression.inventory.equipped[slot] = int(data.progression.inventory.equipped[slot])
 	for id in Talents.DEFINITIONS:
 		data.progression.talents[id] = int(data.progression.talents[id])
 	for i in range(9):

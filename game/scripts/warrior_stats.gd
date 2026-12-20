@@ -3,7 +3,7 @@ extends RefCounted
 const Talents = preload("res://scripts/warrior_talents.gd")
 const Damage = preload("res://scripts/damage_rules.gd")
 
-static func starting(level: int = 1, allocated: Array = [], talents: Dictionary = {}) -> Dictionary:
+static func starting(level: int = 1, allocated: Array = [], talents: Dictionary = {}, equipment: Dictionary = {}) -> Dictionary:
 	assert(level >= 1 and level <= 10)
 	var sub := [10 + level, 9 + 2 * level, 9 + 2 * level, 1, 2, 1, 1, 2, 1]
 	if not allocated.is_empty():
@@ -20,6 +20,7 @@ static func starting(level: int = 1, allocated: Array = [], talents: Dictionary 
 		var whole := Vector3(int(fraction.x + .001), int(fraction.y + .001), int(fraction.z + .001))
 		attributes += whole
 		fraction -= whole
+	attributes += Vector3(equipment.get("strength", 0), equipment.get("agility", 0), equipment.get("intellect", 0))
 	var result := {
 		"strength": attributes.x, "agility": attributes.y, "intellect": attributes.z,
 		"max_health": 175.0 + attributes.x * 3.0 + sub[1] * 3.0,
@@ -32,9 +33,12 @@ static func starting(level: int = 1, allocated: Array = [], talents: Dictionary 
 		"crit_power": 20.0 + (sub[4] + sub[5]) * .3,
 		"mana_regen": .75 + sub[7] * .005 + attributes.z * .005,
 		"attack_interval": 2.0, "attack_windup": .55, "attack_range": 125.0,
-		"slam_range": 140.0, "slam_cost": 10.0, "slam_cooldown": 3.5,
+		"weapon_damage": 0.0, "slam_range": 140.0, "slam_cost": 10.0, "slam_cooldown": 3.5,
 	}
 
+	for key in equipment:
+		if key not in ["strength", "agility", "intellect"] and result.has(key):
+			result[key] += equipment[key]
 	var ranks := Talents.fresh() if talents.is_empty() else talents.duplicate(true)
 	result.talents = ranks
 	result.level = level

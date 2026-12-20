@@ -120,7 +120,7 @@ Exit: existing ordinary fights use the shared character/stat/damage contracts; b
 
 ### P03 — Finish the pre-Broodmother Warrior build and economy
 
-Status: active2026-12-20. Talent/skill slice implemented: legal points/ranks, canonical stance tradeoffs, Q/1/2/3 skills, solo Improved Charge, free early camp respec, schema8 and reviewed level10 growth. See [Warrior build contract](warrior-build.md). Next active: inventory/equipment ownership and a curated Tol’Calm shop, then supplies and an earned preparation budget. P03 remains incomplete.
+Status: active2026-12-20. Talent/skill slice implemented: legal points/ranks, canonical stance tradeoffs, Q/1/2/3 skills, solo Improved Charge, free early camp respec, schema8 and reviewed level10 growth. See [Warrior build contract](warrior-build.md). Equipment/inventory slice is implemented and verified: canonical owned instances, curated tier0 Tol’Calm stock, buy/equip/sell, separate loot RNG and persistent reserve. See [equipment contract](equipment-economy.md). Next active: purchased consumables with persistent cooldowns/buffs, then an earned preparation budget. P03 remains incomplete.
 
 Depends on: P01 and P02.
 

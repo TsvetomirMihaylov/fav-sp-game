@@ -78,6 +78,7 @@ static func objects(area: String) -> Array:
 		"tol_calm":
 			return [
 				["guard", "Royal Guard", Vector2(430, 250)],
+				["merchant", "Tol'Calm outfitter", Vector2(580, 190)],
 				["elder", "Village Elder", Vector2(210, 190)],
 				["portal_home", "Portal Master", Vector2(720, 245)],
 				["wife", "Loric's Wife", Vector2(460, 500)],

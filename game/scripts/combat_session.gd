@@ -53,6 +53,7 @@ var enemy_damage_max: int:
 var stats := Stats.starting()
 var rng := RandomNumberGenerator.new()
 var reward_rng := RandomNumberGenerator.new()
+var loot_rng := RandomNumberGenerator.new()
 var health: float
 var mana: float
 var slam_remaining := 0.0
@@ -90,9 +91,11 @@ func _init(seed_value: int = -1, difficulty: String = "normal", encounter: Strin
 	if seed_value < 0:
 		rng.randomize()
 		reward_rng.randomize()
+		loot_rng.randomize()
 	else:
 		rng.seed = seed_value
 		reward_rng.seed = seed_value ^ 0x5EED
+		loot_rng.seed = seed_value ^ 0x1007
 	health = stats.max_health
 	mana = stats.max_mana
 	primary = Actor.new("enemy_1", encounter, difficulty, SPAWN)
@@ -317,7 +320,7 @@ func step(delta: float, position: Vector2) -> void:
 			var locked = actors.get(windup_target_id)
 			windup_target_id = ""
 			if locked != null and locked.health > 0 and locked.phase != "returning" and position.distance_to(locked.position) <= stats.attack_range:
-				_hit_enemy(locked, rng.randi_range(2, 5) + stats.strength, "Attack")
+				_hit_enemy(locked, rng.randi_range(2, 5) + stats.strength + stats.weapon_damage, "Attack")
 	elif auto_attack and selected and victim != null and victim.health > 0 and victim.phase != "returning" and position.distance_to(victim.position) <= stats.attack_range and attack_remaining == 0:
 		hero_windup = stats.attack_windup
 		windup_target_id = victim.id

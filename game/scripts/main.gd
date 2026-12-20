@@ -5,6 +5,7 @@ const SaveStore = preload("res://scripts/save_store.gd")
 const CombatSession = preload("res://scripts/combat_session.gd")
 const Difficulty = preload("res://scripts/difficulty_rules.gd")
 const Progression = preload("res://scripts/progression.gd")
+const Equipment = preload("res://scripts/equipment.gd")
 const Talents = preload("res://scripts/warrior_talents.gd")
 const Build = preload("res://scripts/character_build.gd")
 const SPEED := 300.0 # H003 source movement speed; scale/feel not runtime-matched.
@@ -257,6 +258,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_pause_game()
 		elif event.keycode == KEY_C and combat.health > 0:
 			_character_menu()
+		elif event.keycode == KEY_I and combat.health > 0:
+			_inventory_menu()
 		elif event.keycode == KEY_T and combat.health > 0:
 			_talent_menu()
 		elif not paused and event.keycode in [KEY_1, KEY_2, KEY_3]:
@@ -428,15 +431,34 @@ func _reward_enemy(event: Dictionary) -> void:
 	var old_level := Progression.level(int(state.progression.xp))
 	var reward := Progression.apply_kill(state.progression, enemy.kind, combat.reward_rng.randf_range(.8, 1.2))
 	var level := Progression.level(int(state.progression.xp))
+	var loot := _roll_equipment()
 	if level > old_level:
 		combat.stats = Build.stats(state.progression)
 		combat.health = combat.stats.max_health
 		combat.mana = combat.stats.max_mana
 	var earned := "%s defeated · +%d XP · +%d gold" % [enemy.name, reward.xp, reward.gold]
+	if not loot.is_empty():
+		earned += " · " + loot
 	if level > old_level:
 		earned += " · Level %d! Press C to assign attributes." % level
 	if _save_game():
 		status.text = earned
+
+func _roll_equipment() -> String:
+	# Standalone ordinary tier0 drop policy, isolated from hit/reward randomness.
+	if combat.loot_rng.randf() >= .2:
+		return ""
+	var definitions := Equipment.catalog()
+	var definition: String = definitions.keys()[combat.loot_rng.randi_range(0, definitions.size() - 1)]
+	var roll: float = combat.loot_rng.randf()
+	var quality := 6 if roll < .15 else (3 if roll < .5 else 0)
+	var inventory: Dictionary = state.progression.inventory
+	var error := Equipment.add(inventory, definition, quality, true)
+	if not error.is_empty():
+		var value := Equipment.sell_price({"definition": definition, "quality": quality})
+		state.progression.gold = mini(Progression.MAX_GOLD, int(state.progression.gold) + value)
+		return "Bags and reserve full: loot sold for %d gold" % value
+	return "Equipment found — I" + (" (reserve)" if inventory.items.size() >= Equipment.CAPACITY and not inventory.pending.is_empty() else "")
 
 func _sync_encounter(data: Dictionary) -> void:
 	if data.location.area_id in Campaign.ENCOUNTERS:
@@ -472,6 +494,9 @@ func _interact(object: String) -> void:
 		if entry[0] != object or actor.distance_to(entry[2]) > 80:
 			continue
 		active_object = object
+		if object == "merchant":
+			_shop_menu()
+			return
 		paused = true
 		destination = actor
 		actions.hide()
@@ -578,6 +603,7 @@ func _character_menu() -> void:
 		button.pressed.connect(func(): _allocate_stat(index))
 		grid.add_child(button)
 	menu_items.add_child(_label("Four attribute points per level. Assign outside combat.", 16))
+	_button("Inventory · I", _inventory_menu)
 	_button("Return to game", _resume_game)
 
 func _allocate_stat(index: int) -> void:
@@ -659,21 +685,164 @@ func _reset_talents() -> void:
 	candidate.progression.talents = Talents.fresh(false)
 	_commit_build(candidate)
 
-func _commit_build(candidate: Dictionary) -> void:
+func _commit_build(candidate: Dictionary, panel: String = "talents") -> bool:
 	var next_stats := Build.stats(candidate.progression)
 	# Preserve missing resources symmetrically; reject a reduction that would kill.
 	candidate.combat.health = combat.health + next_stats.max_health - combat.stats.max_health
 	candidate.combat.mana = combat.mana + next_stats.max_mana - combat.stats.max_mana
 	if candidate.combat.health <= 0 or candidate.combat.mana < 0:
 		status.text = "Rest before changing to a build with lower maximum resources."
-		return
+		return false
 	var result := store.save_game(candidate)
 	if not result.ok:
 		status.text = result.error
-		return
+		return false
 	_enter_game(candidate)
-	_talent_menu()
-	status.text = "Talents saved. Unspent points remain available; changing builds does not refill missing resources."
+	if panel == "inventory":
+		_inventory_menu()
+	elif panel == "shop":
+		_shop_menu()
+	else:
+		_talent_menu()
+	status.text = "Build saved. Changing equipment or talents preserves missing resources."
+	return true
+
+func _near_merchant() -> bool:
+	return playing and state.location.area_id == "tol_calm" and actor.distance_to(Vector2(580, 190)) <= 80 and combat.can_save()
+
+func _inventory_menu() -> void:
+	if not playing or combat.health <= 0:
+		return
+	paused = true
+	destination = actor
+	pending_object = ""
+	actions.hide()
+	_clear_menu()
+	menu.position = Vector2(180, 125)
+	menu.custom_minimum_size.x = 840
+	var inventory: Dictionary = state.progression.inventory
+	menu_items.add_child(_label("Equipment · %d/%d owned · %d in reserve · %d gold" % [inventory.items.size(), Equipment.CAPACITY, inventory.pending.size(), state.progression.gold], 23))
+	menu_items.add_child(_label("Change gear outside combat. Sell near the Tol'Calm merchant. Empty offhand uses your class shield.", 15))
+	var rows := _scroll_rows(Vector2(784, 340))
+	if inventory.items.is_empty():
+		rows.add_child(_label("No equipment yet. Visit the Tol'Calm merchant or defeat ordinary enemies.", 16))
+	for item in inventory.items:
+		var slot: String = Equipment.catalog()[item.definition].slot
+		var equipped: bool = inventory.equipped[slot] == item.uid
+		var info := _label(("EQUIPPED · " if equipped else "") + Equipment.describe(item), 16)
+		info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		info.custom_minimum_size.x = 750
+		rows.add_child(info)
+		var buttons := HBoxContainer.new()
+		rows.add_child(buttons)
+		for entry in [["Unequip" if equipped else "Equip", "unequip" if equipped else "equip"], ["Sell · %d gold" % Equipment.sell_price(item), "sell"]]:
+			var button := Button.new()
+			button.text = entry[0]
+			button.disabled = not combat.can_save() or (entry[1] == "sell" and (equipped or not _near_merchant()))
+			button.pressed.connect(func(): _inventory_action(entry[1], int(item.uid)))
+			buttons.add_child(button)
+	for item in inventory.pending:
+		var button := Button.new()
+		button.text = "Collect reserve · " + Equipment.catalog()[item.definition].name
+		button.disabled = not combat.can_save() or inventory.items.size() >= Equipment.CAPACITY
+		button.pressed.connect(func(): _inventory_action("collect", int(item.uid)))
+		rows.add_child(button)
+	if _near_merchant():
+		_button("Merchant stock", _shop_menu)
+	_button("Return to game", _resume_game)
+
+func _scroll_rows(size_hint: Vector2) -> VBoxContainer:
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = size_hint
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var rows := VBoxContainer.new()
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rows.add_theme_constant_override("separation", 12)
+	scroll.add_child(rows)
+	menu_items.add_child(scroll)
+	return rows
+
+func _shop_menu() -> void:
+	if not _near_merchant():
+		return
+	paused = true
+	destination = actor
+	pending_object = ""
+	actions.hide()
+	_clear_menu()
+	menu.position = Vector2(180, 125)
+	menu.custom_minimum_size.x = 840
+	menu_items.add_child(_label("Tol'Calm outfitter · %d gold" % state.progression.gold, 25))
+	menu_items.add_child(_label("Reliable level-one equipment. Purchases enter your inventory; equip them with I.", 16))
+	var rows := _scroll_rows(Vector2(784, 340))
+	for definition in Equipment.catalog():
+		var item := {"definition": definition, "quality": 0}
+		var info := _label(Equipment.describe(item), 16)
+		info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		info.custom_minimum_size.x = 750
+		rows.add_child(info)
+		var button := Button.new()
+		button.text = "Buy · %d gold" % Equipment.price(item)
+		button.disabled = state.progression.gold < Equipment.price(item) or state.progression.inventory.items.size() >= Equipment.CAPACITY
+		button.pressed.connect(func(): _buy_equipment(definition))
+		rows.add_child(button)
+	_button("Inventory / Sell · I", _inventory_menu)
+	_button("Return to game", _resume_game)
+
+func _buy_equipment(definition: String) -> void:
+	if not _near_merchant() or not Equipment.catalog().has(definition):
+		return
+	var price := Equipment.price({"definition": definition, "quality": 0})
+	if state.progression.gold < price:
+		return
+	var candidate := _candidate()
+	var error := Equipment.add(candidate.progression.inventory, definition)
+	if not error.is_empty():
+		status.text = error
+		return
+	candidate.progression.gold -= price
+	if _commit_build(candidate, "shop"):
+		status.text = "Equipment purchased and saved. Press I to equip it."
+
+func _inventory_action(action: String, uid: int) -> void:
+	if not playing or not combat.can_save():
+		return
+	var candidate := _candidate()
+	var inventory: Dictionary = candidate.progression.inventory
+	if action == "collect":
+		if inventory.items.size() >= Equipment.CAPACITY:
+			return
+		var found := false
+		for item in inventory.pending:
+			if item.uid == uid:
+				inventory.items.append(item)
+				inventory.pending.erase(item)
+				found = true
+				break
+		if not found:
+			return
+	else:
+		var item := Equipment.find_item(inventory, uid)
+		if item.is_empty():
+			return
+		var d: Dictionary = Equipment.catalog()[item.definition]
+		match action:
+			"equip":
+				if Progression.level(int(candidate.progression.xp)) < d.level:
+					return
+				inventory.equipped[d.slot] = uid
+			"unequip":
+				if inventory.equipped[d.slot] != uid:
+					return
+				inventory.equipped[d.slot] = 0
+			"sell":
+				if not _near_merchant() or uid in inventory.equipped.values():
+					return
+				candidate.progression.gold = mini(Progression.MAX_GOLD, int(candidate.progression.gold) + Equipment.sell_price(item))
+				inventory.items.erase(item)
+			_:
+				return
+	_commit_build(candidate, "inventory")
 
 func _defeat_menu() -> void:
 	paused = true
