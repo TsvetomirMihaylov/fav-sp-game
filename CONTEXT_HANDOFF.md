@@ -10,7 +10,9 @@ Source-informed atmosphere/progression/challenging fights, not a1:1 port. Boss-i
 
 Root `/home/vibehacker/My_stuff/vibe_coding/tkok`, branch `main`, remote `https://github.com/TsvetomirMihaylov/fav-sp-game.git`. Started P03 clean at pushed d766476. All new changes ours; no preexisting user edits or agents.
 
-Local commits not yet pushed: dda1c6b talents/skills; cac9208 equipment/outfitter/loot; cc6cd60 purchased supplies. Current uncommitted changes: earned preparation audit/test, canonical equipment sum ordering fix + regression,0.9 build/readme/docs/plan updates. Check actual git status/log before committing/pushing. Standing commit/push authorization. `github-local-auth` skill read; helper:
+Published implementation checkpoints: dda1c6b talents/skills; cac9208 equipment/outfitter/loot; cc6cd60 purchased supplies; e15d5b8 earned preparation audit, canonical equipment sum-order fix and verified0.9 package. All pushed to origin/main. Working tree was clean after publication; this handoff refresh is documentation only. The0.9 checkpoint is finished; **P03 remains active** for pacing/readiness. No agents or running processes.
+
+Standing commit/push authorization. `github-local-auth` skill read; helper:
 `python3 /home/vibehacker/.codex/skills/github-local-auth/scripts/git-auth.py push origin HEAD:main`
 Never print credentials. Build binaries/raw map assets remain ignored.
 
@@ -45,7 +47,7 @@ Hash/ZIP CRC/exact-five-file/payload equality checks pass. Installer `build/TKoK
 
 ## Next actions
 
-1. Commit/push the verified checkpoint if publication has not completed; confirm actual git status/origin before repeating any checks. No need to rebuild/retest unchanged code.
+1. Confirm actual git status and read the active plan. The verified0.9 checkpoint is already published; do not rebuild/retest unchanged code.
 2. Continue P03 pacing/readiness: budget source-informed forest/cave work, enemy tiers/groups, quest rewards/travel against60-minute target; adjust XP/income/drop tuning only against that concrete route. Preserve earned levels/ownership if curve changes. This is the next substantive unfinished action; P03 is not complete.
 3. P04 later completes actual route/populations/run policy, without hundreds of placeholder rest kills. P05 public Normal Broodmother/rewards, then P06 L/HC. No new isolated arena feature or debug loadout as a shortcut. User Windows0.9 smoke testing can proceed independently.
 
